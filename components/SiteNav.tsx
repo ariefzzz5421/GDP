@@ -8,6 +8,7 @@ import {
   BarChart3,
   BookOpen,
   GitCompareArrows,
+  Globe2,
   History,
   LayoutDashboard,
   Menu,
@@ -19,6 +20,7 @@ const links = [
   { href: "/history", label: "History", icon: History },
   { href: "/compare", label: "Compare", icon: GitCompareArrows },
   { href: "/rankings", label: "Rankings", icon: BarChart3 },
+  { href: "/earth", label: "Earth", icon: Globe2 },
   { href: "/methodology", label: "Methodology", icon: BookOpen },
 ];
 

@@ -22,6 +22,7 @@ import {
   Focus,
   ChevronRight,
   TrendingUp,
+  Video,
 } from "lucide-react";
 import HeroGlobe from "@/components/HeroGlobe";
 
@@ -50,7 +51,7 @@ import Leaderboard from "@/components/leaderboard/Leaderboard";
 import Flag from "@/components/Flag";
 import HighlightPicker from "@/components/HighlightPicker";
 
-import { download, exportRace } from "@/lib/charts/export";
+import { download, exportRace, exportRaceVideo } from "@/lib/charts/export";
 
 const countries = manifest.countries as Country[];
 const countryMap = new Map(countries.map((c) => [c.code, c]));
@@ -97,6 +98,7 @@ export default function Observatory({
   const [retry, setRetry] = useState(0);
   const [ready, setReady] = useState(false);
   const [notice, setNotice] = useState("");
+  const [recording, setRecording] = useState(false);
   const [detail, setDetail] = useState<string | null>(null);
   const [event, setEvent] = useState<number | null>(null);
   const [showEvents, setShowEvents] = useState(true);
@@ -527,6 +529,36 @@ export default function Observatory({
             >
               <Download size={15} />
               <span>PNG</span>
+            </button>
+            <button
+              aria-label="Download timeline as WebM video"
+              title="Download timeline as WebM video"
+              disabled={recording || !dataset}
+              onClick={async () => {
+                if (!dataset || recording) return;
+                setRecording(true);
+                setNotice("Recording timeline video…");
+                try {
+                  await exportRaceVideo(
+                    dataset,
+                    countries,
+                    metric,
+                    raceRows.map((r) => r.code),
+                  );
+                  setNotice("Video downloaded.");
+                } catch (e) {
+                  setNotice(
+                    e instanceof Error
+                      ? e.message
+                      : "Video export failed. Please try again.",
+                  );
+                } finally {
+                  setRecording(false);
+                }
+              }}
+            >
+              <Video size={15} />
+              <span>{recording ? "Recording…" : "WebM"}</span>
             </button>
             <button
               onClick={() => {
