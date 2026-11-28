@@ -96,12 +96,14 @@ const VIDEO_MIME_CANDIDATES = [
 ] as const;
 
 /**
- * Records the bar-chart race across every year of the dataset as a video:
- * the top 15 of the given country codes per year, ~140ms per year. The
- * video is recorded as MP4 where the browser's MediaRecorder supports it,
- * and falls back to WebM otherwise. `onProgress` is called with a 0–1
- * fraction after each year is drawn. Returns the format actually recorded
- * (`"mp4"` or `"webm"`) so callers can label the download honestly.
+ * Records the bar-chart race as a video: the top 15 of the given country
+ * codes per year, ~140ms per year. By default every year of the dataset is
+ * recorded; `options.startYear` / `options.endYear` narrow the range (they
+ * are clamped to the dataset bounds and swapped if reversed). The video is
+ * recorded as MP4 where the browser's MediaRecorder supports it, and falls
+ * back to WebM otherwise. `onProgress` is called with a 0–1 fraction after
+ * each year is drawn. Returns the format actually recorded (`"mp4"` or
+ * `"webm"`) so callers can label the download honestly.
  */
 export async function exportRaceVideo(
   dataset: Dataset,
@@ -109,6 +111,7 @@ export async function exportRaceVideo(
   metric: Metric,
   codes: string[],
   onProgress?: (progress: number) => void,
+  options?: { startYear?: number; endYear?: number },
 ): Promise<"mp4" | "webm"> {
   if (
     typeof MediaRecorder === "undefined" ||
@@ -130,8 +133,15 @@ export async function exportRaceVideo(
 
   const countryByCode = new Map(countries.map((c) => [c.code, c]));
   const codeSet = new Set(codes);
+  const clampYear = (value: number | undefined, fallback: number) =>
+    value !== undefined && Number.isFinite(value)
+      ? Math.min(dataset.maxYear, Math.max(dataset.minYear, Math.round(value)))
+      : fallback;
+  let startYear = clampYear(options?.startYear, dataset.minYear);
+  let endYear = clampYear(options?.endYear, dataset.maxYear);
+  if (startYear > endYear) [startYear, endYear] = [endYear, startYear];
   const years: number[] = [];
-  for (let y = dataset.minYear; y <= dataset.maxYear; y++) years.push(y);
+  for (let y = startYear; y <= endYear; y++) years.push(y);
 
   const drawYear = (year: number) => {
     const rows = ranked(dataset.rows, year, metric)
@@ -229,6 +239,9 @@ export async function exportRaceVideo(
 
   const blob = new Blob(chunks, { type: recordedType.split(";")[0] });
   if (!blob.size) throw Error("Video export failed");
-  download(blob, `gdp-${dataset.mode}-${metric}-timeline.${format}`);
+  download(
+    blob,
+    `gdp-${dataset.mode}-${metric}-${startYear}-${endYear}.${format}`,
+  );
   return format;
 }

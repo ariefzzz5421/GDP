@@ -99,6 +99,10 @@ export default function Observatory({
   const [ready, setReady] = useState(false);
   const [notice, setNotice] = useState("");
   const [recording, setRecording] = useState(false);
+  // Video export range: null means "the current dataset's bound", so the
+  // range follows mode switches until the user types explicit years.
+  const [videoFrom, setVideoFrom] = useState<number | null>(null);
+  const [videoTo, setVideoTo] = useState<number | null>(null);
   const [detail, setDetail] = useState<string | null>(null);
   const [event, setEvent] = useState<number | null>(null);
   const [showEvents, setShowEvents] = useState(true);
@@ -302,9 +306,27 @@ export default function Observatory({
   const switchMode = (m: Mode) => {
     setPlaying(false);
     setMode(m);
+    setVideoFrom(null);
+    setVideoTo(null);
     const d = manifest.datasets[m];
     setYear((y) => Math.min(d.maxYear, Math.max(d.minYear, y)));
   };
+
+  // Effective video range: user input (or the dataset bounds) clamped to
+  // the current dataset, with the ends swapped if they are reversed. The
+  // inputs themselves show the raw values so typing is never fought; they
+  // snap to the clamped value on blur.
+  const clampVideoYear = (value: number, fallback: number) =>
+    Number.isFinite(value)
+      ? Math.min(info.maxYear, Math.max(info.minYear, Math.round(value)))
+      : fallback;
+  const videoFromValue = videoFrom ?? info.minYear;
+  const videoToValue = videoTo ?? info.maxYear;
+  const videoRange: [number, number] = (() => {
+    const from = clampVideoYear(videoFromValue, info.minYear);
+    const to = clampVideoYear(videoToValue, info.maxYear);
+    return from <= to ? [from, to] : [to, from];
+  })();
 
   const selectYear = useCallback((y: number) => {
     setPlaying(false);
@@ -539,16 +561,19 @@ export default function Observatory({
                 setRecording(true);
                 setNotice("Recording timeline video…");
                 try {
+                  const [rangeStart, rangeEnd] = videoRange;
                   const format = await exportRaceVideo(
                     dataset,
                     countries,
                     metric,
                     raceRows.map((r) => r.code),
+                    undefined,
+                    { startYear: rangeStart, endYear: rangeEnd },
                   );
                   setNotice(
                     format === "mp4"
-                      ? "Video downloaded (MP4)."
-                      : "Video downloaded (WebM — this browser can't record MP4).",
+                      ? `Video downloaded (MP4, ${rangeStart}–${rangeEnd}).`
+                      : `Video downloaded (WebM, ${rangeStart}–${rangeEnd} — this browser can't record MP4).`,
                   );
                 } catch (e) {
                   setNotice(
@@ -564,6 +589,46 @@ export default function Observatory({
               <Video size={15} />
               <span>{recording ? "Recording…" : "MP4"}</span>
             </button>
+            <span className="video-range" role="group" aria-label="Video year range">
+              <label>
+                From
+                <input
+                  type="number"
+                  aria-label="Video start year"
+                  min={info.minYear}
+                  max={info.maxYear}
+                  value={videoFromValue}
+                  disabled={recording || !dataset}
+                  onChange={(e) =>
+                    setVideoFrom(
+                      e.target.value === "" ? null : Number(e.target.value),
+                    )
+                  }
+                  onBlur={() =>
+                    setVideoFrom(clampVideoYear(videoFromValue, info.minYear))
+                  }
+                />
+              </label>
+              <label>
+                To
+                <input
+                  type="number"
+                  aria-label="Video end year"
+                  min={info.minYear}
+                  max={info.maxYear}
+                  value={videoToValue}
+                  disabled={recording || !dataset}
+                  onChange={(e) =>
+                    setVideoTo(
+                      e.target.value === "" ? null : Number(e.target.value),
+                    )
+                  }
+                  onBlur={() =>
+                    setVideoTo(clampVideoYear(videoToValue, info.maxYear))
+                  }
+                />
+              </label>
+            </span>
             <button
               onClick={() => {
                 if (dataset) {

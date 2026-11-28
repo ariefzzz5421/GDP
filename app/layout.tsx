@@ -60,21 +60,21 @@ export default function RootLayout({
         </header>
         {children}
         <footer className="site-footer">
-          <Link href="/" className="footer-logo">
-            GDP<span>.</span>
-          </Link>
-          <p>
-            A longer view of a changing world.
-            <br />
-            <small>Independent visualization · Public economic data</small>
-          </p>
-          <Link href="/methodology">Sources & methodology ↗</Link>
-          <a
-            className="footer-github"
-            href="https://github.com/ariefzzz5421/GDP"
-          >
-            <Github size={14} aria-hidden="true" /> GitHub ↗
-          </a>
+          <div className="footer-brand">
+            <Link href="/" className="footer-logo">
+              GDP<span>.</span>
+            </Link>
+            <p>A longer view of a changing world.</p>
+          </div>
+          <nav className="footer-links" aria-label="Footer">
+            <Link href="/methodology">Sources & methodology ↗</Link>
+            <a
+              className="footer-github"
+              href="https://github.com/ariefzzz5421/GDP"
+            >
+              <Github size={14} aria-hidden="true" /> GitHub ↗
+            </a>
+          </nav>
         </footer>
       </body>
     </html>
