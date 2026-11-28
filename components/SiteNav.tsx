@@ -12,6 +12,7 @@ import {
   History,
   LayoutDashboard,
   Menu,
+  Smartphone,
   X,
 } from "lucide-react";
 
@@ -21,6 +22,7 @@ const links = [
   { href: "/compare", label: "Compare", icon: GitCompareArrows },
   { href: "/rankings", label: "Rankings", icon: BarChart3 },
   { href: "/earth", label: "Earth", icon: Globe2 },
+  { href: "/platforms", label: "Platforms", icon: Smartphone },
   { href: "/methodology", label: "Methodology", icon: BookOpen },
 ];
 
