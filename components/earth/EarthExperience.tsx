@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import EarthGlobe from "@/components/EarthGlobe";
+import HeroGlobe from "@/components/HeroGlobe";
 import {
   EARTH_FACTS,
   POPULATION_GROWTH_PER_SECOND,
@@ -84,7 +84,17 @@ export default function EarthExperience() {
           </div>
         </div>
         <div className="earth-hero-visual">
-          <EarthGlobe />
+          <HeroGlobe />
+          <small className="globe-hint">
+            DRAG TO ROTATE ·{" "}
+            <a
+              href="https://svs.gsfc.nasa.gov/2915"
+              target="_blank"
+              rel="noreferrer"
+            >
+              NASA BLUE MARBLE ↗
+            </a>
+          </small>
         </div>
       </section>
 
@@ -158,27 +168,42 @@ export default function EarthExperience() {
             </div>
           ))}
         </div>
-        <p className="source-note earth-sources">
-          Population:{" "}
-          <a
-            href="https://www.worldometers.info/world-population/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            UN World Population Prospects 2024 (via Worldometers) ↗
-          </a>{" "}
-          — the live counter is a linear estimate from 1 July 2026, not a
-          headcount. Religions:{" "}
-          <a
-            href="https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Pew Research Center, “How the Global Religious Landscape Changed
-            From 2010 to 2020” (June 2025) ↗
-          </a>{" "}
-          — shares are for 2020 and sum to 100%.
-        </p>
+        <section
+          className="earth-sources-panel"
+          aria-labelledby="earth-sources-heading"
+        >
+          <h3 id="earth-sources-heading" className="earth-sources-heading">
+            SOURCES
+          </h3>
+          <div className="earth-source-row">
+            <span className="earth-source-label">POPULATION</span>
+            <p className="earth-source-body">
+              <a
+                href="https://www.worldometers.info/world-population/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                UN World Population Prospects 2024 (via Worldometers) ↗
+              </a>{" "}
+              — The live counter is a linear estimate projected from 1 July
+              2026, not a headcount.
+            </p>
+          </div>
+          <div className="earth-source-row">
+            <span className="earth-source-label">RELIGIONS</span>
+            <p className="earth-source-body">
+              <a
+                href="https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Pew Research Center, “How the Global Religious Landscape
+                Changed From 2010 to 2020” (June 2025) ↗
+              </a>{" "}
+              — Shares are 2020 estimates and sum to 100%.
+            </p>
+          </div>
+        </section>
       </section>
     </main>
   );

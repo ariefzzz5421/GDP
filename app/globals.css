@@ -2590,7 +2590,7 @@ html[data-theme="light"] .toast {
   }
 }
 
-/* ——— Earth splash, /earth page, animated CSS globe ——— */
+/* ——— Earth splash & /earth page ——— */
 
 .earth-splash {
   position: fixed;
@@ -2629,12 +2629,15 @@ html[data-theme="light"] .toast {
   color: var(--muted);
   animation: earth-rise 0.8s ease 0.15s both;
 }
-.earth-splash-skip {
-  margin-top: 18px;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  background: transparent;
-  animation: earth-rise 0.8s ease 0.3s both;
+/* The splash reuses the real 3D globe (.orb / GlobeCanvas); keep it a
+   comfortable size and never let it trap taps meant to dismiss the splash. */
+.earth-splash .orb {
+  width: min(58vw, 300px);
+  height: min(58vw, 300px);
+  pointer-events: none;
+}
+.earth-splash .globe-canvas {
+  pointer-events: none;
 }
 @keyframes earth-rise {
   from {
@@ -2644,128 +2647,6 @@ html[data-theme="light"] .toast {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-/* Animated pure-CSS Earth: rotating shaded sphere, glow, orbit, stars. */
-.earth-globe {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.earth-globe-large {
-  width: min(420px, 78vw);
-  height: min(420px, 78vw);
-}
-.earth-globe-small {
-  width: 190px;
-  height: 190px;
-}
-.earth-sphere {
-  position: relative;
-  width: 72%;
-  height: 72%;
-  border-radius: 50%;
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 32% 30%, #9fd8ef 0%, transparent 42%),
-    radial-gradient(circle at 50% 55%, #2e7fb8 0%, #1c5d94 45%, #0d3a63 78%, #082a4a 100%);
-  box-shadow:
-    0 0 60px #58caf055,
-    0 0 140px #58caf02b,
-    inset -28px -18px 60px #020d1acc,
-    inset 12px 10px 34px #bfe9ff38;
-  animation: earth-bob 7s ease-in-out infinite;
-}
-.earth-continents {
-  position: absolute;
-  inset: -6% -55%;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse 16% 10% at 22% 34%, #69b978 0 62%, transparent 72%),
-    radial-gradient(ellipse 11% 14% at 31% 58%, #57a868 0 60%, transparent 72%),
-    radial-gradient(ellipse 19% 9% at 55% 28%, #74c183 0 60%, transparent 72%),
-    radial-gradient(ellipse 10% 12% at 63% 52%, #5fae70 0 60%, transparent 72%),
-    radial-gradient(ellipse 12% 8% at 80% 36%, #69b978 0 60%, transparent 72%),
-    radial-gradient(ellipse 8% 10% at 87% 62%, #57a868 0 60%, transparent 72%);
-  opacity: 0.9;
-  animation: earth-spin 36s linear infinite;
-}
-.earth-shade {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 28%, transparent 46%, #02101f66 78%, #010a16b8 100%);
-}
-@keyframes earth-spin {
-  from {
-    transform: translateX(-13%);
-  }
-  to {
-    transform: translateX(13%);
-  }
-}
-@keyframes earth-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-.earth-orbit {
-  position: absolute;
-  inset: 4%;
-  border: 1px solid #58caf02e;
-  border-radius: 50%;
-  animation: earth-orbit-spin 14s linear infinite;
-  pointer-events: none;
-}
-.earth-moon {
-  position: absolute;
-  top: 7%;
-  left: 50%;
-  width: 7%;
-  height: 7%;
-  min-width: 12px;
-  min-height: 12px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 32%, #ffffff, #b9c6d4 58%, #7e8ea1);
-  box-shadow: 0 0 14px #ffffff55;
-  transform: translateX(-50%);
-}
-@keyframes earth-orbit-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-.earth-star {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--white);
-  animation: earth-twinkle 2.8s ease-in-out infinite;
-  pointer-events: none;
-}
-.earth-star-1 { top: 8%; left: 14%; }
-.earth-star-2 { top: 18%; right: 9%; animation-delay: 0.7s; }
-.earth-star-3 { bottom: 14%; left: 7%; animation-delay: 1.3s; }
-.earth-star-4 { bottom: 8%; right: 17%; animation-delay: 1.9s; }
-@keyframes earth-twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: scale(0.8);
-  }
-  50% {
-    opacity: 0.95;
-    transform: scale(1.25);
   }
 }
 
@@ -2792,7 +2673,18 @@ html[data-theme="light"] .toast {
 }
 .earth-hero-visual {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
+  gap: 4px;
+}
+.earth-hero-visual .orb {
+  width: min(360px, 80vw);
+  height: min(360px, 80vw);
+}
+.earth-hero-visual .globe-hint {
+  margin-top: 6px;
+  text-align: center;
 }
 .earth-population {
   margin-top: 34px;
@@ -2925,7 +2817,42 @@ html[data-theme="light"] .toast {
 .religion-row.is-visible .religion-bar {
   width: var(--religion-share);
 }
-.earth-sources a {
+/* Sources panel: tidy label/value rows instead of a run-on paragraph. */
+.earth-sources-panel {
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 20px 22px 8px;
+}
+.earth-sources-heading {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--text-quiet);
+}
+.earth-source-row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 4px 18px;
+  padding: 13px 0;
+}
+.earth-source-row + .earth-source-row {
+  border-top: 1px solid var(--line);
+}
+.earth-source-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--cyan);
+  padding-top: 4px;
+}
+.earth-source-body {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.earth-source-body a {
   color: var(--cyan);
 }
 
@@ -2936,10 +2863,6 @@ html[data-theme="light"] .toast {
   }
   .earth-hero-visual {
     order: -1;
-  }
-  .earth-globe-large {
-    width: min(300px, 70vw);
-    height: min(300px, 70vw);
   }
 }
 @media (max-width: 600px) {
@@ -2962,20 +2885,17 @@ html[data-theme="light"] .toast {
   .earth-fact-value {
     font-size: 25px;
   }
-  .earth-splash .earth-globe-small {
-    width: 150px;
-    height: 150px;
+  .earth-source-row {
+    grid-template-columns: 1fr;
+  }
+  .earth-sources-panel {
+    padding: 17px 17px 5px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .earth-sphere,
-  .earth-continents,
-  .earth-orbit,
-  .earth-star,
   .earth-splash-brand,
-  .earth-splash-caption,
-  .earth-splash-skip {
+  .earth-splash-caption {
     animation: none !important;
   }
   .reveal {
