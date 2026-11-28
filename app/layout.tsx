@@ -1,6 +1,6 @@
 import { Inter, Oswald } from "next/font/google";
 import Link from "next/link";
-import { Globe2 } from "lucide-react";
+import { Github, Globe2 } from "lucide-react";
 import EarthSplash from "@/components/EarthSplash";
 import SiteNav from "@/components/SiteNav";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -24,6 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <link rel="preload" as="image" href="/images/blue-marble.webp" />
         <script
           dangerouslySetInnerHTML={{
             __html: `try{const saved=localStorage.getItem('gdp-theme');document.documentElement.dataset.theme=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}`,
@@ -68,7 +69,12 @@ export default function RootLayout({
             <small>Independent visualization · Public economic data</small>
           </p>
           <Link href="/methodology">Sources & methodology ↗</Link>
-          <a href="https://github.com/ariefzzz5421/GDP">GitHub ↗</a>
+          <a
+            className="footer-github"
+            href="https://github.com/ariefzzz5421/GDP"
+          >
+            <Github size={14} aria-hidden="true" /> GitHub ↗
+          </a>
         </footer>
       </body>
     </html>

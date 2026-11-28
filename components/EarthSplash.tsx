@@ -3,15 +3,15 @@
 import { useEffect, useState } from "react";
 import HeroGlobe from "@/components/HeroGlobe";
 
-const DISPLAY_MS = 2600;
-const FADE_MS = 450;
+const DISPLAY_MS = 2800;
+const FADE_MS = 600;
 
 /**
  * Intro overlay shown by default on every full page load: the real 3D
- * Earth (NASA Blue Marble) over the brand mark. It dismisses itself after
- * ~2.6s, or on any tap/click. Renders nothing on the server, so it never
- * interferes with SSR or hydration, and it is skipped entirely for
- * reduced-motion users.
+ * Earth (NASA Blue Marble) over the brand mark. It fades/scales in gently
+ * on mount, dismisses itself after ~2.8s with a slow fade, or on any
+ * tap/click. Renders nothing on the server, so it never interferes with
+ * SSR or hydration, and it is skipped entirely for reduced-motion users.
  */
 export default function EarthSplash() {
   const [visible, setVisible] = useState(false);

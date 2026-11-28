@@ -1382,6 +1382,54 @@ td:nth-child(-n + 2) {
   font-size: 29px;
   margin-bottom: 17px;
 }
+.methodology .section-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.section-icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--control-bg);
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+.methodology .github-card {
+  display: flex;
+  gap: 17px;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 24px;
+  margin-top: 34px;
+}
+.methodology .github-card h2 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+.github-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+}
+.github-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.footer-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 .methodology section p {
   font-size: 13px;
   color: #9babbd;
@@ -2603,8 +2651,19 @@ html[data-theme="light"] .toast {
   gap: 14px;
   background: radial-gradient(circle at 50% 42%, #12283d 0%, var(--bg) 68%);
   opacity: 1;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.6s ease-in-out;
   cursor: pointer;
+  animation: earth-splash-in 0.5s ease-out both;
+}
+@keyframes earth-splash-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 .earth-splash-leaving {
   opacity: 0;
@@ -2630,14 +2689,43 @@ html[data-theme="light"] .toast {
   animation: earth-rise 0.8s ease 0.15s both;
 }
 /* The splash reuses the real 3D globe (.orb / GlobeCanvas); keep it a
-   comfortable size and never let it trap taps meant to dismiss the splash. */
+   comfortable size and never let it trap taps meant to dismiss the splash.
+   No disc behind the globe here: the .orb radial background, its shadow
+   and the ::before ring are removed so the planet floats on the splash
+   backdrop with only a soft, edge-less atmosphere glow on the canvas. */
 .earth-splash .orb {
   width: min(58vw, 300px);
   height: min(58vw, 300px);
   pointer-events: none;
+  background: none;
+  box-shadow: none;
+}
+html[data-theme="light"] .earth-splash .orb {
+  background: none;
+  box-shadow: none;
+}
+.earth-splash .orb::before {
+  display: none;
 }
 .earth-splash .globe-canvas {
   pointer-events: none;
+}
+/* The fallback icon flashes large before the texture arrives; hide it in
+   the splash and fade the real canvas in instead. */
+.earth-splash .globe-fallback {
+  display: none;
+}
+.earth-splash .globe-canvas canvas {
+  filter: drop-shadow(0 0 26px rgba(88, 202, 240, 0.28));
+  animation: earth-splash-globe-in 0.7s ease 0.1s both;
+}
+@keyframes earth-splash-globe-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @keyframes earth-rise {
   from {
@@ -2681,6 +2769,19 @@ html[data-theme="light"] .toast {
 .earth-hero-visual .orb {
   width: min(360px, 80vw);
   height: min(360px, 80vw);
+  /* No disc behind the globe on /earth either — soft glow only. */
+  background: none;
+  box-shadow: none;
+}
+html[data-theme="light"] .earth-hero-visual .orb {
+  background: none;
+  box-shadow: none;
+}
+.earth-hero-visual .orb::before {
+  display: none;
+}
+.earth-hero-visual .globe-canvas canvas {
+  filter: drop-shadow(0 0 26px rgba(88, 202, 240, 0.28));
 }
 .earth-hero-visual .globe-hint {
   margin-top: 6px;
@@ -2841,11 +2942,26 @@ html[data-theme="light"] .toast {
   border-top: 1px solid var(--line);
 }
 .earth-source-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.8px;
   color: var(--cyan);
   padding-top: 4px;
+}
+.earth-loading {
+  font-size: 12px;
+  color: var(--text-quiet);
+  padding: 18px 0 6px;
+}
+.earth-countries-note {
+  max-width: 760px;
+}
+.country-rest-icon {
+  color: var(--text-quiet);
+  flex-shrink: 0;
 }
 .earth-source-body {
   font-size: 12px;
@@ -2911,5 +3027,9 @@ html[data-theme="light"] .toast {
   }
   .earth-splash {
     transition: none;
+    animation: none;
+  }
+  .earth-splash .globe-canvas canvas {
+    animation: none;
   }
 }
