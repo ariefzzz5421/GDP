@@ -2917,6 +2917,133 @@ html[data-theme="light"] .toast {
 .religion-row.is-visible .religion-bar {
   width: var(--religion-share);
 }
+/* Platforms page: hero, stat strip, top-10 chart, caveat panel. */
+.platforms-hero {
+  padding: 62px 0 8px;
+}
+.platforms-hero h1 span {
+  color: var(--cyan);
+}
+.platforms-stats {
+  margin-top: 42px;
+}
+.platform-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.platform-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.platform-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--white);
+}
+.platform-rank {
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 13px;
+  color: var(--text-quiet);
+  width: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.platform-icon-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #101826;
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.platform-icon-chip img {
+  display: block;
+}
+.platform-name-text {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.25;
+}
+.platform-name-text small {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  color: var(--text-quiet);
+  text-transform: uppercase;
+}
+.platform-numbers {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.platform-numbers strong {
+  color: var(--white);
+}
+.platform-metric {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 3px 8px;
+}
+.platform-track {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--control-bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.platform-bar {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  transition: width 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.platform-row.reveal {
+  transform: none;
+}
+.platform-row.is-visible .platform-bar {
+  width: var(--platform-share);
+}
+.platforms-caveat {
+  margin-top: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  padding: 20px 22px;
+}
+.platforms-caveat-list {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.platforms-caveat-list strong {
+  color: var(--white);
+}
 /* Sources panel: tidy label/value rows instead of a run-on paragraph. */
 .earth-sources-panel {
   margin-top: 28px;
@@ -2985,6 +3112,21 @@ html[data-theme="light"] .toast {
     padding: 30px 0 26px;
     gap: 20px;
   }
+  .platforms-hero {
+    padding: 34px 0 4px;
+  }
+  .platforms-stats {
+    margin-top: 30px;
+  }
+  .platform-meta {
+    align-items: flex-start;
+  }
+  .platform-numbers {
+    padding-left: 65px;
+  }
+  .platforms-caveat {
+    padding: 17px;
+  }
   .earth-population {
     padding-left: 14px;
   }
@@ -3023,6 +3165,12 @@ html[data-theme="light"] .toast {
   }
   .religion-row .religion-bar {
     width: var(--religion-share);
+  }
+  .platform-bar {
+    transition: none;
+  }
+  .platform-row .platform-bar {
+    width: var(--platform-share);
   }
   .earth-splash {
     transition: none;
