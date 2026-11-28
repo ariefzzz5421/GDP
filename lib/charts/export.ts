@@ -3,6 +3,7 @@ import { countryColor } from "@/components/charts/RaceChart";
 import {
   formatMetric,
   metricUnit,
+  ranked,
   type Observation,
   type Country,
   type Dataset,
@@ -81,4 +82,135 @@ export async function exportRace(
   );
   if (!blob) throw Error("Image export failed");
   download(blob, `gdp-${dataset.mode}-${metric}-${year}.png`);
+}
+
+const sleep = (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Records the bar-chart race across every year of the dataset as a WebM
+ * video: the top 15 of the given country codes per year, ~140ms per year.
+ * `onProgress` is called with a 0–1 fraction after each year is drawn.
+ */
+export async function exportRaceVideo(
+  dataset: Dataset,
+  countries: Country[],
+  metric: Metric,
+  codes: string[],
+  onProgress?: (progress: number) => void,
+) {
+  if (
+    typeof MediaRecorder === "undefined" ||
+    typeof HTMLCanvasElement === "undefined" ||
+    !("captureStream" in HTMLCanvasElement.prototype)
+  ) {
+    throw Error(
+      "Video export is not supported in this browser (MediaRecorder / canvas capture unavailable). Try Chrome or Edge.",
+    );
+  }
+
+  const width = 1600;
+  const height = 1000;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw Error("Canvas unavailable");
+
+  const countryByCode = new Map(countries.map((c) => [c.code, c]));
+  const codeSet = new Set(codes);
+  const years: number[] = [];
+  for (let y = dataset.minYear; y <= dataset.maxYear; y++) years.push(y);
+
+  const drawYear = (year: number) => {
+    const rows = ranked(dataset.rows, year, metric)
+      .filter((r) => codeSet.has(r.code))
+      .slice(0, 15);
+    const max = rows[0]?.[metric] ?? 1;
+
+    ctx.fillStyle = "#0b111b";
+    ctx.fillRect(0, 0, width, height);
+
+    // Year watermark, echoing the on-screen race chart.
+    ctx.fillStyle = "#1e2e41";
+    ctx.font = "bold 190px sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText(String(year), width - 55, height - 60);
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#f0f5fa";
+    ctx.font = "bold 38px sans-serif";
+    ctx.fillText(
+      `GDP.  ${metric === "gdp" ? "Economic power" : metric === "pc" ? "Prosperity per person" : "Population of the world"} / ${year}`,
+      45,
+      65,
+    );
+    ctx.font = "18px sans-serif";
+    ctx.fillStyle = "#a4b2c5";
+    ctx.fillText(
+      `${dataset.source} · ${metricUnit(metric, dataset.unit)}`,
+      45,
+      103,
+    );
+
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      const c = countryByCode.get(r.code);
+      if (!c) continue;
+      const y = 140 + i * 52;
+      ctx.font = "18px sans-serif";
+      ctx.fillStyle = "#d9e1eb";
+      ctx.fillText(`${i + 1}.`, 45, y + 24);
+      ctx.fillText(c.name, 85, y + 24, 265);
+      ctx.fillStyle = countryColor(r.code);
+      const barWidth = ((r[metric] ?? 0) / max) * 970;
+      ctx.fillRect(370, y, barWidth, 30);
+      ctx.fillStyle = "#edf6fa";
+      ctx.fillText(formatMetric(r[metric], metric), 385 + barWidth, y + 23);
+    }
+    if (!rows.length) {
+      ctx.font = "20px sans-serif";
+      ctx.fillStyle = "#8fa0b3";
+      ctx.fillText("No data for this year.", 45, 180);
+    }
+
+    ctx.fillStyle = "#8fa0b3";
+    ctx.font = "14px sans-serif";
+    ctx.fillText(
+      `${dataset.version} · ${dataset.mode === "historical" ? "Historical estimates" : dataset.mode === "outlook" ? "Actuals / estimates / projections" : "Reported actuals; subject to revision"}`,
+      45,
+      height - 20,
+    );
+  };
+
+  drawYear(years[0]);
+
+  const stream = canvas.captureStream(30);
+  const mimeType = MediaRecorder.isTypeSupported("video/webm")
+    ? "video/webm"
+    : undefined;
+  const recorder = new MediaRecorder(
+    stream,
+    mimeType ? { mimeType, videoBitsPerSecond: 5_000_000 } : undefined,
+  );
+  const chunks: Blob[] = [];
+  recorder.ondataavailable = (event) => {
+    if (event.data.size) chunks.push(event.data);
+  };
+  const stopped = new Promise<void>((resolve) => {
+    recorder.onstop = () => resolve();
+  });
+
+  recorder.start(200);
+  for (let i = 0; i < years.length; i++) {
+    drawYear(years[i]);
+    onProgress?.((i + 1) / years.length);
+    await sleep(140);
+  }
+  recorder.stop();
+  await stopped;
+
+  const blob = new Blob(chunks, { type: mimeType ?? "video/webm" });
+  if (!blob.size) throw Error("Video export failed");
+  download(blob, `gdp-${dataset.mode}-${metric}-timeline.webm`);
 }
