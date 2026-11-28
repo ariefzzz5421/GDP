@@ -1,5 +1,33 @@
 import Link from "next/link";
+import {
+  Github,
+  Globe2,
+  History,
+  Layers,
+  ListOrdered,
+  RefreshCw,
+  Scale,
+  TrendingUp,
+  type LucideIcon,
+} from "lucide-react";
 import manifest from "@/data/processed/manifest.json";
+
+function SectionTitle({
+  icon: Icon,
+  children,
+}: {
+  icon: LucideIcon;
+  children: React.ReactNode;
+}) {
+  return (
+    <h2 className="section-title">
+      <span className="section-icon-chip" aria-hidden="true">
+        <Icon size={17} strokeWidth={1.9} />
+      </span>
+      {children}
+    </h2>
+  );
+}
 export const metadata = { title: "Methodology & Sources — GDP" };
 export default function Methodology() {
   return (
@@ -16,7 +44,7 @@ export default function Methodology() {
         visible and the datasets separate.
       </p>
       <section>
-        <h2>Three lenses. Three distinct datasets.</h2>
+        <SectionTitle icon={Layers}>Three lenses. Three distinct datasets.</SectionTitle>
         <div className="table-scroll">
           <table>
             <thead>
@@ -50,7 +78,7 @@ export default function Methodology() {
         </p>
       </section>
       <section>
-        <h2>What GDP measures</h2>
+        <SectionTitle icon={Scale}>What GDP measures</SectionTitle>
         <p>
           <strong>Nominal GDP</strong> is the value of production at current
           prices. Current US dollar GDP converts local output using exchange
@@ -84,7 +112,7 @@ export default function Methodology() {
         </p>
       </section>
       <section>
-        <h2>The long view: Maddison Project</h2>
+        <SectionTitle icon={History}>The long view: Maddison Project</SectionTitle>
         <p>
           Historical data use the Maddison Project Database 2023, covering this
           explorer’s 1900–2022 period. GDP per capita is reported in 2011
@@ -130,7 +158,7 @@ export default function Methodology() {
         </p>
       </section>
       <section>
-        <h2>The modern view: World Bank</h2>
+        <SectionTitle icon={Globe2}>The modern view: World Bank</SectionTitle>
         <p>
           World Development Indicators:{" "}
           <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CD">
@@ -155,7 +183,7 @@ export default function Methodology() {
         </p>
       </section>
       <section>
-        <h2>The outlook: IMF</h2>
+        <SectionTitle icon={TrendingUp}>The outlook: IMF</SectionTitle>
         <p>
           The October 2026 WEO workbook supplies NGDPD, NGDPDPC, NGDP_RPCH and
           LP (population). GDP in billions is converted to dollars; LP in
@@ -177,7 +205,7 @@ export default function Methodology() {
         </p>
       </section>
       <section>
-        <h2>Rankings, cohorts & missing data</h2>
+        <SectionTitle icon={ListOrdered}>Rankings, cohorts & missing data</SectionTitle>
         <p>
           The default cohort is the 30 largest national economies by World Bank
           nominal GDP in {manifest.cohortYear}, including Indonesia. This
@@ -206,7 +234,7 @@ export default function Methodology() {
         </p>
       </section>
       <section>
-        <h2>Snapshots & reproducibility</h2>
+        <SectionTitle icon={RefreshCw}>Snapshots & reproducibility</SectionTitle>
         {Object.values(manifest.datasets).map((d) => (
           <p key={d.mode}>
             <strong>{d.version}</strong>
@@ -230,6 +258,25 @@ export default function Methodology() {
           source links. They do not establish that a specific event caused any
           country’s GDP movement.
         </p>
+      </section>
+      <section className="github-card">
+        <span className="section-icon-chip github-card-icon" aria-hidden="true">
+          <Github size={20} strokeWidth={1.8} />
+        </span>
+        <div>
+          <h2>Open source</h2>
+          <p>
+            The code, data pipeline and snapshots behind this observatory live
+            on GitHub — read how the numbers are built, check the raw
+            snapshots, or open an issue when something looks off.
+          </p>
+          <a
+            className="github-card-link"
+            href="https://github.com/ariefzzz5421/GDP"
+          >
+            <Github size={15} aria-hidden="true" /> ariefzzz5421/GDP ↗
+          </a>
+        </div>
       </section>
       <Link href="/">← Back to the observatory</Link>
     </main>

@@ -1,13 +1,41 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { BookOpen, Github, Globe2, Users } from "lucide-react";
 import HeroGlobe from "@/components/HeroGlobe";
+import Flag from "@/components/Flag";
+import { countryColor } from "@/components/charts/RaceChart";
+import manifest from "@/data/processed/manifest.json";
+import {
+  ranked,
+  type Country,
+  type Dataset,
+} from "@/lib/data/model";
 import {
   EARTH_FACTS,
   POPULATION_GROWTH_PER_SECOND,
   RELIGIONS,
   populationAt,
 } from "@/lib/data/earth";
+
+const countries = manifest.countries as Country[];
+const countryMap = new Map(countries.map((c) => [c.code, c]));
+
+type CountryPopulation = {
+  year: number;
+  total: number;
+  economyCount: number;
+  source: string;
+  rows: {
+    code: string;
+    country: Country | null;
+    name: string;
+    pop: number;
+    share: number;
+    width: number;
+    color: string;
+  }[];
+};
 
 function formatPeople(people: number) {
   if (people >= 1e9) return `${(people / 1e9).toFixed(2)}B people`;
@@ -17,6 +45,10 @@ function formatPeople(people: number) {
 
 export default function EarthExperience() {
   const [population, setPopulation] = useState<number | null>(null);
+  const [countryPop, setCountryPop] = useState<CountryPopulation | null>(
+    null,
+  );
+  const [countryPopFailed, setCountryPopFailed] = useState(false);
   const root = useRef<HTMLElement>(null);
 
   // Live counter: tick from the UN WPP 2024 linear model.
@@ -25,6 +57,68 @@ export default function EarthExperience() {
     update();
     const timer = setInterval(update, 250);
     return () => clearInterval(timer);
+  }, []);
+
+  // Population by country: the modern (World Bank) snapshot, latest year
+  // that actually carries population observations. Shares are computed
+  // from the data — the world total is the sum over every row that year.
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/data/modern.json", { signal: controller.signal })
+      .then((r) => {
+        if (!r.ok) throw Error("Snapshot could not be loaded");
+        return r.json();
+      })
+      .then((d: Dataset) => {
+        if (!d.rows?.length) throw Error("Invalid snapshot");
+        let year = d.maxYear;
+        let yearRows = ranked(d.rows, year, "pop");
+        while (year > d.minYear && yearRows.length === 0) {
+          year -= 1;
+          yearRows = ranked(d.rows, year, "pop");
+        }
+        if (yearRows.length === 0) throw Error("No population data");
+        const total = yearRows.reduce((sum, r) => sum + (r.pop ?? 0), 0);
+        const top = yearRows
+          .filter((r) => countryMap.get(r.code)?.national)
+          .slice(0, 12);
+        const topPop = top[0]?.pop ?? 1;
+        const rows: CountryPopulation["rows"] = top.map((r) => {
+          const country = countryMap.get(r.code)!;
+          const pop = r.pop ?? 0;
+          return {
+            code: r.code,
+            country,
+            name: country.name,
+            pop,
+            share: (pop / total) * 100,
+            width: Math.min(100, (pop / topPop) * 100),
+            color: countryColor(r.code),
+          };
+        });
+        const topSum = rows.reduce((sum, r) => sum + r.pop, 0);
+        const topShare = rows.reduce((sum, r) => sum + r.share, 0);
+        rows.push({
+          code: "REST",
+          country: null,
+          name: "Rest of the world",
+          pop: total - topSum,
+          share: 100 - topShare,
+          width: 100,
+          color: "#5b7186",
+        });
+        setCountryPop({
+          year,
+          total,
+          economyCount: yearRows.length,
+          source: d.source,
+          rows,
+        });
+      })
+      .catch((e) => {
+        if (e.name !== "AbortError") setCountryPopFailed(true);
+      });
+    return () => controller.abort();
   }, []);
 
   // Scroll reveal: facts and religion bars animate when they enter view.
@@ -49,7 +143,7 @@ export default function EarthExperience() {
     );
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [countryPop]);
 
   return (
     <main id="main" className="page earth-page" ref={root}>
@@ -123,6 +217,81 @@ export default function EarthExperience() {
         </div>
       </section>
 
+      <section className="earth-section" aria-labelledby="earth-countries-heading">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">WHO LIVES HERE</p>
+            <h2 id="earth-countries-heading">One world, divided by country.</h2>
+            <p className="muted">
+              The world&apos;s total population, split by the country people
+              live in
+              {countryPop ? ` — ${countryPop.year}` : ""}. Two countries
+              alone hold more than a third of everyone alive.
+            </p>
+          </div>
+        </div>
+        {countryPopFailed ? (
+          <p className="source-note">
+            Population by country could not be loaded right now — the rest of
+            this page is unaffected.
+          </p>
+        ) : !countryPop ? (
+          <p className="earth-loading" role="status">
+            Loading population by country…
+          </p>
+        ) : (
+          <>
+            <div className="religion-list">
+              {countryPop.rows.map((row) => (
+                <div key={row.code} className="religion-row reveal">
+                  <div className="religion-meta">
+                    <span className="religion-name">
+                      {row.country ? (
+                        <Flag country={row.country} />
+                      ) : (
+                        <Globe2
+                          size={16}
+                          className="country-rest-icon"
+                          aria-hidden="true"
+                        />
+                      )}
+                      {row.name}
+                    </span>
+                    <span className="religion-numbers">
+                      {formatPeople(row.pop)} ·{" "}
+                      <strong>{row.share.toFixed(1)}%</strong>
+                    </span>
+                  </div>
+                  <div
+                    className="religion-track"
+                    role="img"
+                    aria-label={`${row.name}: ${row.share.toFixed(1)}% of world population`}
+                  >
+                    <span
+                      className="religion-bar"
+                      style={
+                        {
+                          "--religion-share": `${row.width}%`,
+                          background: row.color,
+                        } as React.CSSProperties
+                      }
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="source-note earth-countries-note">
+              World Bank population data (SP.POP.TOTL) via this site&apos;s
+              modern dataset ({countryPop.source}) · {countryPop.year} ·
+              World total {formatPeople(countryPop.total)} across{" "}
+              {countryPop.economyCount} economies with reported population.
+              Bar lengths are scaled to the largest country; percentages are
+              each country&apos;s share of the world total.
+            </p>
+          </>
+        )}
+      </section>
+
       <section className="earth-section" aria-labelledby="earth-religions-heading">
         <div className="section-heading">
           <div>
@@ -176,7 +345,9 @@ export default function EarthExperience() {
             SOURCES
           </h3>
           <div className="earth-source-row">
-            <span className="earth-source-label">POPULATION</span>
+            <span className="earth-source-label">
+              <Users size={13} aria-hidden="true" /> POPULATION
+            </span>
             <p className="earth-source-body">
               <a
                 href="https://www.worldometers.info/world-population/"
@@ -190,7 +361,9 @@ export default function EarthExperience() {
             </p>
           </div>
           <div className="earth-source-row">
-            <span className="earth-source-label">RELIGIONS</span>
+            <span className="earth-source-label">
+              <BookOpen size={13} aria-hidden="true" /> RELIGIONS
+            </span>
             <p className="earth-source-body">
               <a
                 href="https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/"
@@ -201,6 +374,22 @@ export default function EarthExperience() {
                 Changed From 2010 to 2020” (June 2025) ↗
               </a>{" "}
               — Shares are 2020 estimates and sum to 100%.
+            </p>
+          </div>
+          <div className="earth-source-row">
+            <span className="earth-source-label">
+              <Github size={13} aria-hidden="true" /> SOURCE CODE
+            </span>
+            <p className="earth-source-body">
+              <a
+                href="https://github.com/ariefzzz5421/GDP"
+                target="_blank"
+                rel="noreferrer"
+              >
+                github.com/ariefzzz5421/GDP ↗
+              </a>{" "}
+              — The code, data pipeline and snapshots behind this page are
+              open source.
             </p>
           </div>
         </section>
