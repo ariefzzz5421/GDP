@@ -531,21 +531,25 @@ export default function Observatory({
               <span>PNG</span>
             </button>
             <button
-              aria-label="Download timeline as WebM video"
-              title="Download timeline as WebM video"
+              aria-label="Download timeline as MP4 video"
+              title="Download timeline as MP4 video"
               disabled={recording || !dataset}
               onClick={async () => {
                 if (!dataset || recording) return;
                 setRecording(true);
                 setNotice("Recording timeline video…");
                 try {
-                  await exportRaceVideo(
+                  const format = await exportRaceVideo(
                     dataset,
                     countries,
                     metric,
                     raceRows.map((r) => r.code),
                   );
-                  setNotice("Video downloaded.");
+                  setNotice(
+                    format === "mp4"
+                      ? "Video downloaded (MP4)."
+                      : "Video downloaded (WebM — this browser can't record MP4).",
+                  );
                 } catch (e) {
                   setNotice(
                     e instanceof Error
@@ -558,7 +562,7 @@ export default function Observatory({
               }}
             >
               <Video size={15} />
-              <span>{recording ? "Recording…" : "WebM"}</span>
+              <span>{recording ? "Recording…" : "MP4"}</span>
             </button>
             <button
               onClick={() => {

@@ -87,10 +87,21 @@ export async function exportRace(
 const sleep = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+/** MediaRecorder formats, in preference order: MP4 first, WebM as fallback. */
+const VIDEO_MIME_CANDIDATES = [
+  "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+  "video/mp4",
+  "video/webm;codecs=vp9",
+  "video/webm",
+] as const;
+
 /**
- * Records the bar-chart race across every year of the dataset as a WebM
- * video: the top 15 of the given country codes per year, ~140ms per year.
- * `onProgress` is called with a 0–1 fraction after each year is drawn.
+ * Records the bar-chart race across every year of the dataset as a video:
+ * the top 15 of the given country codes per year, ~140ms per year. The
+ * video is recorded as MP4 where the browser's MediaRecorder supports it,
+ * and falls back to WebM otherwise. `onProgress` is called with a 0–1
+ * fraction after each year is drawn. Returns the format actually recorded
+ * (`"mp4"` or `"webm"`) so callers can label the download honestly.
  */
 export async function exportRaceVideo(
   dataset: Dataset,
@@ -98,7 +109,7 @@ export async function exportRaceVideo(
   metric: Metric,
   codes: string[],
   onProgress?: (progress: number) => void,
-) {
+): Promise<"mp4" | "webm"> {
   if (
     typeof MediaRecorder === "undefined" ||
     typeof HTMLCanvasElement === "undefined" ||
@@ -186,13 +197,19 @@ export async function exportRaceVideo(
   drawYear(years[0]);
 
   const stream = canvas.captureStream(30);
-  const mimeType = MediaRecorder.isTypeSupported("video/webm")
-    ? "video/webm"
-    : undefined;
-  const recorder = new MediaRecorder(
-    stream,
-    mimeType ? { mimeType, videoBitsPerSecond: 5_000_000 } : undefined,
+  const mimeType = VIDEO_MIME_CANDIDATES.find((candidate) =>
+    MediaRecorder.isTypeSupported(candidate),
   );
+  const recorder = new MediaRecorder(stream, {
+    ...(mimeType ? { mimeType } : {}),
+    videoBitsPerSecond: 5_000_000,
+  });
+  // Trust the recorder's actual format over the requested one: browsers may
+  // substitute their default when the requested type is only partly usable.
+  const recordedType = recorder.mimeType || mimeType || "video/webm";
+  const format: "mp4" | "webm" = recordedType.includes("mp4")
+    ? "mp4"
+    : "webm";
   const chunks: Blob[] = [];
   recorder.ondataavailable = (event) => {
     if (event.data.size) chunks.push(event.data);
@@ -210,7 +227,8 @@ export async function exportRaceVideo(
   recorder.stop();
   await stopped;
 
-  const blob = new Blob(chunks, { type: mimeType ?? "video/webm" });
+  const blob = new Blob(chunks, { type: recordedType.split(";")[0] });
   if (!blob.size) throw Error("Video export failed");
-  download(blob, `gdp-${dataset.mode}-${metric}-timeline.webm`);
+  download(blob, `gdp-${dataset.mode}-${metric}-timeline.${format}`);
+  return format;
 }
