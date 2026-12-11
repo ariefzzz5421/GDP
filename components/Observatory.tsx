@@ -25,6 +25,7 @@ import {
   Video,
 } from "lucide-react";
 import HeroGlobe from "@/components/HeroGlobe";
+import GdpTape from "@/components/GdpTape";
 
 import manifest from "@/data/processed/manifest.json";
 
@@ -76,7 +77,7 @@ export default function Observatory({
   );
   const [metric, setMetric] = useState<Metric>("gdp");
   const [year, setYear] = useState(manifest.cohortYear);
-  const [cohort, setCohort] = useState("30");
+  const [cohort, setCohort] = useState("all");
   const [dynamicCohort, setDynamicCohort] = useState(false);
   const [selected, setSelected] = useState<string[]>([
     "USA",
@@ -462,6 +463,7 @@ export default function Observatory({
         </div>
       </section>
 
+      <GdpTape />
       <div className="source-ribbon">
         <span>
           <i /> BUILT ON PUBLIC DATA

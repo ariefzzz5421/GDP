@@ -4,9 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Globe2 } from "lucide-react";
+import { GLOBE_LABELS, GLOBE_LABEL_YEAR } from "@/lib/data/globe-labels";
+import { compact } from "@/lib/data/model";
 
-export default function GlobeCanvas() {
+export default function GlobeCanvas({ labels = true }: { labels?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
+  const labelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -69,7 +72,37 @@ export default function GlobeCanvas() {
     let disposed = false;
     let texture: THREE.Texture | undefined;
 
-    const render = () => { if (!contextLost) renderer.render(scene, camera); };
+    const labelPoints = GLOBE_LABELS.map((l) => {
+      const phi = ((90 - l.lat) * Math.PI) / 180;
+      const theta = ((l.lon + 180) * Math.PI) / 180;
+      return new THREE.Vector3(
+        -Math.sin(phi) * Math.cos(theta),
+        Math.cos(phi),
+        Math.sin(phi) * Math.sin(theta),
+      );
+    });
+    const tmp = new THREE.Vector3();
+    const camDir = new THREE.Vector3();
+    const render = () => {
+      if (contextLost) return;
+      renderer.render(scene, camera);
+      if (!labels) return;
+      const size = element.clientWidth;
+      camera.getWorldDirection(camDir);
+      labelPoints.forEach((point, i) => {
+        const el = labelRefs.current[i];
+        if (!el) return;
+        tmp.copy(point).applyQuaternion(globe.quaternion);
+        const facing = tmp.dot(camDir.clone().negate());
+        const projected = tmp.clone().project(camera);
+        const x = ((projected.x + 1) / 2) * size;
+        const y = ((1 - projected.y) / 2) * size;
+        const opacity = Math.max(0, Math.min(1, (facing - 0.12) / 0.35));
+        el.style.transform = `translate(-50%, -130%) translate(${x}px, ${y}px) scale(${0.82 + opacity * 0.18})`;
+        el.style.opacity = String(opacity);
+        el.style.visibility = opacity <= 0.01 ? "hidden" : "visible";
+      });
+    };
     const resize = () => {
       const size = element.clientWidth;
       if (!size) return;
@@ -170,7 +203,7 @@ export default function GlobeCanvas() {
       renderer.forceContextLoss(); // Release the GPU context when navigating away.
       renderer.domElement.remove();
     };
-  }, []);
+  }, [labels]);
 
   return (
     <div
@@ -181,6 +214,24 @@ export default function GlobeCanvas() {
       tabIndex={0}
     >
       {(!ready || failed) && <Globe2 className="globe-fallback" strokeWidth={0.6} aria-hidden="true" />}
+      {labels && ready && (
+        <div className="globe-labels" aria-hidden="true">
+          {GLOBE_LABELS.map((l, i) => (
+            <div
+              key={l.code}
+              className="globe-label"
+              ref={(el) => { labelRefs.current[i] = el; }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/flags/${l.iso2}.svg`} alt="" width={16} height={12} />
+              <span className="globe-label-rank">#{l.rank}</span>
+              <span>{compact(l.gdp)}</span>
+              <i className="globe-label-dot" />
+            </div>
+          ))}
+          <span className="globe-labels-caption">TOP 15 GDP · {GLOBE_LABEL_YEAR} · WORLD BANK</span>
+        </div>
+      )}
       <span className="sr-only">NASA Blue Marble Earth imagery.</span>
     </div>
   );

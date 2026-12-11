@@ -6,7 +6,7 @@ import { Globe2 } from "lucide-react";
 
 const GlobeCanvas = dynamic(() => import("@/components/GlobeCanvas"), { ssr: false });
 
-export default function HeroGlobe() {
+export default function HeroGlobe({ labels = true }: { labels?: boolean }) {
   const shell = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -29,7 +29,7 @@ export default function HeroGlobe() {
 
   return (
     <div className="orb" ref={shell}>
-      {visible ? <GlobeCanvas /> : <Globe2 className="globe-fallback" strokeWidth={0.6} aria-hidden="true" />}
+      {visible ? <GlobeCanvas labels={labels} /> : <Globe2 className="globe-fallback" strokeWidth={0.6} aria-hidden="true" />}
     </div>
   );
 }
