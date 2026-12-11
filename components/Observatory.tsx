@@ -59,11 +59,9 @@ const countryMap = new Map(countries.map((c) => [c.code, c]));
 
 const cache = new Map<Mode, Dataset>();
 
-const modes: { id: Mode; label: string; range: string }[] = [
-  { id: "modern", label: "Modern", range: "WORLD BANK" },
-  { id: "historical", label: "Historical", range: "MADDISON" },
-  { id: "outlook", label: "Outlook", range: "IMF WEO" },
-];
+// Single history-based dataset (Maddison Project, 1900-2022). The
+// Modern/Historical/Outlook mode switcher was removed by request.
+const mode: Mode = "historical";
 
 export default function Observatory({
   view,
@@ -72,11 +70,8 @@ export default function Observatory({
   view: "observatory" | "history" | "compare" | "rankings" | "country";
   initialCountry?: string;
 }) {
-  const [mode, setMode] = useState<Mode>(
-    view === "history" ? "historical" : "modern",
-  );
   const [metric, setMetric] = useState<Metric>("gdp");
-  const [year, setYear] = useState(manifest.cohortYear);
+  const [year, setYear] = useState(manifest.datasets[mode].maxYear);
   const [cohort, setCohort] = useState("all");
   const [dynamicCohort, setDynamicCohort] = useState(false);
   const [selected, setSelected] = useState<string[]>([
@@ -101,7 +96,7 @@ export default function Observatory({
   const [notice, setNotice] = useState("");
   const [recording, setRecording] = useState(false);
   // Video export range: null means "the current dataset's bound", so the
-  // range follows mode switches until the user types explicit years.
+  // range defaults to the full history until the user types explicit years.
   const [videoFrom, setVideoFrom] = useState<number | null>(null);
   const [videoTo, setVideoTo] = useState<number | null>(null);
   const [detail, setDetail] = useState<string | null>(null);
@@ -118,23 +113,14 @@ export default function Observatory({
 
   useEffect(() => {
     const q = new URLSearchParams(location.search);
-    const m = q.get("mode");
-    const activeMode = modes.some((x) => x.id === m)
-      ? (m as Mode)
-      : view === "history"
-        ? "historical"
-        : "modern";
-    setMode(activeMode);
-    const info = manifest.datasets[activeMode];
+    const info = manifest.datasets[mode];
     const y = Number(q.get("year"));
     setYear(
       q.has("year") && Number.isFinite(y)
         ? Math.max(info.minYear, Math.min(info.maxYear, Math.round(y)))
-        : activeMode === "historical"
-          ? 1900
-          : activeMode === "outlook"
-            ? 2026
-            : manifest.cohortYear,
+        : view === "history"
+          ? info.minYear
+          : info.maxYear,
     );
     if (q.get("metric") === "pc" || q.get("metric") === "pop")
       setMetric(q.get("metric") as Metric);
@@ -193,13 +179,12 @@ export default function Observatory({
           );
       });
     return () => controller.abort();
-  }, [mode, ready, retry]);
+  }, [ready, retry]);
 
   /* eslint-enable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (!ready) return;
     const q = new URLSearchParams({
-      mode,
       metric,
       year: String(year),
       cohort,
@@ -212,7 +197,6 @@ export default function Observatory({
     history.replaceState(null, "", `${location.pathname}?${q}`);
   }, [
     ready,
-    mode,
     metric,
     year,
     cohort,
@@ -246,12 +230,11 @@ export default function Observatory({
   }, [detail]);
 
   useEffect(() => {
-    if (mode === "historical")
-      fetch("/data/historical-sources.json")
+    fetch("/data/historical-sources.json")
         .then((r) => r.json())
-        .then(setSources)
-        .catch(() => {});
-  }, [mode]);
+      .then(setSources)
+      .catch(() => {});
+  }, []);
 
   const ranking = useMemo(
     () => (dataset ? ranked(dataset.rows, year, metric).filter((r) => metric !== "pop" || countryMap.get(r.code)?.national) : []),
@@ -306,14 +289,6 @@ export default function Observatory({
     : 0;
   const info = manifest.datasets[mode];
 
-  const switchMode = (m: Mode) => {
-    setPlaying(false);
-    setMode(m);
-    setVideoFrom(null);
-    setVideoTo(null);
-    const d = manifest.datasets[m];
-    setYear((y) => Math.min(d.maxYear, Math.max(d.minYear, y)));
-  };
 
   // Effective video range: user input (or the dataset bounds) clamped to
   // the current dataset, with the ends swapped if they are reversed. The
@@ -415,12 +390,8 @@ export default function Observatory({
                 <Info size={15} />
                 <p>
                   {metric === "pop"
-                    ? "Population uses source-reported counts. Historical estimates and IMF projections have different certainty; country boundaries can change."
-                    : mode === "modern"
-                    ? "Nominal GDP reflects both economic output and exchange rates. It is not adjusted for inflation."
-                    : mode === "historical"
-                      ? "Historical estimates use purchasing power parity. Modern flags identify series, not historical sovereignty."
-                      : "Forecasts are not outcomes. Each indicator has its own last actual year, supplied by the IMF."}
+                    ? "Population uses source-reported counts. Historical estimates carry uncertainty; country boundaries can change."
+                    : "Historical estimates use purchasing power parity (2011 international dollars). Modern flags identify series, not historical sovereignty."}
                 </p>
               </div>
               <div className="aside-range">
@@ -498,153 +469,6 @@ export default function Observatory({
       )}
 
       <section id="explorer" className="explorer section-anchor">
-        <div className="explorer-top">
-          <div className="mode-tabs" role="group" aria-label="GDP methodology">
-            {modes.map((m) => (
-              <button
-                key={m.id}
-                aria-pressed={mode === m.id}
-                onClick={() => switchMode(m.id)}
-                className={mode === m.id ? "active" : ""}
-              >
-                {m.label}
-                <small>{m.range}</small>
-              </button>
-            ))}
-          </div>
-          <div className="export-tools">
-            <button
-              aria-label="Download chart as PNG"
-              title="Download chart as PNG"
-              onClick={async () => {
-                if (dataset)
-                  try {
-                    await exportRace(
-                      raceRows,
-                      countries,
-                      dataset,
-                      metric,
-                      year,
-                    );
-                    setNotice("PNG downloaded.");
-                  } catch {
-                    setNotice("Image export failed. Please try again.");
-                  }
-              }}
-            >
-              <Download size={15} />
-              <span>PNG</span>
-            </button>
-            <button
-              aria-label="Download timeline as MP4 video"
-              title="Download timeline as MP4 video"
-              disabled={recording || !dataset}
-              onClick={async () => {
-                if (!dataset || recording) return;
-                setRecording(true);
-                setNotice("Recording timeline video…");
-                try {
-                  const [rangeStart, rangeEnd] = videoRange;
-                  const format = await exportRaceVideo(
-                    dataset,
-                    countries,
-                    metric,
-                    raceRows.map((r) => r.code),
-                    undefined,
-                    { startYear: rangeStart, endYear: rangeEnd },
-                  );
-                  setNotice(
-                    format === "mp4"
-                      ? `Video downloaded (MP4, ${rangeStart}–${rangeEnd}).`
-                      : `Video downloaded (WebM, ${rangeStart}–${rangeEnd} — this browser can't record MP4).`,
-                  );
-                } catch (e) {
-                  setNotice(
-                    e instanceof Error
-                      ? e.message
-                      : "Video export failed. Please try again.",
-                  );
-                } finally {
-                  setRecording(false);
-                }
-              }}
-            >
-              <Video size={15} />
-              <span>{recording ? "Recording…" : "MP4"}</span>
-            </button>
-            <span className="video-range" role="group" aria-label="Video year range">
-              <label>
-                From
-                <input
-                  type="number"
-                  aria-label="Video start year"
-                  min={info.minYear}
-                  max={info.maxYear}
-                  value={videoFromValue}
-                  disabled={recording || !dataset}
-                  onChange={(e) =>
-                    setVideoFrom(
-                      e.target.value === "" ? null : Number(e.target.value),
-                    )
-                  }
-                  onBlur={() =>
-                    setVideoFrom(clampVideoYear(videoFromValue, info.minYear))
-                  }
-                />
-              </label>
-              <label>
-                To
-                <input
-                  type="number"
-                  aria-label="Video end year"
-                  min={info.minYear}
-                  max={info.maxYear}
-                  value={videoToValue}
-                  disabled={recording || !dataset}
-                  onChange={(e) =>
-                    setVideoTo(
-                      e.target.value === "" ? null : Number(e.target.value),
-                    )
-                  }
-                  onBlur={() =>
-                    setVideoTo(clampVideoYear(videoToValue, info.maxYear))
-                  }
-                />
-              </label>
-            </span>
-            <button
-              onClick={() => {
-                if (dataset) {
-                  download(
-                    new Blob(
-                      [
-                        csv(
-                          dataset.rows.filter((r) =>
-                            raceRows.some((c) => c.code === r.code),
-                          ),
-                          dataset.source,
-                          dataset.unit,
-                        ),
-                      ],
-                      { type: "text/csv;charset=utf-8" },
-                    ),
-                    `gdp-${mode}.csv`,
-                  );
-                  setNotice(
-                    "CSV downloaded with all available years for the displayed economies.",
-                  );
-                }
-              }}
-            >
-              CSV
-            </button>
-            <button onClick={share}>
-              <Share2 size={15} />
-              <span>Share</span>
-            </button>
-          </div>
-        </div>
-
         <div className="chart-heading">
           <div>
             <h2>
@@ -782,7 +606,7 @@ export default function Observatory({
             </button>
           </div>
         ) : !dataset ? (
-          <div className="loading">Loading verified {mode} snapshot…</div>
+          <div className="loading">Loading verified historical snapshot…</div>
         ) : (
           <div className="chart-layout">
             <div className="race-column">
@@ -887,6 +711,140 @@ export default function Observatory({
               </option>
             ))}
           </select>
+        </div>
+
+        <div className="export-box">
+        <div className="export-tools">
+          <button
+            aria-label="Download chart as PNG"
+            title="Download chart as PNG"
+            onClick={async () => {
+              if (dataset)
+                try {
+                  await exportRace(
+                    raceRows,
+                    countries,
+                    dataset,
+                    metric,
+                    year,
+                  );
+                  setNotice("PNG downloaded.");
+                } catch {
+                  setNotice("Image export failed. Please try again.");
+                }
+            }}
+          >
+            <Download size={15} />
+            <span>PNG</span>
+          </button>
+          <button
+            aria-label="Download timeline as MP4 video"
+            title="Download timeline as MP4 video"
+            disabled={recording || !dataset}
+            onClick={async () => {
+              if (!dataset || recording) return;
+              setRecording(true);
+              setNotice("Recording timeline video…");
+              try {
+                const [rangeStart, rangeEnd] = videoRange;
+                const format = await exportRaceVideo(
+                  dataset,
+                  countries,
+                  metric,
+                  raceRows.map((r) => r.code),
+                  undefined,
+                  { startYear: rangeStart, endYear: rangeEnd },
+                );
+                setNotice(
+                  format === "mp4"
+                    ? `Video downloaded (MP4, ${rangeStart}–${rangeEnd}).`
+                    : `Video downloaded (WebM, ${rangeStart}–${rangeEnd} — this browser can't record MP4).`,
+                );
+              } catch (e) {
+                setNotice(
+                  e instanceof Error
+                    ? e.message
+                    : "Video export failed. Please try again.",
+                );
+              } finally {
+                setRecording(false);
+              }
+            }}
+          >
+            <Video size={15} />
+            <span>{recording ? "Recording…" : "MP4"}</span>
+          </button>
+          <span className="video-range" role="group" aria-label="Video year range">
+            <label>
+              From
+              <input
+                type="number"
+                aria-label="Video start year"
+                min={info.minYear}
+                max={info.maxYear}
+                value={videoFromValue}
+                disabled={recording || !dataset}
+                onChange={(e) =>
+                  setVideoFrom(
+                    e.target.value === "" ? null : Number(e.target.value),
+                  )
+                }
+                onBlur={() =>
+                  setVideoFrom(clampVideoYear(videoFromValue, info.minYear))
+                }
+              />
+            </label>
+            <label>
+              To
+              <input
+                type="number"
+                aria-label="Video end year"
+                min={info.minYear}
+                max={info.maxYear}
+                value={videoToValue}
+                disabled={recording || !dataset}
+                onChange={(e) =>
+                  setVideoTo(
+                    e.target.value === "" ? null : Number(e.target.value),
+                  )
+                }
+                onBlur={() =>
+                  setVideoTo(clampVideoYear(videoToValue, info.maxYear))
+                }
+              />
+            </label>
+          </span>
+          <button
+            onClick={() => {
+              if (dataset) {
+                download(
+                  new Blob(
+                    [
+                      csv(
+                        dataset.rows.filter((r) =>
+                          raceRows.some((c) => c.code === r.code),
+                        ),
+                        dataset.source,
+                        dataset.unit,
+                      ),
+                    ],
+                    { type: "text/csv;charset=utf-8" },
+                  ),
+                  "gdp-historical.csv",
+                );
+                setNotice(
+                  "CSV downloaded with all available years for the displayed economies.",
+                );
+              }
+            }}
+          >
+            CSV
+          </button>
+          <button onClick={share}>
+            <Share2 size={15} />
+            <span>Share</span>
+          </button>
+        </div>
         </div>
 
         {showEvents && (
@@ -1201,7 +1159,7 @@ export default function Observatory({
                 Highlight in chart
               </button>
               <Link
-                href={`/country/${dc.code.toLowerCase()}?mode=historical&compare=${dc.code}&highlight=${dc.code}`}
+                href={`/country/${dc.code.toLowerCase()}?compare=${dc.code}&highlight=${dc.code}`}
               >
                 View historical trend ↗
               </Link>
@@ -1217,7 +1175,7 @@ export default function Observatory({
               indicator; forecasts remain separate from World Bank and
               historical data.
             </p>
-            {mode === "historical" && (
+            {true && (
               <details>
                 <summary>
                   Original historical sources ({sources[dc.code]?.length ?? 0})

@@ -3487,3 +3487,11 @@ html[data-theme="light"] .toast {
   opacity: .85;
   display: flex;
 }
+
+/* Export controls below playback/Speed bar */
+.export-box {
+  margin-top: 14px; padding: 12px 16px;
+  border: 1px solid var(--line); border-radius: 18px;
+  background: rgba(127,227,177,.03);
+  display: flex; justify-content: center;
+}
