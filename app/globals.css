@@ -3417,3 +3417,32 @@ html[data-theme="light"] .toast {
 .orb:has(.sat-globe) { display: block; }
 .sat-globe { aspect-ratio: 1; height: auto; }
 .sat-globe .sat-globe-map.maplibregl-map { position: absolute; inset: 0; height: 100%; }
+
+/* Globe gesture fix: one-finger drag rotates the earth; vertical swipe
+   still scrolls the page (pan-y), pinch zooms. No zoom buttons/caption. */
+.sat-globe-map .maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan,
+.sat-globe-map .maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan .maplibregl-canvas {
+  touch-action: pan-y;
+}
+.sat-globe-pin, .sat-globe-dot { will-change: transform; }
+.sat-globe-map.is-moving .sat-globe-pin {
+  backdrop-filter: none; transition: none; box-shadow: none;
+}
+.sat-globe-map.is-moving .sat-globe-dot { box-shadow: none; }
+.sat-globe-map.is-moving .sat-globe-pin.is-small { opacity: .55; }
+@media (max-width: 900px) { .hero-aside { justify-content: center; } }
+.highlight-clear {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid #456b82; background: #15263a; color: #cfe6f5; cursor: pointer; flex-shrink: 0;
+}
+.highlight-clear:active { transform: scale(.92); }
+.projection-lines { width: 100%; height: auto; margin-top: 14px; display: block; }
+.projection-grid { stroke: rgba(140,220,250,.14); stroke-dasharray: 3 5; }
+.projection-axis { fill: var(--muted); font-size: 11px; font-weight: 650; }
+.projection-scrub-line { stroke: rgba(127,227,177,.65); stroke-dasharray: 4 4; }
+.projection-line, .projection-line-hit, .projection-flag { cursor: pointer; }
+.projection-lines .is-dim { opacity: .18; }
+.projection-lines g { transition: opacity .25s ease; }
+.projection-line-label { font-size: 13px; font-weight: 750; paint-order: stroke; stroke: #081426; stroke-width: 4; }
+.projection-2100 { margin-top: 12px; }
+.projection-region-dot { width: 20px; height: 15px; display: inline-block; border-radius: 3px; background: radial-gradient(circle at 50% 50%, #63c9ee 0 3px, rgba(99,201,238,.18) 4px); }

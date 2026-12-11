@@ -51,3 +51,23 @@ export const GOLDMAN_2075 = [
   { rank: 2, name: "India", iso2: "in", value: 52.5 },
   { rank: 3, name: "United States", iso2: "us", value: 51.5 },
 ];
+
+/**
+ * Benzell et al., "The Future of Global Economic Power" (Dec 2023),
+ * Global Gaidar Model baseline (univariate productivity catch-up):
+ * share of 2100 world GDP, %. Calibrated to 2017 UN demographics +
+ * IMF PPP data. Regions, not only countries — labelled as such.
+ * Table 11. Estimates under strong assumptions, not facts.
+ */
+export const GAIDAR_2100 = [
+  { rank: 1, name: "China", iso2: "cn", share: 27.0 },
+  { rank: 2, name: "India", iso2: "in", share: 16.2 },
+  { rank: 3, name: "United States", iso2: "us", share: 12.3 },
+  { rank: 4, name: "Western Europe (EU + Israel)", iso2: null, share: 11.9 },
+  { rank: 5, name: "Middle East & North Africa", iso2: null, share: 8.3 },
+  { rank: 6, name: "South Asia–Pacific (incl. Indonesia)", iso2: null, share: 7.4 },
+  { rank: 7, name: "Sub-Saharan Africa", iso2: null, share: 3.7 },
+  { rank: 8, name: "Japan · Korea · Singapore · Hong Kong", iso2: null, share: 3.5 },
+  { rank: 9, name: "Canada · Australia · New Zealand", iso2: null, share: 1.9 },
+  { rank: 10, name: "United Kingdom", iso2: "gb", share: 1.6 },
+];

@@ -90,7 +90,7 @@ export default function Observatory({
       ? [...new Set(["USA", "CHN", initialCountry])]
       : manifest.cohort.slice(0, 5),
   );
-  const [highlight, setHighlight] = useState(initialCountry);
+  const [highlight, setHighlight] = useState<string | null>(initialCountry);
   const [speed, setSpeed] = useState(1);
   const [playing, setPlaying] = useState(false);
   const [loadedDataset, setDataset] = useState<Dataset | null>(null);
@@ -152,7 +152,8 @@ export default function Observatory({
     const comp = parse("compare");
     if (comp) setCompare([...new Set(comp)].slice(0, 5));
     const h = q.get("highlight");
-    if (h && countryMap.has(h)) setHighlight(h);
+    if (h === "none") setHighlight(null);
+    else if (h && countryMap.has(h)) setHighlight(h);
     const s = Number(q.get("speed"));
     if ([0.5, 1, 2, 4].includes(s)) setSpeed(s);
     setReady(true);
@@ -205,7 +206,7 @@ export default function Observatory({
       dynamic: dynamicCohort ? "1" : "0",
       countries: selected.join(","),
       compare: compare.join(","),
-      highlight,
+      highlight: highlight ?? "none",
       speed: String(speed),
     });
     history.replaceState(null, "", `${location.pathname}?${q}`);
@@ -296,12 +297,13 @@ export default function Observatory({
     [compared, gdpRankByCode],
   );
 
-  const focusedCountry = countryMap.get(highlight) ?? countryMap.get("IDN")!;
-  const focusedObservation = ranking.find(
-    (r) => r.code === focusedCountry.code,
-  );
-  const focusedRank =
-    ranking.findIndex((r) => r.code === focusedCountry.code) + 1;
+  const focusedCountry = highlight ? countryMap.get(highlight) ?? null : null;
+  const focusedObservation = focusedCountry
+    ? ranking.find((r) => r.code === focusedCountry.code)
+    : undefined;
+  const focusedRank = focusedCountry
+    ? ranking.findIndex((r) => r.code === focusedCountry.code) + 1
+    : 0;
   const info = manifest.datasets[mode];
 
   const switchMode = (m: Mode) => {
@@ -377,7 +379,7 @@ export default function Observatory({
             ? `${countryMap.get(initialCountry)?.name}. In perspective.`
             : "The world economy. In motion.";
 
-  const focusContent = (
+  const focusContent = focusedCountry ? (
     <>
               <p className="eyebrow">IN FOCUS</p>
               <Flag country={focusedCountry} />
@@ -427,7 +429,7 @@ export default function Observatory({
                 <span>{info.maxYear}</span>
               </div>
     </>
-  );
+  ) : null;
 
   return (
     <main id="main" className="page">
@@ -449,17 +451,6 @@ export default function Observatory({
         </div>
         <div className="hero-aside">
           <HeroGlobe />
-          <div className="hero-index">
-            <span>1900 — TODAY</span>
-            <p>
-              A longer view.
-              <br />A clearer perspective.
-            </p>
-            <a href="#explorer">EXPLORE THE DATA ↓</a>
-            <small className="globe-hint">
-              DRAG · PINCH TO ZOOM · TAP A PIN TO FLY THERE
-            </small>
-          </div>
         </div>
       </section>
 
@@ -731,8 +722,9 @@ export default function Observatory({
               if (cohort === "selected" && !selected.includes(code))
                 setSelected([...selected, code]);
             }}
+            onClear={() => setHighlight(null)}
           />
-          {dataset && (
+          {dataset && focusContent && (
             <aside className="chart-aside mobile-focus-panel">
               {focusContent}
             </aside>
@@ -799,7 +791,7 @@ export default function Observatory({
                 countries={countries}
                 metric={metric}
                 year={year}
-                highlight={highlight}
+                highlight={highlight ?? ""}
                 onCountry={(code) => {
                   setPlaying(false);
                   setDetail(code);
@@ -813,7 +805,7 @@ export default function Observatory({
                 all bars · Select an economy for details
               </p>
             </div>
-            <aside className="chart-aside">{focusContent}</aside>
+            {focusContent && <aside className="chart-aside">{focusContent}</aside>}
           </div>
         )}
 
@@ -959,7 +951,7 @@ export default function Observatory({
                 setDetail(code);
               }}
               onYear={selectYear}
-              highlight={highlight}
+              highlight={highlight ?? ""}
             />
           )}
 
@@ -1075,7 +1067,7 @@ export default function Observatory({
                 setDetail(code);
               }}
               onYear={selectYear}
-              highlight={highlight}
+              highlight={highlight ?? ""}
             />
           )}
         </>

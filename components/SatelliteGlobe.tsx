@@ -2,7 +2,7 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
-import { Minus, Plus, X } from "lucide-react";
+import { X } from "lucide-react";
 import { GLOBE_LABELS, GLOBE_LABEL_YEAR, type GlobeLabel } from "@/lib/data/globe-labels";
 import { compact } from "@/lib/data/model";
 
@@ -28,7 +28,7 @@ const CHIP_OFFSETS: Record<string, [number, number]> = {
  */
 export default function SatelliteGlobe() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<{ flyTo: (o: object) => void; zoomIn: (o?: object) => void; zoomOut: (o?: object) => void; remove: () => void } | null>(null);
+  const mapRef = useRef<{ flyTo: (o: object) => void; remove: () => void } | null>(null);
   const markersRef = useRef<Map<string, HTMLElement>>(new Map());
   const [selected, setSelected] = useState<GlobeLabel | null>(null);
   const [flying, setFlying] = useState<GlobeLabel | null>(null);
@@ -70,7 +70,15 @@ export default function SatelliteGlobe() {
         dragRotate: false,
         pitchWithRotate: false,
         touchPitch: false,
-        cooperativeGestures: true,
+        // One finger drags the earth. Page scroll stays usable via
+        // touch-action: pan-y in globals.css (vertical = scroll page,
+        // horizontal = rotate, pinch = zoom).
+        cooperativeGestures: false,
+        // Smooth on phones: cap render resolution, no tile fade work,
+        // momentum glide after a flick.
+        pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+        fadeDuration: 0,
+        dragPan: { linearity: 0.25, maxSpeed: 1600, deceleration: 2200 },
       });
       mapRef.current = map as never;
       map.on("load", () => map.resize());
@@ -147,6 +155,32 @@ export default function SatelliteGlobe() {
         markersRef.current.set(c.code, el);
       });
 
+      // Vertical one-finger swipes scroll the page, horizontal drags spin
+      // the earth: intercept vertical-dominant moves before MapLibre can
+      // preventDefault them (touch-action: pan-y does the rest).
+      const host = containerRef.current;
+      let touchStart: { x: number; y: number } | null = null;
+      let verticalScroll = false;
+      const onTouchStart = (e: TouchEvent) => {
+        if (e.touches.length === 1) {
+          touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          verticalScroll = false;
+        } else touchStart = null;
+      };
+      const onTouchMove = (e: TouchEvent) => {
+        if (!touchStart || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - touchStart.x;
+        const dy = e.touches[0].clientY - touchStart.y;
+        if (!verticalScroll && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx) * 1.4) verticalScroll = true;
+        if (verticalScroll) e.stopPropagation();
+      };
+      host?.addEventListener("touchstart", onTouchStart, { capture: true, passive: true });
+      host?.addEventListener("touchmove", onTouchMove, { capture: true, passive: true });
+      (map as unknown as { _touchCleanup?: () => void })._touchCleanup = () => {
+        host?.removeEventListener("touchstart", onTouchStart, { capture: true });
+        host?.removeEventListener("touchmove", onTouchMove, { capture: true });
+      };
+
       let interacting = false;
       let idleTimer = 0;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -158,17 +192,28 @@ export default function SatelliteGlobe() {
       };
       map.on("mouseup", release);
       map.on("touchend", release);
+      // While the camera moves, strip expensive paint (blur/shadows) from
+      // the 60 pin/dot markers so drags stay at 60fps; restore at rest.
+      let moveRaf = 0;
+      map.on("movestart", () => containerRef.current?.classList.add("is-moving"));
+      map.on("moveend", () => containerRef.current?.classList.remove("is-moving"));
       const density = () => {
-        const z = map.getZoom();
-        containerRef.current?.classList.toggle("zoom-far", z < 1.7);
-        containerRef.current?.classList.toggle("zoom-near", z >= 2.4);
+        cancelAnimationFrame(moveRaf);
+        moveRaf = requestAnimationFrame(() => {
+          const z = map.getZoom();
+          containerRef.current?.classList.toggle("zoom-far", z < 1.7);
+          containerRef.current?.classList.toggle("zoom-near", z >= 2.4);
+        });
       };
       map.on("zoom", density);
       density();
-      const spin = () => {
-        if (!reduced && !interacting && !selectedRef.current && map.getZoom() < 1.8) {
+      let last = performance.now();
+      const spin = (now: number) => {
+        const dt = Math.min(now - last, 50);
+        last = now;
+        if (!reduced && !interacting && !selectedRef.current && !document.hidden && map.getZoom() < 1.8) {
           const center = map.getCenter();
-          center.lng -= 0.03;
+          center.lng -= 0.0018 * dt; // ~1.8°/s, frame-rate independent
           map.setCenter(center);
         }
         raf = requestAnimationFrame(spin);
@@ -181,7 +226,8 @@ export default function SatelliteGlobe() {
       cancelled = true;
       cancelAnimationFrame(raf);
       window.clearTimeout(flyTimer.current);
-      (mapRef.current as unknown as { _ro?: ResizeObserver } | null)?._ro?.disconnect();
+      (mapRef.current as unknown as { _ro?: ResizeObserver; _touchCleanup?: () => void } | null)?._ro?.disconnect();
+      (mapRef.current as unknown as { _touchCleanup?: () => void } | null)?._touchCleanup?.();
       mapRef.current?.remove();
       mapRef.current = null;
       markersRef.current.clear();
@@ -216,14 +262,6 @@ export default function SatelliteGlobe() {
         role="img"
         aria-label={`Satellite Earth globe with the top 30 GDP countries pinned. Drag to rotate, pinch or scroll to zoom, tap a pin to fly to that country.`}
       />
-      <div className="sat-globe-zoom" role="group" aria-label="Globe zoom">
-        <button type="button" aria-label="Zoom in" onClick={() => mapRef.current?.zoomIn({ duration: 350 })}>
-          <Plus size={16} />
-        </button>
-        <button type="button" aria-label="Zoom out" onClick={() => mapRef.current?.zoomOut({ duration: 350 })}>
-          <Minus size={16} />
-        </button>
-      </div>
       {flying && (
         <div className="sat-globe-flying" aria-live="polite">
           <span>FLYING TO</span>
@@ -250,7 +288,6 @@ export default function SatelliteGlobe() {
           </span>
         </div>
       )}
-      <span className="sat-globe-caption">TOP 30 GDP · {GLOBE_LABEL_YEAR} · TAP A PIN TO FLY THERE</span>
     </div>
   );
 }

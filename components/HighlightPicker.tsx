@@ -1,16 +1,18 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Focus, Search } from "lucide-react";
+import { ChevronDown, Focus, Search, X } from "lucide-react";
 import Flag from "@/components/Flag";
 import type { Country } from "@/lib/data/model";
 export default function HighlightPicker({
   countries,
   country,
   onSelect,
+  onClear,
 }: {
   countries: Country[];
-  country: Country;
+  country: Country | null;
   onSelect: (code: string) => void;
+  onClear: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -54,10 +56,24 @@ export default function HighlightPicker({
           setOpen((v) => !v);
         }}
       >
-        <Flag country={country} />
-        <span>{country.name}</span>
+        {country ? <Flag country={country} /> : null}
+        <span>{country ? country.name : "None"}</span>
         <ChevronDown size={15} />
       </button>
+      {country && (
+        <button
+          type="button"
+          className="highlight-clear"
+          aria-label={`Clear highlight (${country.name})`}
+          title="Clear highlight"
+          onClick={() => {
+            onClear();
+            setOpen(false);
+          }}
+        >
+          <X size={14} />
+        </button>
+      )}
       {open && (
         <div className="highlight-menu">
           <label className="highlight-search">
@@ -79,7 +95,7 @@ export default function HighlightPicker({
               <button
                 type="button"
                 role="option"
-                aria-selected={country.code === c.code}
+                aria-selected={country?.code === c.code}
                 key={c.code}
                 onClick={() => {
                   onSelect(c.code);
