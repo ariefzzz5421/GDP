@@ -28,8 +28,18 @@ test("snapshots have unique source/year/country observations and valid numeric v
 });
 test("methodologies and status boundaries remain separate", () => {
   assert.equal(historical.minYear, 1900);
-  assert.equal(historical.maxYear, 2022);
-  assert.ok(historical.rows.every((r) => r.status === "historical estimate"));
+  assert.equal(historical.maxYear, 2025);
+  // Maddison through 2022; 2023-2025 is a flagged World Bank PPP splice.
+  assert.ok(
+    historical.rows
+      .filter((r) => r.year <= 2022)
+      .every((r) => r.status === "historical estimate"),
+  );
+  const spliced = historical.rows.filter((r) => r.year > 2022);
+  assert.ok(spliced.length > 400);
+  assert.ok(spliced.every((r) => r.status === "spliced estimate"));
+  assert.ok(spliced.every((r) => r.popStatus === "actual"));
+  assert.match(historical.source, /splice/);
   assert.ok(modern.rows.every((r) => r.status === "actual"));
   assert.ok(
     outlook.rows

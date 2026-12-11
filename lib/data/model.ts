@@ -1,7 +1,7 @@
 export type Mode = "modern" | "historical" | "outlook";
 export type Metric = "gdp" | "pc" | "pop";
 export type Status =
-  "actual" | "historical estimate" | "estimate" | "projection";
+  "actual" | "historical estimate" | "estimate" | "projection" | "spliced estimate";
 export type Country = {
   code: string;
   iso2: string;

@@ -568,12 +568,7 @@ button svg {
 }
 .highlight-selector .flag {
   width: 16px;
-}
-.chart-toolbar .event-toggle {
-  margin-left: auto;
-  gap: 6px;
-}
-.chart-layout {
+}.chart-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 232px;
   gap: 28px;
@@ -740,11 +735,6 @@ button svg {
   margin-top: 10px;
   color: #506079;
 }
-.chart-hint {
-  color: var(--text-quiet);
-  font-size: 10px;
-  margin-top: 12px;
-}
 .chart-aside {
   border-left: 1px solid var(--line);
   padding: 10px 0 0 25px;
@@ -881,61 +871,7 @@ button svg {
 .playback > select {
   font-size: 10px;
   background: transparent;
-}
-.event-strip {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px 20px;
-  padding: 14px 28px;
-  border-top: 1px solid var(--line);
-}
-.event-strip > span {
-  font-size: 8px;
-  letter-spacing: 1px;
-  color: #71839a;
-}
-.event-strip button {
-  border: 0;
-  background: none;
-  padding: 0;
-  min-height: 30px;
-  color: #9bacc1;
-  font-size: 9px;
-  gap: 7px;
-}
-.event-strip button i {
-  width: 5px;
-  height: 5px;
-  background: #a88d62;
-  border-radius: 50%;
-}
-.event-strip button span {
-  color: #5f758e;
-  font-size: 8px;
-}
-.event-explainer {
-  margin: 0 28px 16px;
-  border-left: 2px solid var(--gold);
-  background: #192334;
-  padding: 16px;
-  display: flex;
-  gap: 18px;
-  align-items: flex-start;
-  font-size: 12px;
-}
-.event-explainer strong {
-  color: var(--gold);
-}
-.event-explainer p {
-  margin: 6px 0;
-  color: #a7b5c6;
-}
-.event-explainer a {
-  color: var(--cyan);
-  font-size: 11px;
-}
-.chart-footnote {
+}.chart-footnote {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1510,11 +1446,7 @@ td:nth-child(-n + 2) {
   }
   .source-ribbon {
     gap: 22px;
-  }
-  .chart-toolbar .event-toggle {
-    margin-left: 0;
-  }
-  .chart-layout {
+  }  .chart-layout {
     grid-template-columns: minmax(0, 1fr) 195px;
     gap: 20px;
   }
@@ -1530,14 +1462,7 @@ td:nth-child(-n + 2) {
   }
   .chart-grid {
     left: 160px;
-  }
-  .event-strip {
-    gap: 5px 15px;
-  }
-  .event-strip button span {
-    display: none;
-  }
-}
+  }}
 
 @media (max-width: 900px) {
   .nav-shell {
@@ -1768,12 +1693,7 @@ td:nth-child(-n + 2) {
   }
   .chart-toolbar > select {
     width: 100%;
-  }
-  .chart-toolbar .event-toggle {
-    font-size: 9px;
-    min-height: 35px;
-  }
-  .chart-layout {
+  }  .chart-layout {
     padding: 0 12px 15px;
   }
   .race-viewport {
@@ -1829,11 +1749,7 @@ td:nth-child(-n + 2) {
   .year-watermark small {
     font-size: 7px;
   }
-  .chart-hint {
-    font-size: 8px;
-    line-height: 1.8;
-  }
-  .playback {
+    .playback {
     flex-wrap: wrap;
     padding: 20px 14px;
     gap: 12px;
@@ -1869,26 +1785,7 @@ td:nth-child(-n + 2) {
     width: 78px;
     font-size: 9px;
     padding: 6px;
-  }
-  .event-strip {
-    padding: 10px 14px;
-    gap: 5px 16px;
-  }
-  .event-strip > span {
-    width: 100%;
-    font-size: 7px;
-  }
-  .event-strip button {
-    min-height: 35px;
-    font-size: 9px;
-  }
-  .event-explainer {
-    margin: 0 12px 12px;
-    padding: 12px;
-    font-size: 11px;
-    gap: 7px;
-  }
-  .chart-footnote {
+  }  .chart-footnote {
     padding: 12px 14px;
     flex-wrap: wrap;
     gap: 8px;
@@ -2269,7 +2166,7 @@ html[data-theme="light"] .explorer {
 html[data-theme="light"] :is(.race-axis, .playback, .chart-footnote, .coverage-note) {
   background: #edf3f7;
 }
-html[data-theme="light"] :is(.search, .country-chips button, .event-explainer, .country-dialog, .toast) {
+html[data-theme="light"] :is(.search, .country-chips button, .country-dialog, .toast) {
   background: #ffffff;
 }
 html[data-theme="light"] :is(.highlight-trigger, .highlight-menu, .highlight-selector) {
@@ -2337,7 +2234,7 @@ html[data-theme="light"] .positive {
 html[data-theme="light"] .flag {
   box-shadow: 0 0 0 1px #69839955;
 }
-html[data-theme="light"] :is(.edition, .brand-caption, .nav-note, .hero > div > p, .hero-index p, .source-ribbon, .source-ribbon a:last-child, .mode-tabs small, .chart-heading p:not(.eyebrow), .chart-toolbar label, .chart-toolbar > select, .race-axis, .race-label, .race-label small, .bar-value, .chart-aside .eyebrow, .chart-aside > .muted, .focus-rank span, .aside-note, .aside-range, .transport button, .timeline-labels, .event-strip > span, .event-strip button, .event-strip button span, .chart-footnote, .coverage-note, .section-heading .eyebrow, .comparison-endpoints span, .comparison-endpoints small, .table-toolbar p, .table-toolbar > label:last-child, .country-cell small, .rank-cell, .editorial > div:last-child, .site-footer, .detail-stats small, .detail-stats span, .methodology .intro, .methodology section p, .methodology ul, .highlight-caption) {
+html[data-theme="light"] :is(.edition, .brand-caption, .nav-note, .hero > div > p, .hero-index p, .source-ribbon, .source-ribbon a:last-child, .mode-tabs small, .chart-heading p:not(.eyebrow), .chart-toolbar label, .chart-toolbar > select, .race-axis, .race-label, .race-label small, .bar-value, .chart-aside .eyebrow, .chart-aside > .muted, .focus-rank span, .aside-note, .aside-range, .transport button, .timeline-labels, .chart-footnote, .coverage-note, .section-heading .eyebrow, .comparison-endpoints span, .comparison-endpoints small, .table-toolbar p, .table-toolbar > label:last-child, .country-cell small, .rank-cell, .editorial > div:last-child, .site-footer, .detail-stats small, .detail-stats span, .methodology .intro, .methodology section p, .methodology ul, .highlight-caption) {
   color: #4c6275;
 }
 html[data-theme="light"] :is(.race-label, .bar-value, .country-cell, .focus-rank strong, .footer-logo, .highlight-trigger, .highlight-options button, .chart-aside h3) {
@@ -2806,12 +2703,14 @@ html[data-theme="light"] .toast {
 .earth-population-value {
   font-family: var(--font-oswald), sans-serif;
   font-weight: 700;
-  font-size: clamp(40px, 5.4vw, 66px);
+  font-size: clamp(48px, 7vw, 80px);
   line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--white);
+  letter-spacing: .4px;
+  color: var(--cyan);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
+.earth-population-label svg { color: var(--cyan); flex: none; }
 .earth-population-note {
   font-size: 11px;
   color: var(--text-quiet);
@@ -3131,7 +3030,7 @@ html[data-theme="light"] .toast {
     padding-left: 14px;
   }
   .earth-population-value {
-    font-size: clamp(32px, 10vw, 44px);
+    font-size: clamp(44px, 13vw, 56px);
   }
   .earth-section {
     margin-top: 48px;
@@ -3282,6 +3181,7 @@ html[data-theme="light"] .toast {
 .sat-globe-preview-rank img { border-radius: 2px; }
 .sat-globe-preview strong { display: block; font-size: 34px; line-height: 1.15; color: #fff; font-variant-numeric: tabular-nums; }
 .sat-globe-preview span { font-size: 11px; color: #9db8d6; }
+.sat-globe-preview-population { display: block; margin-top: 3px; font-variant-numeric: tabular-nums; }
 .sat-globe-preview-close {
   position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%;
   display: grid; place-items: center; border: 0; background: rgba(255,255,255,.08); color: #dff3ff; cursor: pointer;
@@ -3472,20 +3372,30 @@ html[data-theme="light"] .toast {
 }
 @media (prefers-reduced-motion: reduce) { .spin-earth { animation: none; } }
 
-/* Platforms stat cards: live population counter + icon under each card */
+/* Platforms: world population hero (no card, centered) + stat cards
+   with icons inline left of their headers */
+.world-population {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 6px 0 34px;
+}
+.earth-fact-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.earth-fact-label svg { color: var(--cyan); flex: none; }
+.world-population-label { justify-content: center; }
 .earth-fact-value--live {
-  font-size: clamp(33px, 9.2vw, 46px);
+  font-size: clamp(46px, 13.5vw, 88px);
   font-weight: 700;
+  line-height: 1.05;
   letter-spacing: .4px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-.stat-card-icon {
-  margin-top: auto;
-  padding-top: 12px;
-  color: var(--cyan);
-  opacity: .85;
-  display: flex;
 }
 
 /* Export controls below playback/Speed bar */

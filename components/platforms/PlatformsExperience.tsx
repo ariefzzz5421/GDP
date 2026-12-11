@@ -12,7 +12,7 @@ import {
   platformShare,
   type PlatformSource,
 } from "@/lib/data/platforms";
-import { POPULATION_GROWTH_PER_SECOND, populationAt } from "@/lib/data/earth";
+import { populationAt } from "@/lib/data/earth";
 
 const sourceIcons: Record<PlatformSource["id"], typeof BarChart3> = {
   rankings: BarChart3,
@@ -34,24 +34,14 @@ const metaCount = PLATFORMS.filter((p) => p.owner === "Meta").length;
 
 const stats = [
   {
-    label: "World population",
-    value: formatBillions(WORLD_POPULATION_2026),
-    icon: Globe2,
-    live: true,
-    detail:
-      `Live estimate — UN World Population Prospects 2024 model, growing by about 69 million a year (≈${POPULATION_GROWTH_PER_SECOND.toFixed(1)} people every second). The denominator for every share on this page.`,
-  },
-  {
     label: "Social media identities",
     icon: Users,
-    live: false,
     value: formatBillions(SOCIAL_IDENTITIES),
     detail: `${Math.round(platformShare(SOCIAL_IDENTITIES))}% of humanity has at least one social account — identities, not unique people.`,
   },
   {
     label: "Top-10 accounts combined",
     icon: Layers,
-    live: false,
     value: formatBillions(TOTAL_PLATFORM_USERS),
     detail: `${Math.round(platformShare(TOTAL_PLATFORM_USERS))}% of the world population — more accounts than people, because one person holds many.`,
   },
@@ -122,25 +112,26 @@ export default function PlatformsExperience() {
       </section>
 
       <section className="platforms-stats" aria-label="Headline numbers">
+        <div className="world-population reveal">
+          <span className="earth-fact-label world-population-label">
+            <Globe2 size={16} strokeWidth={1.8} aria-hidden="true" />
+            <span className="live-dot" aria-hidden="true" /> World population
+          </span>
+          <LivePopulation />
+        </div>
         <div className="earth-facts-grid">
           {stats.map((stat, index) => (
             <article
               key={stat.label}
               className="earth-fact reveal"
-              style={{ transitionDelay: `${(index % 3) * 90}ms` }}
+              style={{ transitionDelay: `${index * 90}ms` }}
             >
               <span className="earth-fact-label">
-                {stat.live && <span className="live-dot" aria-hidden="true" />} {stat.label}
+                <stat.icon size={15} strokeWidth={1.8} aria-hidden="true" />{" "}
+                {stat.label}
               </span>
-              {stat.live ? (
-                <LivePopulation />
-              ) : (
-                <strong className="earth-fact-value">{stat.value}</strong>
-              )}
+              <strong className="earth-fact-value">{stat.value}</strong>
               <p>{stat.detail}</p>
-              <span className="stat-card-icon" aria-hidden="true">
-                <stat.icon size={26} strokeWidth={1.6} />
-              </span>
             </article>
           ))}
         </div>

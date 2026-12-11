@@ -43,8 +43,6 @@ import {
   type Country,
 } from "@/lib/data/model";
 
-import { events } from "@/lib/data/events";
-
 import RaceChart from "@/components/charts/RaceChart";
 
 import Leaderboard from "@/components/leaderboard/Leaderboard";
@@ -59,7 +57,8 @@ const countryMap = new Map(countries.map((c) => [c.code, c]));
 
 const cache = new Map<Mode, Dataset>();
 
-// Single history-based dataset (Maddison Project, 1900-2022). The
+// Single history-based dataset (Maddison Project 1900-2022, spliced
+// with World Bank WDI PPP through 2025; see scripts/extend-historical.mjs). The
 // Modern/Historical/Outlook mode switcher was removed by request.
 const mode: Mode = "historical";
 
@@ -100,8 +99,6 @@ export default function Observatory({
   const [videoFrom, setVideoFrom] = useState<number | null>(null);
   const [videoTo, setVideoTo] = useState<number | null>(null);
   const [detail, setDetail] = useState<string | null>(null);
-  const [event, setEvent] = useState<number | null>(null);
-  const [showEvents, setShowEvents] = useState(true);
   const [resetKey, setResetKey] = useState(0);
   const [countrySearch, setCountrySearch] = useState("");
   const [reduced, setReduced] = useState(false);
@@ -391,7 +388,7 @@ export default function Observatory({
                 <p>
                   {metric === "pop"
                     ? "Population uses source-reported counts. Historical estimates carry uncertainty; country boundaries can change."
-                    : "Historical estimates use purchasing power parity (2011 international dollars). Modern flags identify series, not historical sovereignty."}
+                    : "Purchasing power parity (2011 international dollars). 2023–2025 is spliced from World Bank PPP data at each country’s 2022 level. Modern flags identify series, not historical sovereignty."}
                 </p>
               </div>
               <div className="aside-range">
@@ -553,14 +550,6 @@ export default function Observatory({
               {focusContent}
             </aside>
           )}
-          <label className="event-toggle">
-            <input
-              type="checkbox"
-              checked={showEvents}
-              onChange={(e) => setShowEvents(e.target.checked)}
-            />{" "}
-            Historical events
-          </label>
         </div>
 
         {cohort === "selected" && (
@@ -624,10 +613,6 @@ export default function Observatory({
                 unit={metricUnit(metric, info.unit)}
                 source={info.source}
               />
-              <p className="chart-hint">
-                {raceRows.length} economies shown · Scroll the chart to explore
-                all bars · Select an economy for details
-              </p>
             </div>
             {focusContent && <aside className="chart-aside">{focusContent}</aside>}
           </div>
@@ -846,53 +831,6 @@ export default function Observatory({
           </button>
         </div>
         </div>
-
-        {showEvents && (
-          <div className="event-strip">
-            <span>TURNING POINTS</span>
-            {events
-              .filter((e) => e.year >= info.minYear && e.year <= info.maxYear)
-              .map((e) => (
-                <button
-                  className={year === e.year ? "active" : ""}
-                  key={e.year}
-                  onClick={() => {
-                    setEvent(e.year);
-                    selectYear(e.year);
-                  }}
-                >
-                  <i />
-                  {e.year} <span>{e.title}</span>
-                </button>
-              ))}
-          </div>
-        )}
-        {event && showEvents && (
-          <div className="event-explainer">
-            <div>
-              <strong>
-                {events.find((e) => e.year === event)?.title} · {event}
-              </strong>
-              <p>
-                {events.find((e) => e.year === event)?.text} These annotations
-                provide context, not a causal explanation for every movement.
-              </p>
-              <a
-                href={events.find((e) => e.year === event)?.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Read the source ↗
-              </a>
-            </div>
-            <button
-              aria-label="Close event explanation"
-              onClick={() => setEvent(null)}
-            >
-              <X size={16} />
-            </button>
-          </div>
-        )}
 
       </section>
 

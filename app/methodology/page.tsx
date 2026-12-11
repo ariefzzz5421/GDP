@@ -116,8 +116,13 @@ export default function Methodology() {
       <section>
         <SectionTitle icon={History}>The long view: Maddison Project</SectionTitle>
         <p>
-          Historical data use the Maddison Project Database 2023, covering this
-          explorer’s 1900–2022 period. GDP per capita is reported in 2011
+          Historical data use the Maddison Project Database 2023 for
+          1900–2022, extended to 2025 by splicing World Bank WDI GDP PPP
+          (constant 2021 international dollars, NY.GDP.MKTP.PP.KD) onto each
+          country’s Maddison 2022 level, so 2023–2025 stays on the same 2011
+          international-dollar PPP basis. Spliced GDP and per-capita values
+          are labelled “spliced estimate”; population and real growth for
+          those years are World Bank actuals. GDP per capita is reported in 2011
           international dollars. Total GDP is derived only where both GDP per
           capita and population are available: GDP per capita × population (in
           thousands) × 1,000. The derived total is not a separate reported
@@ -126,7 +131,7 @@ export default function Methodology() {
           thousands of persons by 1,000.
         </p>
         <p>
-          All historical observations are labelled historical estimates. Source
+          Maddison observations are labelled historical estimates. Source
           estimates may incorporate reconstruction, interpolation and
           extrapolation; this application adds no interpolation or missing-year
           values. Early observations and boundary conventions carry substantial

@@ -164,6 +164,7 @@ export default function EarthExperience() {
           </p>
           <div className="earth-population" aria-live="off">
             <span className="earth-population-label">
+              <Globe2 size={16} strokeWidth={1.8} aria-hidden="true" />
               <span className="live-dot" /> WORLD POPULATION · RIGHT NOW (EST.)
             </span>
             <strong className="earth-population-value">

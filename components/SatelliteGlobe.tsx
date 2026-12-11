@@ -276,6 +276,10 @@ export default function SatelliteGlobe() {
             GDP {GLOBE_LABEL_YEAR} · growth {selected.growth >= 0 ? "+" : ""}
             {selected.growth.toFixed(2)}% · World Bank
           </span>
+          <span className="sat-globe-preview-population">
+            Population {GLOBE_LABEL_YEAR} ·{" "}
+            {selected.population.toLocaleString("en-US")} · World Bank
+          </span>
         </div>
       )}
     </div>
