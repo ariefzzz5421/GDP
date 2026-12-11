@@ -11,6 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import manifest from "@/data/processed/manifest.json";
+import GdpFormula from "@/components/GdpFormula";
 
 function SectionTitle({
   icon: Icon,
@@ -38,6 +39,7 @@ export default function Methodology() {
         <br />
         Honest perspective.
       </h1>
+      <GdpFormula />
       <p className="intro">
         Economic history is a collection of carefully constructed estimates, not
         one perfectly comparable line. This observatory keeps the definitions

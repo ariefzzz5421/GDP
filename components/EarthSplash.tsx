@@ -111,13 +111,9 @@ export default function EarthSplash() {
       onClick={dismiss}
     >
       <canvas ref={canvasRef} className="wind-splash-canvas" aria-hidden="true" />
-      <div className="wind-splash-earth">
+      <div className="wind-splash-earth unmask-earth">
         <HeroGlobe labels={false} />
       </div>
-      <p className="earth-splash-brand wind-splash-brand">
-        GDP<span>.</span>
-      </p>
-      <p className="earth-splash-caption wind-splash-caption">GLOBAL ECONOMIC OBSERVATORY</p>
     </div>
   );
 }

@@ -13,6 +13,7 @@ import {
   LayoutDashboard,
   Menu,
   Smartphone,
+  TrendingUp,
   X,
 } from "lucide-react";
 
@@ -23,6 +24,7 @@ const links = [
   { href: "/rankings", label: "Rankings", icon: BarChart3 },
   { href: "/earth", label: "Earth", icon: Globe2 },
   { href: "/platforms", label: "Platforms", icon: Smartphone },
+  { href: "/projection", label: "Projection", icon: TrendingUp },
   { href: "/methodology", label: "Methodology", icon: BookOpen },
 ];
 

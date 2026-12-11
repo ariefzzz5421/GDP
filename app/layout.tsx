@@ -1,6 +1,6 @@
 import { Inter, Oswald } from "next/font/google";
 import Link from "next/link";
-import { Github, Globe2 } from "lucide-react";
+import { Globe2 } from "lucide-react";
 import EarthSplash from "@/components/EarthSplash";
 import SiteNav from "@/components/SiteNav";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -66,15 +66,6 @@ export default function RootLayout({
             </Link>
             <p>A longer view of a changing world.</p>
           </div>
-          <nav className="footer-links" aria-label="Footer">
-            <Link href="/methodology">Sources & methodology ↗</Link>
-            <a
-              className="footer-github"
-              href="https://github.com/ariefzzz5421/GDP"
-            >
-              <Github size={14} aria-hidden="true" /> GitHub ↗
-            </a>
-          </nav>
         </footer>
       </body>
     </html>

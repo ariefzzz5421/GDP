@@ -6,7 +6,6 @@ export default function GdpTape() {
   const items = [...GDP_TAPE, ...GDP_TAPE];
   return (
     <div className="gdp-tape" aria-label={`Top 20 countries by GDP, ${GLOBE_LABEL_YEAR}, World Bank`}>
-      <span className="gdp-tape-tag">TOP 20 GDP · {GLOBE_LABEL_YEAR}</span>
       <div className="gdp-tape-viewport">
         <div className="gdp-tape-track">
           {items.map((c, i) => (

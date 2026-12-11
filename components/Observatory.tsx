@@ -457,25 +457,15 @@ export default function Observatory({
             </p>
             <a href="#explorer">EXPLORE THE DATA ↓</a>
             <small className="globe-hint">
-              DRAG TO ROTATE · <a href="https://svs.gsfc.nasa.gov/2915" target="_blank" rel="noreferrer">NASA BLUE MARBLE ↗</a>
+              DRAG · PINCH TO ZOOM · TAP A PIN TO FLY THERE
             </small>
           </div>
         </div>
       </section>
 
       <GdpTape />
-      <div className="source-ribbon">
-        <span>
-          <i /> BUILT ON PUBLIC DATA
-        </span>
-        <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CD">
-          WORLD BANK
-        </a>
-        <a href="https://doi.org/10.34894/INZBF2">MADDISON PROJECT</a>
-        <a href="https://data.imf.org/datasets/WEO">IMF</a>
-        <Link href="/methodology">
-          Understand the numbers <ArrowUpRight size={13} />
-        </Link>
+      <div className="source-ribbon source-ribbon-minimal">
+        <a href="https://data.imf.org/datasets/WEO">Source</a>
       </div>
 
       {view === "country" && dataset && (
@@ -666,13 +656,6 @@ export default function Observatory({
 
         <div className="chart-heading">
           <div>
-            <p className="eyebrow">
-              {mode === "historical"
-                ? "THE LONG VIEW"
-                : mode === "outlook"
-                  ? "LOOKING AHEAD"
-                  : "THE GLOBAL PICTURE"}
-            </p>
             <h2>
               {metric === "gdp"
                 ? "The engines of the world economy"
@@ -680,15 +663,6 @@ export default function Observatory({
                   ? "Prosperity, per person"
                   : "The world's population, ranked"}
             </h2>
-            <p>
-              {metricUnit(metric, info.unit)} <span>·</span>{" "}
-              {mode === "historical"
-                ? "Historical estimates"
-                : mode === "outlook"
-                  ? "Actuals, estimates & projections"
-                  : "Reported annual data"}{" "}
-              <span>·</span> {year}
-            </p>
           </div>
           <div className="metric-toggle" role="group" aria-label="Metric">
             <button
@@ -970,24 +944,6 @@ export default function Observatory({
           </div>
         )}
 
-        <div className="chart-footnote">
-          <span>
-            <i /> {info.source} · Snapshot {info.retrievedAt.slice(0, 10)}
-          </span>
-          <Link href="/methodology">Units, coverage & limitations ↗</Link>
-        </div>
-        <p className="coverage-note">
-          {cohort === "all"
-            ? metric === "pop"
-              ? "All available national economies with population observations."
-              : "All available economies, including separately reported territories."
-            : dynamicCohort
-              ? "Ranks reflect national economies with observations in the selected year."
-              : `Fixed cohort based on ${manifest.cohortYear} World Bank nominal GDP. Missing observations are omitted, never filled.`}{" "}
-          {mode === "historical" && metric !== "pop"
-            ? "Historical series follow source boundary conventions; former aggregate states are excluded. Dollar symbols here denote international dollars."
-            : ""}
-        </p>
       </section>
 
       {dataset && (
