@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   BarChart3,
+  Banknote,
   BookOpen,
   GitCompareArrows,
   Globe2,
@@ -25,6 +26,7 @@ const links = [
   { href: "/earth", label: "Earth", icon: Globe2 },
   { href: "/platforms", label: "Platforms", icon: Smartphone },
   { href: "/projection", label: "Projection", icon: TrendingUp },
+  { href: "/currency", label: "Currency", icon: Banknote },
   { href: "/methodology", label: "Methodology", icon: BookOpen },
 ];
 

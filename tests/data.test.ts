@@ -29,17 +29,22 @@ test("snapshots have unique source/year/country observations and valid numeric v
 test("methodologies and status boundaries remain separate", () => {
   assert.equal(historical.minYear, 1900);
   assert.equal(historical.maxYear, 2025);
-  // Maddison through 2022; 2023-2025 is a flagged World Bank PPP splice.
+  // Maddison PPP estimates before 1960; World Bank nominal actuals from
+  // 1960, exactly as published (basis seam labelled, never blended).
   assert.ok(
     historical.rows
-      .filter((r) => r.year <= 2022)
+      .filter((r) => r.year < 1960)
       .every((r) => r.status === "historical estimate"),
   );
-  const spliced = historical.rows.filter((r) => r.year > 2022);
-  assert.ok(spliced.length > 400);
-  assert.ok(spliced.every((r) => r.status === "spliced estimate"));
-  assert.ok(spliced.every((r) => r.popStatus === "actual"));
-  assert.match(historical.source, /splice/);
+  const wb = historical.rows.filter((r) => r.year >= 1960);
+  assert.ok(wb.length > 14000);
+  assert.ok(wb.every((r) => r.status === "actual"));
+  assert.match(historical.source, /World Bank WDI/);
+  // 2025 headline values match published WDI nominal GDP.
+  const usa2025 = historical.rows.find((r) => r.code === "USA" && r.year === 2025)!;
+  const chn2025 = historical.rows.find((r) => r.code === "CHN" && r.year === 2025)!;
+  assert.ok(Math.abs(usa2025.gdp! / 1e12 - 30.77) < 0.05);
+  assert.ok(Math.abs(chn2025.gdp! / 1e12 - 19.5) < 0.05);
   assert.ok(modern.rows.every((r) => r.status === "actual"));
   assert.ok(
     outlook.rows
@@ -54,8 +59,8 @@ test("methodologies and status boundaries remain separate", () => {
   assert.notEqual(historical.unit, modern.unit);
 });
 test("Maddison population in thousands converts to total GDP correctly", () => {
-  const usa = historical.rows.find((r) => r.code === "USA" && r.year === 2022)!;
-  assert.equal(usa.pop, 333288000);
+  const usa = historical.rows.find((r) => r.code === "USA" && r.year === 1959)!;
+  assert.equal(usa.pop, 177830000);
   assert.ok(Math.abs(usa.gdp! - usa.pc! * usa.pop!) < 1);
 });
 test("population ranks source observations in people, including countries without GDP", () => {

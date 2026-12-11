@@ -116,17 +116,15 @@ export default function Methodology() {
       <section>
         <SectionTitle icon={History}>The long view: Maddison Project</SectionTitle>
         <p>
-          Historical data use the Maddison Project Database 2023 for
-          1900–2022, extended to 2025 by splicing World Bank WDI GDP PPP
-          (constant 2021 international dollars, NY.GDP.MKTP.PP.KD) onto each
-          country’s Maddison 2022 level, so 2023–2025 stays on the same 2011
-          international-dollar PPP basis. Spliced GDP and per-capita values
-          are labelled “spliced estimate”; population and real growth for
-          those years are World Bank actuals. GDP per capita is reported in 2011
-          international dollars. Total GDP is derived only where both GDP per
-          capita and population are available: GDP per capita × population (in
-          thousands) × 1,000. The derived total is not a separate reported
-          nominal GDP series.
+          The explorer shows World Bank WDI nominal GDP (NY.GDP.MKTP.CD,
+          current US dollars) exactly as published for 1960–2025. For
+          1900–1959, before WDI coverage, it uses the Maddison Project
+          Database 2023 in 2011 international dollars (PPP). The two bases
+          meet at a labelled seam in 1960 and are never blended or rescaled,
+          so levels jump there — compare ranks across the seam, not levels.
+          Maddison total GDP is derived only where both GDP per capita and
+          population are available: GDP per capita × population (in
+          thousands) × 1,000.
           Population is displayed as people after multiplying the workbook’s
           thousands of persons by 1,000.
         </p>

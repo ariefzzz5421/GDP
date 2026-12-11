@@ -2,7 +2,7 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { Globe2, X } from "lucide-react";
 import { GLOBE_LABELS, GLOBE_LABEL_YEAR, type GlobeLabel } from "@/lib/data/globe-labels";
 import { compact } from "@/lib/data/model";
 
@@ -272,13 +272,16 @@ export default function SatelliteGlobe() {
             #{selected.rank} · {selected.name}
           </p>
           <strong>{compact(selected.gdp)}</strong>
+          <span className="sat-globe-preview-logo" aria-hidden="true">
+            <Globe2 size={20} />
+          </span>
           <span>
             GDP {GLOBE_LABEL_YEAR} · growth {selected.growth >= 0 ? "+" : ""}
-            {selected.growth.toFixed(2)}% · World Bank
+            {selected.growth.toFixed(2)}%
           </span>
           <span className="sat-globe-preview-population">
             Population {GLOBE_LABEL_YEAR} ·{" "}
-            {selected.population.toLocaleString("en-US")} · World Bank
+            {selected.population.toLocaleString("en-US")}
           </span>
         </div>
       )}

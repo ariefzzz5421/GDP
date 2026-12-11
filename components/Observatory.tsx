@@ -57,8 +57,9 @@ const countryMap = new Map(countries.map((c) => [c.code, c]));
 
 const cache = new Map<Mode, Dataset>();
 
-// Single history-based dataset (Maddison Project 1900-2022, spliced
-// with World Bank WDI PPP through 2025; see scripts/extend-historical.mjs). The
+// Single history-based dataset: World Bank WDI nominal GDP 1960-2025 as
+// published, Maddison PPP estimates before 1960 (basis seam labelled;
+// see scripts/extend-historical.mjs). The
 // Modern/Historical/Outlook mode switcher was removed by request.
 const mode: Mode = "historical";
 
@@ -388,7 +389,7 @@ export default function Observatory({
                 <p>
                   {metric === "pop"
                     ? "Population uses source-reported counts. Historical estimates carry uncertainty; country boundaries can change."
-                    : "Purchasing power parity (2011 international dollars). 2023–2025 is spliced from World Bank PPP data at each country’s 2022 level. Modern flags identify series, not historical sovereignty."}
+                    : "1960–2025 is World Bank nominal GDP in current US dollars, as published. Before 1960: Maddison estimates in 2011 international dollars (PPP) — a different basis, so levels jump at the 1960 seam. Modern flags identify series, not historical sovereignty."}
                 </p>
               </div>
               <div className="aside-range">

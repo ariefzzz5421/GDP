@@ -24,7 +24,12 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
-        <link rel="preload" as="image" href="/images/blue-marble.webp" />
+        <link rel="preload" as="image" href="/images/blue-marble.webp" fetchPriority="high" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{const seen=sessionStorage.getItem('gdp-wind-splash-seen');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.dataset.splash=(seen||reduced)?'skip':'show';if(!seen&&!reduced)sessionStorage.setItem('gdp-wind-splash-seen','1')}catch{document.documentElement.dataset.splash='show'}`,
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `try{const saved=localStorage.getItem('gdp-theme');document.documentElement.dataset.theme=saved==='light'||saved==='dark'?saved:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{document.documentElement.dataset.theme='dark'}`,

@@ -3182,6 +3182,7 @@ html[data-theme="light"] .toast {
 .sat-globe-preview strong { display: block; font-size: 34px; line-height: 1.15; color: #fff; font-variant-numeric: tabular-nums; }
 .sat-globe-preview span { font-size: 11px; color: #9db8d6; }
 .sat-globe-preview-population { display: block; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.sat-globe-preview-logo { display: flex; justify-content: center; margin: 2px 0 5px; color: var(--cyan, #58caf0); }
 .sat-globe-preview-close {
   position: absolute; top: 6px; right: 6px; width: 30px; height: 30px; border-radius: 50%;
   display: grid; place-items: center; border: 0; background: rgba(255,255,255,.08); color: #dff3ff; cursor: pointer;
@@ -3298,6 +3299,8 @@ html[data-theme="light"] .toast {
 .projection-bar strong { text-align: right; font-variant-numeric: tabular-nums; }
 .projection-caption { color: var(--muted); font-size: 12px; line-height: 1.7; margin-top: 14px; }
 .projection-subtitle { margin: 34px 0 12px; font-size: clamp(22px, 4vw, 32px); }
+.projection-subtitle-brand { display: flex; align-items: center; gap: 12px; }
+.projection-subtitle-brand svg { flex-shrink: 0; margin: -14px 0; }
 .projection-ranks { display: grid; gap: 4px; }
 .projection-rank-row {
   display: grid; grid-template-columns: 22px 1fr auto 74px; align-items: center; gap: 10px;
@@ -3405,3 +3408,34 @@ html[data-theme="light"] .toast {
   background: rgba(127,227,177,.03);
   display: flex; justify-content: center;
 }
+
+/* Currency page */
+.currency-hero { display: grid; gap: 2px; margin: 26px 0 6px; }
+.currency-pair { font-size: 12px; font-weight: 800; letter-spacing: 3px; color: var(--cyan, #58caf0); }
+.currency-hero strong { font-family: var(--font-oswald), sans-serif; font-size: clamp(52px, 14vw, 88px); line-height: 1; font-variant-numeric: tabular-nums; }
+.currency-hero-sub { color: var(--muted); font-size: 13px; }
+.currency-hero-sub .is-up, .currency-change.is-up { color: #ff8a7a; }
+.currency-hero-sub .is-down, .currency-change.is-down { color: #7fe3b1; }
+.currency-ranges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+.currency-ranges button { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; font-weight: 700; font-size: 12px; cursor: pointer; }
+.currency-ranges button.is-active { background: rgba(99,201,238,.16); border-color: rgba(99,201,238,.55); color: #bfe9ff; }
+.currency-cursor { color: var(--muted); font-size: 12px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.currency-list { display: grid; gap: 4px; }
+.currency-row { display: grid; grid-template-columns: 36px 22px 1fr auto 74px; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid transparent; border-bottom: 1px solid var(--line); background: transparent; color: inherit; text-align: left; font-size: 13px; cursor: pointer; border-radius: 12px; }
+.currency-row:disabled { cursor: default; opacity: .55; }
+.currency-row.is-picked { border-color: rgba(127,227,177,.55); background: rgba(127,227,177,.07); }
+.currency-row img { border-radius: 2px; }
+.currency-row-name { font-weight: 650; display: grid; }
+.currency-row-name small { color: var(--muted); font-weight: 600; letter-spacing: 1px; }
+.currency-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.currency-change { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* Splash smoothness: present at first paint, transform/opacity only */
+html[data-splash="skip"] .earth-splash { display: none; }
+.earth-splash { animation: none; will-change: opacity; }
+.wind-splash-earth { will-change: transform, opacity; }
+@keyframes wind-earth-in {
+  from { opacity: 0; transform: translateX(-46px) scale(0.86) rotate(-4deg); }
+  to { opacity: 1; transform: none; }
+}
+.earth-splash .globe-canvas canvas { animation-duration: 0.35s; animation-delay: 0s; }
