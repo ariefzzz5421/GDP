@@ -3446,3 +3446,18 @@ html[data-theme="light"] .toast {
 .projection-line-label { font-size: 13px; font-weight: 750; paint-order: stroke; stroke: #081426; stroke-width: 4; }
 .projection-2100 { margin-top: 12px; }
 .projection-region-dot { width: 20px; height: 15px; display: inline-block; border-radius: 3px; background: radial-gradient(circle at 50% 50%, #63c9ee 0 3px, rgba(99,201,238,.18) 4px); }
+.projection-chart-wrap { position: relative; }
+.projection-zoom-reset {
+  position: absolute; top: 22px; right: 6px; z-index: 2;
+  padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 750;
+  color: var(--cyan); background: rgba(8,20,38,.82); border: 1px solid var(--line);
+  cursor: pointer; backdrop-filter: blur(6px);
+}
+.projection-zoom-reset:active { transform: scale(.94); }
+.projection-lines { cursor: grab; }
+.projection-lines:active { cursor: grabbing; }
+/* Particle-assembly splash: real globe crossfades in once fragments merge */
+.particle-earth { opacity: 0; transform: scale(.96); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); animation: none; }
+.particle-earth.is-assembled { opacity: 1; transform: scale(1); }
+.projection-zoom-reset { width: auto; height: auto; min-height: 0; line-height: 1.2; }
+@media (prefers-reduced-motion: reduce) { .particle-earth { transition: none; } }
