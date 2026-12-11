@@ -7,7 +7,7 @@ import { Globe2 } from "lucide-react";
 const GlobeCanvas = dynamic(() => import("@/components/GlobeCanvas"), { ssr: false });
 const SatelliteGlobe = dynamic(() => import("@/components/SatelliteGlobe"), { ssr: false });
 
-export default function HeroGlobe({ labels = true }: { labels?: boolean }) {
+export default function HeroGlobe({ labels = true, spinUp = false }: { labels?: boolean; spinUp?: boolean }) {
   const shell = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -30,7 +30,7 @@ export default function HeroGlobe({ labels = true }: { labels?: boolean }) {
 
   return (
     <div className="orb" ref={shell}>
-      {visible ? (labels ? <SatelliteGlobe /> : <GlobeCanvas labels={false} />) : <Globe2 className="globe-fallback" strokeWidth={0.6} aria-hidden="true" />}
+      {visible ? (labels ? <SatelliteGlobe /> : <GlobeCanvas labels={false} spinUp={spinUp} />) : <Globe2 className="globe-fallback" strokeWidth={0.6} aria-hidden="true" />}
     </div>
   );
 }

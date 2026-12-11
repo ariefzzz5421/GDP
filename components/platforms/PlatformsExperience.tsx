@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { BadgeCheck, BarChart3, Github, Users } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { BadgeCheck, BarChart3, Github, Globe2, Layers, Users } from "lucide-react";
 import {
   PLATFORMS,
   PLATFORM_SOURCES,
@@ -12,6 +12,7 @@ import {
   platformShare,
   type PlatformSource,
 } from "@/lib/data/platforms";
+import { POPULATION_GROWTH_PER_SECOND, populationAt } from "@/lib/data/earth";
 
 const sourceIcons: Record<PlatformSource["id"], typeof BarChart3> = {
   rankings: BarChart3,
@@ -35,20 +36,46 @@ const stats = [
   {
     label: "World population",
     value: formatBillions(WORLD_POPULATION_2026),
+    icon: Globe2,
+    live: true,
     detail:
-      "Everyone on Earth, mid-2026 estimate — the denominator for every share on this page.",
+      `Live estimate — UN World Population Prospects 2024 model, growing by about 69 million a year (≈${POPULATION_GROWTH_PER_SECOND.toFixed(1)} people every second). The denominator for every share on this page.`,
   },
   {
     label: "Social media identities",
+    icon: Users,
+    live: false,
     value: formatBillions(SOCIAL_IDENTITIES),
     detail: `${Math.round(platformShare(SOCIAL_IDENTITIES))}% of humanity has at least one social account — identities, not unique people.`,
   },
   {
     label: "Top-10 accounts combined",
+    icon: Layers,
+    live: false,
     value: formatBillions(TOTAL_PLATFORM_USERS),
     detail: `${Math.round(platformShare(TOTAL_PLATFORM_USERS))}% of the world population — more accounts than people, because one person holds many.`,
   },
 ];
+
+/** Full-digit world population, ticking up in real time (UN WPP 2024 model). */
+function LivePopulation() {
+  const [people, setPeople] = useState(WORLD_POPULATION_2026);
+  useEffect(() => {
+    const update = () =>
+      setPeople((prev) => {
+        const next = populationAt(new Date());
+        return next === prev ? prev : next;
+      });
+    update();
+    const timer = setInterval(update, 120);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <strong className="earth-fact-value earth-fact-value--live" aria-label={`World population, live estimate ${people.toLocaleString("en-US")}`}>
+      {people.toLocaleString("en-US")}
+    </strong>
+  );
+}
 
 export default function PlatformsExperience() {
   const root = useRef<HTMLElement>(null);
@@ -102,9 +129,18 @@ export default function PlatformsExperience() {
               className="earth-fact reveal"
               style={{ transitionDelay: `${(index % 3) * 90}ms` }}
             >
-              <span className="earth-fact-label">{stat.label}</span>
-              <strong className="earth-fact-value">{stat.value}</strong>
+              <span className="earth-fact-label">
+                {stat.live && <span className="live-dot" aria-hidden="true" />} {stat.label}
+              </span>
+              {stat.live ? (
+                <LivePopulation />
+              ) : (
+                <strong className="earth-fact-value">{stat.value}</strong>
+              )}
               <p>{stat.detail}</p>
+              <span className="stat-card-icon" aria-hidden="true">
+                <stat.icon size={26} strokeWidth={1.6} />
+              </span>
             </article>
           ))}
         </div>

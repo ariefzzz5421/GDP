@@ -7,7 +7,7 @@ import { Globe2 } from "lucide-react";
 import { GLOBE_LABELS, GLOBE_LABEL_YEAR } from "@/lib/data/globe-labels";
 import { compact } from "@/lib/data/model";
 
-export default function GlobeCanvas({ labels = true }: { labels?: boolean }) {
+export default function GlobeCanvas({ labels = true, spinUp = false }: { labels?: boolean; spinUp?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const labelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [ready, setReady] = useState(false);
@@ -111,9 +111,15 @@ export default function GlobeCanvas({ labels = true }: { labels?: boolean }) {
       renderer.setSize(size, size, false);
       render();
     };
+    const spinStart = performance.now();
     const tick = () => {
       frame = 0;
       if (!inView || document.hidden || motion.matches || contextLost) return;
+      if (spinUp) {
+        // Splash: accelerate from a gentle turn to full speed (~1 rev/s).
+        const t = (performance.now() - spinStart) / 1000;
+        controls.autoRotateSpeed = Math.min(62, 2 + Math.pow(Math.max(0, t - 0.15), 2.2) * 34);
+      }
       controls.update();
       render();
       frame = requestAnimationFrame(tick);
@@ -203,7 +209,7 @@ export default function GlobeCanvas({ labels = true }: { labels?: boolean }) {
       renderer.forceContextLoss(); // Release the GPU context when navigating away.
       renderer.domElement.remove();
     };
-  }, [labels]);
+  }, [labels, spinUp]);
 
   return (
     <div

@@ -101,31 +101,21 @@ export default function SatelliteGlobe() {
 
       map.on("load", () => {
         try {
-          // Diagonal hatch pattern for the selected country's territory.
-          const size = 12;
-          const cnv = document.createElement("canvas");
-          cnv.width = cnv.height = size;
-          const ctx = cnv.getContext("2d");
-          if (ctx) {
-            ctx.strokeStyle = "rgba(127,227,177,0.95)";
-            ctx.lineWidth = 2.4;
-            ctx.beginPath();
-            ctx.moveTo(-3, size + 3); ctx.lineTo(size + 3, -3);
-            ctx.moveTo(-3, 3); ctx.lineTo(3, -3);
-            ctx.moveTo(size - 3, size + 3); ctx.lineTo(size + 3, size - 3);
-            ctx.stroke();
-            if (!map.hasImage("gdp-hatch")) map.addImage("gdp-hatch", ctx.getImageData(0, 0, size, size));
-          }
+          // Selected country: clean white outline, subtle white tint.
           map.addSource("territory", { type: "geojson", data: "/data/top30-countries.geojson" });
           map.addLayer({
-            id: "territory-hatch", type: "fill", source: "territory",
+            id: "territory-fill", type: "fill", source: "territory",
             filter: ["==", ["get", "code"], ""],
-            paint: { "fill-pattern": "gdp-hatch", "fill-opacity": 0 },
+            paint: { "fill-color": "#ffffff", "fill-opacity": 0 },
           });
           map.addLayer({
             id: "territory-line", type: "line", source: "territory",
             filter: ["==", ["get", "code"], ""],
-            paint: { "line-color": "#7fe3b1", "line-width": 2.2, "line-opacity": 0 },
+            paint: {
+              "line-color": "#ffffff",
+              "line-width": ["interpolate", ["linear"], ["zoom"], 1, 2.6, 3, 3.6] as never,
+              "line-opacity": 0,
+            },
           });
         } catch { /* territory highlight is decorative */ }
       });
@@ -241,10 +231,10 @@ export default function SatelliteGlobe() {
       setPaintProperty?: (l: string, p: string, v: unknown) => void;
     } | null;
     try {
-      map?.setFilter?.("territory-hatch", ["==", ["get", "code"], selected?.code ?? ""]);
+      map?.setFilter?.("territory-fill", ["==", ["get", "code"], selected?.code ?? ""]);
       map?.setFilter?.("territory-line", ["==", ["get", "code"], selected?.code ?? ""]);
-      map?.setPaintProperty?.("territory-hatch", "fill-opacity", selected ? 0.55 : 0);
-      map?.setPaintProperty?.("territory-line", "line-opacity", selected ? 0.95 : 0);
+      map?.setPaintProperty?.("territory-fill", "fill-opacity", selected ? 0.14 : 0);
+      map?.setPaintProperty?.("territory-line", "line-opacity", selected ? 1 : 0);
     } catch { /* layers may not be loaded yet */ }
   }, [selected]);
 

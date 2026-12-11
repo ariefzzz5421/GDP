@@ -3456,8 +3456,34 @@ html[data-theme="light"] .toast {
 .projection-zoom-reset:active { transform: scale(.94); }
 .projection-lines { cursor: grab; }
 .projection-lines:active { cursor: grabbing; }
-/* Particle-assembly splash: real globe crossfades in once fragments merge */
-.particle-earth { opacity: 0; transform: scale(.96); transition: opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); animation: none; }
-.particle-earth.is-assembled { opacity: 1; transform: scale(1); }
 .projection-zoom-reset { width: auto; height: auto; min-height: 0; line-height: 1.2; }
-@media (prefers-reduced-motion: reduce) { .particle-earth { transition: none; } }
+
+/* Spin splash: Earth spins up to full speed, then unmask-expands to
+   fill the whole screen before the page opens. Transform/clip only. */
+.spin-earth {
+  animation: spin-earth-unmask 2.35s cubic-bezier(.65,.05,.3,1) both;
+  will-change: transform, clip-path, opacity;
+}
+@keyframes spin-earth-unmask {
+  0% { opacity: 0; transform: scale(.9); clip-path: circle(49% at 50% 50%); }
+  10% { opacity: 1; }
+  64% { transform: scale(1.05); clip-path: circle(49% at 50% 50%); }
+  100% { opacity: 1; transform: scale(4.4); clip-path: circle(72% at 50% 50%); }
+}
+@media (prefers-reduced-motion: reduce) { .spin-earth { animation: none; } }
+
+/* Platforms stat cards: live population counter + icon under each card */
+.earth-fact-value--live {
+  font-size: clamp(33px, 9.2vw, 46px);
+  font-weight: 700;
+  letter-spacing: .4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stat-card-icon {
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--cyan);
+  opacity: .85;
+  display: flex;
+}
