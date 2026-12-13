@@ -3606,7 +3606,8 @@ html[data-splash="show"] body > :not(.earth-splash) {
 .networth-ladder td:last-child { border-right: 1px solid var(--line); border-radius: 0 14px 14px 0; }
 .networth-ladder-min { color: var(--cyan); font-weight: 800; font-size: 13px; white-space: nowrap; }
 .networth-ladder-count { color: var(--white); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.networth-tier-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #0b0f14; white-space: nowrap; }
+.networth-ladder .networth-tier-badge, .networth-popup .networth-tier-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(11,15,20,.22); font-size: 13px; font-weight: 800; letter-spacing: 0; text-transform: none; color: #0b0f14; white-space: nowrap; }
+.networth-ladder .networth-tier-badge svg, .networth-popup .networth-tier-badge svg { color: #0b0f14; flex: none; }
 .networth-tier-badge--0 { background: #b8c4ce; }
 .networth-tier-badge--1 { background: #d9a05b; }
 .networth-tier-badge--2 { background: #7fe3b1; }
