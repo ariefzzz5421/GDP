@@ -64,7 +64,6 @@ export default function SiteNav() {
         onClick={() => setOpen((current) => !current)}
       >
         {open ? <X size={20} /> : <Menu size={20} />}
-        <span>Menu</span>
       </button>
 
       {open && (

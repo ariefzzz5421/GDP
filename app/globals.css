@@ -1318,7 +1318,7 @@ td:nth-child(-n + 2) {
 }
 .methodology {
   max-width: 960px;
-  padding: 65px 0;
+  padding: 65px 0 28px;
 }
 .methodology h1 {
   font-size: 64px;
@@ -1356,32 +1356,13 @@ td:nth-child(-n + 2) {
   color: var(--cyan);
   flex-shrink: 0;
 }
-.methodology .github-card {
-  display: flex;
-  gap: 17px;
-  align-items: flex-start;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--panel);
-  padding: 24px;
-  margin-top: 34px;
+.methodology-github {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; margin-top: 26px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--control-bg);
+  color: var(--white);
 }
-.methodology .github-card h2 {
-  font-size: 21px;
-  margin-bottom: 8px;
-}
-.github-card-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
-}
-.github-card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 600;
-  margin-top: 8px;
-}
+.methodology-github:hover { color: var(--cyan); border-color: var(--cyan); }
 .footer-github {
   display: inline-flex;
   align-items: center;
@@ -3757,9 +3738,9 @@ html[data-splash="show"] body > :not(.earth-splash) {
    Routes, language, and theme all live in the sidebar drawer. */
 .nav-shell { min-height: 72px; gap: 16px; }
 .sidebar-menu-toggle {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
   margin-left: auto; flex-shrink: 0;
-  min-height: 44px; padding: 0 18px; border-radius: 999px;
+  width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%;
   border: 1px solid var(--line); background: var(--control-bg);
   color: var(--white); font-size: 13px; font-weight: 700; cursor: pointer;
 }

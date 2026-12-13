@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   Github,
   Globe2,
@@ -264,26 +263,14 @@ export default function Methodology() {
           country’s GDP movement.
         </p>
       </section>
-      <section className="github-card">
-        <span className="section-icon-chip github-card-icon" aria-hidden="true">
-          <Github size={20} strokeWidth={1.8} />
-        </span>
-        <div>
-          <h2>Open source</h2>
-          <p>
-            The code, data pipeline and snapshots behind this observatory live
-            on GitHub — read how the numbers are built, check the raw
-            snapshots, or open an issue when something looks off.
-          </p>
-          <a
-            className="github-card-link"
-            href="https://github.com/ariefzzz5421/GDP"
-          >
-            <Github size={15} aria-hidden="true" /> ariefzzz5421/GDP ↗
-          </a>
-        </div>
-      </section>
-      <Link href="/">← Back to the observatory</Link>
+      <a
+        className="methodology-github"
+        href="https://github.com/ariefzzz5421/GDP"
+        aria-label="ariefzzz5421/GDP on GitHub"
+        title="ariefzzz5421/GDP"
+      >
+        <Github size={20} strokeWidth={1.8} aria-hidden="true" />
+      </a>
     </main>
   );
 }
