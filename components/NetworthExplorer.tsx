@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Banknote, Castle, Coins, Cross, Crown, Diamond, Flower2, Gem, Landmark, MoonStar, Orbit, Rocket, Sparkles, Star, Vault, Wallet } from "lucide-react";
+import { Banknote, Castle, Coins, Cross, Crown, Diamond, Flower2, Gem, Landmark, MoonStar, Orbit, Rocket, Star, Vault, Wallet } from "lucide-react";
 import { BEYOND, VERIFIED_RELIGION, WEALTH_LADDER, WEALTH_TIERS, type ReligionGroup } from "@/lib/data/networth";
 import { WORLD_POPULATION_2026 } from "@/lib/data/platforms";
 import { COUNTRY_RICHEST } from "@/lib/data/country-richest";
@@ -15,7 +15,7 @@ const TIER_ICONS: Record<string, typeof Wallet> = {
   billionaire: Crown,
 };
 const LADDER_ICONS = [Wallet, Coins, Gem, Landmark, Crown, Castle, Rocket, Orbit];
-const BEYOND_ICONS = [Rocket, Sparkles, Orbit];
+const BEYOND_ICONS = [Castle, Rocket, Orbit];
 const FAITH_FILTERS: { id: ReligionGroup; icon: typeof Star }[] = [
   { id: "Jews", icon: Star },
   { id: "Islam", icon: MoonStar },
@@ -51,10 +51,12 @@ export default function NetworthExplorer() {
             <span>{t.threshold}</span>
           </button>
         ))}
-        <a className="networth-beyond-link" href="#beyond">
-          <strong><Vault size={20} aria-hidden="true" />Beyond</strong>
-          <span>US$100 billion+</span>
-        </a>
+        {BEYOND.map((b, i) => { const Icon = BEYOND_ICONS[i] ?? Vault; return (
+          <a key={b.id} className="networth-beyond-link" href={`#${b.id}`}>
+            <strong><Icon size={20} aria-hidden="true" />{b.name}</strong>
+            <span>{b.threshold}</span>
+          </a>
+        ); })}
       </div>
 
       <div className="networth-table-scroll">
@@ -168,11 +170,11 @@ export default function NetworthExplorer() {
 
       <section id="beyond" className="networth-beyond">
         <h2>
-          <Crown size={22} aria-hidden="true" /> And beyond
+          <Crown size={22} aria-hidden="true" /> Decabillionaire · Centibillionaire · Trillionaire
         </h2>
         <div className="networth-beyond-grid">
           {BEYOND.map((b, i) => { const Icon = BEYOND_ICONS[i] ?? Rocket; return (
-            <article key={b.name}>
+            <article key={b.name} id={b.id}>
               <p className="networth-beyond-count">{b.count}</p>
               <h3><Icon size={20} aria-hidden="true" /> {b.name}</h3>
               <p className="networth-beyond-threshold">{b.threshold}</p>
@@ -181,8 +183,9 @@ export default function NetworthExplorer() {
           ); })}
         </div>
         <p className="networth-note">
-          Source: Forbes World&apos;s Billionaires 2026 (1 March 2026) and Forbes
-          estimates thereafter. Each tier uses its own source and definition —
+          Source: Altrata Billionaire Census 2026 (Decabillionaire, 2025) and
+          Forbes World&apos;s Billionaires 2026 (Centibillionaire, 1 March 2026;
+          Trillionaire, June 2026 estimates). Each tier uses its own source —
           counts across tiers are not one blended series.
         </p>
       </section>
@@ -223,30 +226,40 @@ export default function NetworthExplorer() {
               <span>{VERIFIED_RELIGION.filter((r) => r.group === f.id).length}</span>
             </button> ); })}
         </div>
-        <ul className="networth-religion">
-          {VERIFIED_RELIGION.filter((r) => r.group === faith).map((r) => (
-            <li key={r.name}>
-              {r.photo ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img className="networth-avatar" src={r.photo} alt={r.name} width={44} height={44} loading="lazy" />
-              ) : (
-                <span className="networth-avatar networth-avatar--mono" aria-hidden="true">{r.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
-              )}
-              <span className="networth-religion-main">
+        <div className="networth-religion-scroll">
+        <table className="networth-religion-table">
+          <thead>
+            <tr><th>Person</th><th>Country</th><th>Basis</th><th>Net worth</th><th>Source</th></tr>
+          </thead>
+          <tbody>
+          {VERIFIED_RELIGION.filter((r) => r.group === faith).sort((a, b) => (b.worth ?? -1) - (a.worth ?? -1)).map((r) => (
+            <tr key={r.name}>
+              <td>
+                <span className="networth-religion-person">
+                  {r.photo ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img className="networth-avatar" src={r.photo} alt={r.name} width={44} height={44} loading="lazy" />
+                  ) : (
+                    <span className="networth-avatar networth-avatar--mono" aria-hidden="true">{r.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
+                  )}
+                  <strong>{r.name}</strong>
+                </span>
+              </td>
+              <td>
                 <span className="networth-country">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/flags/${r.iso2}.svg`} alt="" width={24} height={18} loading="lazy" />
-                  {r.name}
+                  {r.country}
                 </span>
-                <span className="networth-religion-basis">
-                  {r.country} · {r.basis}{" "}
-                  <a href={r.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>
-                </span>
-              </span>
-              <strong className="networth-religion-worth">{r.worth !== null ? `US$${r.worth.toFixed(r.worth < 10 ? 2 : 1)}B` : "—"}</strong>
-            </li>
+              </td>
+              <td className="networth-religion-basis">{r.basis}</td>
+              <td><strong className="networth-religion-worth">{r.worth !== null ? `US$${r.worth.toFixed(r.worth < 10 ? 2 : 1)}B` : "—"}</strong></td>
+              <td><a href={r.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a></td>
+            </tr>
           ))}
-        </ul>
+          </tbody>
+        </table>
+        </div>
       </section>
       {odds !== null && (() => {
         const l = WEALTH_LADDER[odds];

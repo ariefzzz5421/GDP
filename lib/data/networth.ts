@@ -6,7 +6,8 @@
  *  - UHNWI: net worth >= US$30m (Altrata World Ultra Wealth Report 2026, YE 2025)
  *  - Centimillionaire: liquid investable assets >= US$100m (Henley & Partners 2025, Dec 2024)
  *  - Billionaire: net worth >= US$1bn (Forbes World's Billionaires 2026, 1 Mar 2026)
- *  - Beyond: centibillionaires >= US$100bn (Forbes 2026)
+ *  - Decabillionaire: > US$10bn, 278 in 2025 (Altrata Billionaire Census 2026)
+ *  - Centibillionaire: >= US$100bn, 20 (Forbes 2026); Trillionaire: 1 (Forbes, Jun 2026)
  */
 export type WealthTier = {
   id: string;
@@ -180,6 +181,15 @@ export const WEALTH_TIERS: WealthTier[] = [
 
 export const BEYOND = [
   {
+    id: "decabillionaire",
+    name: "Decabillionaire",
+    threshold: "US$10 billion+",
+    count: 278,
+    detail:
+      "278 billionaires held more than US$10 billion in 2025 — about 7% of the global billionaire population, up from 192 in 2021 (Altrata Billionaire Census 2026).",
+  },
+  {
+    id: "centibillionaire",
     name: "Centibillionaire",
     threshold: "US$100 billion+",
     count: 20,
@@ -187,13 +197,7 @@ export const BEYOND = [
       "A record 20 people on Forbes' 2026 list, worth US$3.8 trillion combined — more than the bottom 2,082 billionaires together.",
   },
   {
-    name: "US$200 billion club",
-    threshold: "US$200 billion+",
-    count: 5,
-    detail:
-      "Five fortunes above US$200 billion in 2026: Elon Musk, Larry Page, Sergey Brin, Jeff Bezos and Mark Zuckerberg.",
-  },
-  {
+    id: "trillionaire",
     name: "Trillionaire",
     threshold: "US$1 trillion+",
     count: 1,
@@ -210,7 +214,7 @@ export const WEALTH_LADDER = [
   { name: "UHNWI", minimum: "US$30 million", count: "556,850" },
   { name: "Centimillionaire", minimum: "US$100 million", count: "30,450" },
   { name: "Billionaire", minimum: "US$1 billion", count: "3,428" },
-  { name: "Decabillionaire", minimum: "US$10 billion", count: "—" },
+  { name: "Decabillionaire", minimum: "US$10 billion", count: "278" },
   { name: "Centibillionaire", minimum: "US$100 billion", count: "20" },
   { name: "Trillionaire", minimum: "US$1 trillion", count: "1" },
 ];
@@ -468,5 +472,205 @@ export const VERIFIED_RELIGION: { group: ReligionGroup; name: string; photo: str
   "worth": 15.7,
   "basis": "Marwari Hindu family",
   "sourceUrl": "https://en.wikipedia.org/wiki/Radhakishan_Damani"
- }
+ },
+{
+ "group": "Jews",
+ "name": "Michael Dell",
+ "photo": "https://specials-images.forbesimg.com/imageserve/615c93f9da61f2ff5b9ecf9b/416x416.jpg?background=000000&cropX1=0&cropX2=1678&cropY1=118&cropY2=1797",
+ "country": "United States",
+ "iso2": "us",
+ "worth": 141,
+ "basis": "Jewish heritage (Forbes Israel Jewish Billionaires 2026)",
+ "sourceUrl": "https://forbes.co.il/e/rankings/2026-jewish-billionaires/"
+},
+{
+ "group": "Jews",
+ "name": "Steve Ballmer",
+ "photo": "//specials-images.forbesimg.com/imageserve/59d50c47a7ea436b47b36d66/416x416.jpg?background=000000&cropX1=553&cropX2=2940&cropY1=322&cropY2=2708",
+ "country": "United States",
+ "iso2": "us",
+ "worth": 126,
+ "basis": "Jewish heritage (Forbes Israel Jewish Billionaires 2026)",
+ "sourceUrl": "https://forbes.co.il/e/rankings/2026-jewish-billionaires/"
+},
+{
+ "group": "Jews",
+ "name": "Françoise Bettencourt Meyers",
+ "photo": "",
+ "country": "France",
+ "iso2": "fr",
+ "worth": 100,
+ "basis": "Raised Catholic; converted to Judaism, children raised Jewish",
+ "sourceUrl": "https://en.wikipedia.org/wiki/Fran%C3%A7oise_Bettencourt_Meyers"
+},
+{
+ "group": "Jews",
+ "name": "Len Blavatnik",
+ "photo": "",
+ "country": "United States",
+ "iso2": "us",
+ "worth": 29.9,
+ "basis": "Jewish heritage (Forbes Israel Jewish Billionaires 2026)",
+ "sourceUrl": "https://forbes.co.il/e/rankings/2026-jewish-billionaires/"
+},
+{
+ "group": "Jews",
+ "name": "Jan Koum",
+ "photo": "",
+ "country": "United States",
+ "iso2": "us",
+ "worth": 17.1,
+ "basis": "Jewish heritage (Forbes Israel Jewish Billionaires 2026)",
+ "sourceUrl": "https://forbes.co.il/e/rankings/2026-jewish-billionaires/"
+},
+{
+ "group": "Islam",
+ "name": "Hussain Sajwani",
+ "photo": "https://specials-images.forbesimg.com/imageserve/603d60e6d1100129fa70b050/416x416.jpg?background=000000&cropX1=382&cropX2=1181&cropY1=216&cropY2=1015",
+ "country": "UAE",
+ "iso2": "ae",
+ "worth": 15.3,
+ "basis": "Muslim (biographical profile)",
+ "sourceUrl": "https://www.thecityceleb.com/biography/entrepreneur/businessman/hussain-sajwani-biography-wife-religion-age-parents-net-worth-height-children-ethnicity/"
+},
+{
+ "group": "Islam",
+ "name": "Mohammed Al Amoudi",
+ "photo": "",
+ "country": "Saudi Arabia",
+ "iso2": "sa",
+ "worth": null,
+ "basis": "Self-described Muslim faith, adheres to Zakat",
+ "sourceUrl": "https://1stafrika.com/2014/02/22/sheikh-mohammed-al-amoudi-on-philanthropy/"
+},
+{
+ "group": "Islam",
+ "name": "Murat Ülker",
+ "photo": "",
+ "country": "Turkey",
+ "iso2": "tr",
+ "worth": 5.3,
+ "basis": "Listed among wealthiest Muslims in Turkey",
+ "sourceUrl": "https://www.islamiqate.com/410/who-are-the-most-wealthiest-muslims-in-turkey"
+},
+{
+ "group": "Islam",
+ "name": "Chairul Tanjung",
+ "photo": "https://specials-images.forbesimg.com/imageserve/656f867568dbeddfe3ae0624/416x416.jpg?background=000000&cropX1=210&cropX2=1019&cropY1=242&cropY2=1052",
+ "country": "Indonesia",
+ "iso2": "id",
+ "worth": 4.9,
+ "basis": "Agama: Islam (biographical profile)",
+ "sourceUrl": "https://indopop.id/profil-chairul-tanjung-bos-trans7-yang-disorot-di-tengah-konflik-dengan-ponpes-lirboyo?page=all"
+},
+{
+ "group": "Islam",
+ "name": "Ferit Şahenk",
+ "photo": "",
+ "country": "Turkey",
+ "iso2": "tr",
+ "worth": 3.2,
+ "basis": "Listed among wealthiest Muslims in Turkey",
+ "sourceUrl": "https://www.islamiqate.com/410/who-are-the-most-wealthiest-muslims-in-turkey"
+},
+{
+ "group": "Christian",
+ "name": "Rob Walton",
+ "photo": "//specials-images.forbesimg.com/imageserve/59d50a9e4bbe6f37dd9ff712/416x416.jpg?background=000000&cropX1=244&cropX2=1841&cropY1=60&cropY2=1658",
+ "country": "United States",
+ "iso2": "us",
+ "worth": 146,
+ "basis": "Presbyterian family; parents active in First Presbyterian Church, Bentonville",
+ "sourceUrl": "https://en.wikipedia.org/wiki/Sam_Walton"
+},
+{
+ "group": "Christian",
+ "name": "Jim Walton",
+ "photo": "//specials-images.forbesimg.com/imageserve/5c7ef2fea7ea434b351bca5a/416x416.jpg?background=000000&cropX1=49&cropX2=934&cropY1=65&cropY2=951",
+ "country": "United States",
+ "iso2": "us",
+ "worth": 143,
+ "basis": "Presbyterian family; parents active in First Presbyterian Church, Bentonville",
+ "sourceUrl": "https://en.wikipedia.org/wiki/Sam_Walton"
+},
+{
+ "group": "Christian",
+ "name": "Alice Walton",
+ "photo": "//specials-images.forbesimg.com/imageserve/5c7ef270a7ea434b351bca52/416x416.jpg?background=000000&cropX1=232&cropX2=998&cropY1=222&cropY2=988",
+ "country": "United States",
+ "iso2": "us",
+ "worth": 134,
+ "basis": "Presbyterian family; parents active in First Presbyterian Church, Bentonville",
+ "sourceUrl": "https://en.wikipedia.org/wiki/Sam_Walton"
+},
+{
+ "group": "Christian",
+ "name": "Giovanni Ferrero",
+ "photo": "https://specials-images.forbesimg.com/imageserve/5b11bc5ca7ea436b547f29cb/416x416.jpg?background=000000&cropX1=622&cropX2=1844&cropY1=361&cropY2=1582",
+ "country": "Italy",
+ "iso2": "it",
+ "worth": 48.8,
+ "basis": "Catholic family; father Michele Ferrero a devout Catholic",
+ "sourceUrl": "https://www.ncregister.com/cna/ferrero-rocher-the-chocolate-inspired-by-our-lady-of-lourdes"
+},
+{
+ "group": "Christian",
+ "name": "Ken Langone",
+ "photo": "",
+ "country": "United States",
+ "iso2": "us",
+ "worth": 10.3,
+ "basis": "Devout Catholic; St. Patrick's Cathedral board",
+ "sourceUrl": "https://en.wikipedia.org/wiki/Ken_Langone"
+},
+{
+ "group": "Hinduism",
+ "name": "Hinduja family",
+ "photo": "",
+ "country": "India",
+ "iso2": "in",
+ "worth": 21.2,
+ "basis": "Sindhi Hindu family; daily Hindu temple prayer",
+ "sourceUrl": "https://www.asian-voice.com/News/UK/Community-mourns-the-demise-of-Srichand-Hinduja"
+},
+{
+ "group": "Hinduism",
+ "name": "Bajaj family",
+ "photo": "",
+ "country": "India",
+ "iso2": "in",
+ "worth": 19.8,
+ "basis": "Marwari Hindu family; Laxmi Narayan Mandir, Wardha",
+ "sourceUrl": "https://www.bhil.in/about-bajaj.html"
+},
+{
+ "group": "Hinduism",
+ "name": "Uday Kotak",
+ "photo": "https://specials-images.forbesimg.com/imageserve/652572b911abb7271c0656fe/416x416.jpg?background=000000&cropX1=1401&cropX2=3921&cropY1=88&cropY2=2607",
+ "country": "India",
+ "iso2": "in",
+ "worth": 14.0,
+ "basis": "Gujarati Hindu Lohana family",
+ "sourceUrl": "https://en.wikipedia.org/wiki/Uday_Kotak"
+},
+{
+ "group": "Hinduism",
+ "name": "Anil Agarwal",
+ "photo": "",
+ "country": "India",
+ "iso2": "in",
+ "worth": 6.4,
+ "basis": "Devotee of the Hindu god Krishna",
+ "sourceUrl": "https://business.mapsofindia.com/business-leaders/anil-agarwal.html"
+},
+{
+ "group": "Hinduism",
+ "name": "N. R. Narayana Murthy",
+ "photo": "",
+ "country": "India",
+ "iso2": "in",
+ "worth": 3.95,
+ "basis": "Deshastha Madhva Brahmin; daily puja",
+ "sourceUrl": "https://shobanarayan.com/silkroad-magazine-nr-narayana-murthy-profile/"
+}
 ];
