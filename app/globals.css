@@ -3460,57 +3460,90 @@ html[data-splash="skip"] .earth-splash { display: none; }
   .export-tools > button { font-size: 11px; }
 }
 
-/* ——— Exploded-Earth intro (reset) ———
-   Shards burst out, swirl home and reassemble into the globe; brand
-   lands after the shockwave. Transform/opacity only, no fullscreen
-   unmask zoom. */
-.exploded-splash {
+/* ——— Earth-unmask intro ———
+   Nothing but the planet: a circular mask opens from the centre while
+   the Earth settles out of a slow zoom, brand lands below, splash
+   fades. No shards, rings or lines. */
+.unmask-splash {
   background: radial-gradient(circle at 50% 44%, #14304a 0%, #050d16 70%);
   justify-content: center;
   gap: 6px;
   transition: opacity 0.52s ease-in-out;
 }
-.exploded-splash-canvas {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  pointer-events: none; z-index: 2; contain: strict;
-}
-.exploded-earth {
+.unmask-earth {
   position: relative; z-index: 1;
   width: min(76vw, 380px); height: min(76vw, 380px);
-  will-change: transform, opacity;
-  transform: translateZ(0); backface-visibility: hidden; contain: layout paint;
-  animation: exploded-earth-in 2.95s cubic-bezier(.22,1,.36,1) both;
+  will-change: clip-path;
+  transform: translateZ(0); backface-visibility: hidden;
+  animation: unmask-earth-open 1.7s cubic-bezier(.65,0,.25,1) .12s both;
 }
-.exploded-splash .orb { width: min(76vw, 380px); height: min(76vw, 380px); }
-@keyframes exploded-earth-in {
-  0% { opacity: 0; transform: scale(.72) rotate(-7deg); }
-  36% { opacity: 0; transform: scale(.86) rotate(-3deg); }
-  58% { opacity: 1; transform: scale(1.025) rotate(.6deg); }
-  72% { transform: scale(.988) rotate(0deg); }
-  84% { transform: scale(1.008); }
-  100% { opacity: 1; transform: scale(1.045); }
+@keyframes unmask-earth-open {
+  0% { clip-path: circle(0% at 50% 50%); }
+  55% { clip-path: circle(38% at 50% 50%); }
+  100% { clip-path: circle(71% at 50% 50%); }
 }
-.exploded-brand {
+.unmask-earth-inner {
+  position: absolute; inset: 0;
+  will-change: transform;
+  animation: unmask-earth-settle 2.6s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes unmask-earth-settle {
+  0% { transform: scale(1.45) rotate(-5deg); }
+  55% { transform: scale(1.08) rotate(-1.2deg); }
+  100% { transform: scale(1.02) rotate(0deg); }
+}
+/* Instant Earth under the WebGL globe: blue-marble texture (preloaded
+   in layout) wrapped as a shaded sphere, slowly panning like rotation,
+   so the unmask never opens on an empty disc. */
+.unmask-earth-static {
+  position: absolute; inset: 4.5%;
+  border-radius: 50%;
+  background-image: url("/images/blue-marble.webp");
+  background-size: 200% 100%;
+  background-position: 32% 50%;
+  box-shadow:
+    inset -34px -18px 60px rgba(2,10,24,.72),
+    inset 18px 14px 44px rgba(160,220,255,.20),
+    0 0 64px rgba(88,202,240,.20);
+  animation: unmask-earth-pan 2.6s linear both;
+}
+@keyframes unmask-earth-pan {
+  from { background-position: 30% 50%; }
+  to { background-position: 35.5% 50%; }
+}
+.unmask-splash .orb {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+}
+/* Real 3D globe takes over once its texture is in — soft crossfade. */
+.unmask-splash .globe-canvas canvas {
+  animation: unmask-globe-in .9s ease .85s both;
+}
+@keyframes unmask-globe-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.unmask-brand {
   position: relative; z-index: 3;
   display: flex; flex-direction: column; align-items: center; gap: 7px;
   text-align: center;
-  animation: exploded-brand-in .85s cubic-bezier(.22,1,.36,1) 1.72s both;
+  animation: unmask-brand-in .85s cubic-bezier(.22,1,.36,1) 1.2s both;
 }
-.exploded-brand strong {
+.unmask-brand strong {
   font-family: var(--font-oswald), sans-serif; font-weight: 700;
   font-size: clamp(46px, 9vw, 72px); line-height: 1; letter-spacing: -1px;
   color: #edf3fa;
 }
-.exploded-brand strong span { color: #58caf0; }
-.exploded-brand small {
+.unmask-brand strong span { color: #58caf0; }
+.unmask-brand small {
   font-size: 10px; font-weight: 700; letter-spacing: 4.5px; color: #9db8d6;
 }
-@keyframes exploded-brand-in {
+@keyframes unmask-brand-in {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .exploded-earth, .exploded-brand { animation: none; }
+  .unmask-earth, .unmask-earth-inner, .unmask-brand { animation: none; }
 }
 
 /* While the intro plays, skip rendering the page underneath (MapLibre

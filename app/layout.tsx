@@ -27,7 +27,7 @@ export default function RootLayout({
         <link rel="preload" as="image" href="/images/blue-marble.webp" fetchPriority="high" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{const seen=sessionStorage.getItem('gdp-exploded-splash-seen');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.dataset.splash=(seen||reduced)?'skip':'show';if(!seen&&!reduced){sessionStorage.setItem('gdp-exploded-splash-seen','1');setTimeout(()=>{if(document.documentElement.dataset.splash==='show')document.documentElement.dataset.splash='done'},4200)}}catch{document.documentElement.dataset.splash='show'}`,
+            __html: `try{const seen=sessionStorage.getItem('gdp-unmask-splash-seen');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;document.documentElement.dataset.splash=(seen||reduced)?'skip':'show';if(!seen&&!reduced){sessionStorage.setItem('gdp-unmask-splash-seen','1');setTimeout(()=>{if(document.documentElement.dataset.splash==='show')document.documentElement.dataset.splash='done'},4200)}}catch{document.documentElement.dataset.splash='show'}`,
           }}
         />
         <script
