@@ -4,8 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import ThemeToggle from "@/components/ThemeToggle";
 import {
-  ArrowUpRight,
   BarChart3,
   Banknote,
   Gem,
@@ -33,6 +33,8 @@ const links = [
   { href: "/methodology", label: "Methodology", icon: BookOpen },
 ];
 
+/* Header stays clean: brand + Menu button. Every route, the language
+   switcher, and the theme toggle live inside the sidebar drawer. */
 export default function SiteNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -44,39 +46,25 @@ export default function SiteNav() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
-    const mobileQuery = window.matchMedia("(max-width: 600px)");
-    const onResize = () => {
-      if (!mobileQuery.matches) setOpen(false);
-    };
     document.addEventListener("keydown", onKeyDown);
-    mobileQuery.addEventListener("change", onResize);
     return () => {
       document.body.style.overflow = oldOverflow;
       document.removeEventListener("keydown", onKeyDown);
-      mobileQuery.removeEventListener("change", onResize);
     };
   }, [open]);
 
   return (
     <>
-      <nav className="site-nav-desktop" aria-label="Main navigation">
-        {links.map(({ href, label }) => (
-          <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
-            {label}{href === "/methodology" && <ArrowUpRight size={12} />}
-          </Link>
-        ))}
-      </nav>
-      <LanguageSwitcher variant="desktop" />
-
       <button
         type="button"
-        className="mobile-nav-toggle"
+        className="mobile-nav-toggle sidebar-menu-toggle"
         aria-label={open ? "Close page navigation" : "Open page navigation"}
         aria-controls="mobile-route-drawer"
         aria-expanded={open}
         onClick={() => setOpen((current) => !current)}
       >
-        {open ? <X size={22} /> : <Menu size={22} />}
+        {open ? <X size={20} /> : <Menu size={20} />}
+        <span>Menu</span>
       </button>
 
       {open && (
@@ -87,7 +75,7 @@ export default function SiteNav() {
             aria-label="Close page navigation"
             onClick={() => setOpen(false)}
           />
-          <nav id="mobile-route-drawer" className="mobile-route-drawer" aria-label="Mobile page navigation">
+          <nav id="mobile-route-drawer" className="mobile-route-drawer" aria-label="Page navigation">
             <div className="mobile-nav-heading">
               <strong>EXPLORE GDP</strong>
               <button type="button" aria-label="Close menu" onClick={() => setOpen(false)}>
@@ -109,6 +97,13 @@ export default function SiteNav() {
               ))}
             </div>
             <LanguageSwitcher variant="drawer" />
+            <div className="sidebar-theme-row">
+              <span>Theme</span>
+              <ThemeToggle />
+            </div>
+            <p className="sidebar-nav-note">
+              <i /> OPEN DATA. OPEN PERSPECTIVES.
+            </p>
           </nav>
         </div>
       )}

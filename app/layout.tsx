@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Globe2 } from "lucide-react";
 import EarthSplash from "@/components/EarthSplash";
 import SiteNav from "@/components/SiteNav";
-import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const oswald = Oswald({
@@ -55,12 +54,6 @@ export default function RootLayout({
               </span>
             </Link>
             <SiteNav />
-            <div className="header-actions">
-              <ThemeToggle />
-              <span className="nav-note">
-                <i /> OPEN DATA. OPEN PERSPECTIVES.
-              </span>
-            </div>
           </div>
         </header>
         {children}

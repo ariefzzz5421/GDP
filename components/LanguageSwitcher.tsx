@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, Globe2, Loader2, X } from "lucide-react";
+import { Check, ChevronDown, Globe2, Loader2, X } from "lucide-react";
 
 export const LANGUAGES = [
   { code: "en", label: "English", native: "English", flag: "us" },
@@ -283,6 +283,7 @@ export default function LanguageSwitcher({ variant }: { variant: "drawer" | "des
   const [pending, setPending] = useState<LangCode | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const mounted = useRef(false);
 
   useEffect(() => {
@@ -316,6 +317,7 @@ export default function LanguageSwitcher({ variant }: { variant: "drawer" | "des
   }, [pending]);
 
   const pendingMeta = LANGUAGES.find((l) => l.code === pending);
+  const activeMeta = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
 
   return (
     <div className={`language-ui language-${variant}`} data-no-translate>
@@ -324,23 +326,60 @@ export default function LanguageSwitcher({ variant }: { variant: "drawer" | "des
           <p className="language-heading">
             <Globe2 size={16} /> Language / Bahasa
           </p>
-          <div className="language-pills" role="listbox" aria-label="Language">
-            {LANGUAGES.map((item) => (
+          <button
+            type="button"
+            className="language-single"
+            aria-haspopup="dialog"
+            aria-expanded={pickerOpen}
+            aria-label={`Language: ${activeMeta.native}. Change language`}
+            onClick={() => setPickerOpen(true)}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="language-flag" src={`/flags/${activeMeta.flag}.svg`} alt="" width={28} height={21} />
+            <span>{activeMeta.native}</span>
+            <ChevronDown size={16} className="language-check" />
+          </button>
+          {pickerOpen && (
+            <div className="language-confirm-overlay" role="dialog" aria-modal="true" aria-label="Choose language">
               <button
-                key={item.code}
                 type="button"
-                role="option"
-                aria-selected={lang === item.code}
-                className={lang === item.code ? "is-active" : undefined}
-                onClick={() => item.code !== lang && setPending(item.code)}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="language-flag" src={`/flags/${item.flag}.svg`} alt="" width={28} height={21} loading="lazy" />
-                <span>{item.native}</span>
-                {lang === item.code && <Check size={16} className="language-check" />}
-              </button>
-            ))}
-          </div>
+                className="language-confirm-backdrop"
+                aria-label="Close language picker"
+                onClick={() => setPickerOpen(false)}
+              />
+              <div className="language-confirm-card language-picker-card">
+                <button
+                  type="button"
+                  className="language-confirm-close"
+                  aria-label="Close language picker"
+                  onClick={() => setPickerOpen(false)}
+                >
+                  <X size={18} />
+                </button>
+                <h3>Choose language</h3>
+                <div className="language-picker-list" role="listbox" aria-label="Language">
+                  {LANGUAGES.map((item) => (
+                    <button
+                      key={item.code}
+                      type="button"
+                      role="option"
+                      aria-selected={lang === item.code}
+                      className={lang === item.code ? "is-active" : undefined}
+                      onClick={() => {
+                        setPickerOpen(false);
+                        if (item.code !== lang) setPending(item.code);
+                      }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img className="language-flag" src={`/flags/${item.flag}.svg`} alt="" width={28} height={21} loading="lazy" />
+                      <span>{item.native}</span>
+                      {lang === item.code && <Check size={16} className="language-check" />}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </>
       ) : (
         <div className="language-pills language-pills-desktop" role="listbox" aria-label="Language">
