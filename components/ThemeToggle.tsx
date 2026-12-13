@@ -14,12 +14,32 @@ export default function ThemeToggle() {
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
 
-  function toggle() {
+  function toggle(event: React.MouseEvent<HTMLButtonElement>) {
     const next: Theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("gdp-theme", next); } catch { /* The theme still works for this visit. */ }
-    setTheme(next);
-    window.dispatchEvent(new Event("gdp-theme-change"));
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("gdp-theme", next); } catch { /* The theme still works for this visit. */ }
+      setTheme(next);
+      window.dispatchEvent(new Event("gdp-theme-change"));
+    };
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
+    if (!doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      apply();
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const transition = doc.startViewTransition(apply);
+    void transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" },
+      );
+    }).catch(() => { /* Transition skipped; theme already applied. */ });
   }
 
   return (

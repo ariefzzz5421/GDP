@@ -4,11 +4,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Globe2, Loader2, X } from "lucide-react";
 
 export const LANGUAGES = [
-  { code: "en", label: "English", native: "English" },
-  { code: "id", label: "Indonesian", native: "Bahasa Indonesia" },
-  { code: "zh-CN", label: "Mandarin Chinese", native: "中文（简体）" },
-  { code: "es", label: "Spanish", native: "Español" },
-  { code: "hi", label: "Hindi", native: "हिन्दी" },
+  { code: "en", label: "English", native: "English", flag: "us" },
+  { code: "id", label: "Indonesian", native: "Bahasa Indonesia", flag: "id" },
+  { code: "zh-CN", label: "Mandarin Chinese", native: "中文（简体）", flag: "cn" },
+  { code: "es", label: "Spanish", native: "Español", flag: "es" },
+  { code: "hi", label: "Hindi", native: "हिन्दी", flag: "in" },
 ] as const;
 
 type LangCode = (typeof LANGUAGES)[number]["code"];
@@ -334,8 +334,10 @@ export default function LanguageSwitcher({ variant }: { variant: "drawer" | "des
                 className={lang === item.code ? "is-active" : undefined}
                 onClick={() => item.code !== lang && setPending(item.code)}
               >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="language-flag" src={`/flags/${item.flag}.svg`} alt="" width={28} height={21} loading="lazy" />
                 <span>{item.native}</span>
-                {lang === item.code && <Check size={14} />}
+                {lang === item.code && <Check size={16} className="language-check" />}
               </button>
             ))}
           </div>
@@ -352,6 +354,8 @@ export default function LanguageSwitcher({ variant }: { variant: "drawer" | "des
               className={lang === item.code ? "is-active" : undefined}
               onClick={() => item.code !== lang && setPending(item.code)}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="language-flag" src={`/flags/${item.flag}.svg`} alt="" width={22} height={17} loading="lazy" />
               {item.code === "zh-CN" ? "中文" : item.code.toUpperCase()}
             </button>
           ))}
@@ -375,7 +379,8 @@ export default function LanguageSwitcher({ variant }: { variant: "drawer" | "des
             >
               <X size={18} />
             </button>
-            <Globe2 size={28} className="language-confirm-icon" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="language-confirm-flag" src={`/flags/${pendingMeta.flag}.svg`} alt="" width={56} height={42} />
             <h3>
               {pending === "id"
                 ? "Ganti bahasa?"
