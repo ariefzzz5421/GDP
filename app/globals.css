@@ -3572,3 +3572,27 @@ html[data-splash="show"] body > :not(.earth-splash) {
   .networth-bar { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .networth-rows li { animation: none; } .networth-bar > span { transition: none; } }
+/* Networth icons, ladder, flags */
+.networth-tiers strong { display: inline-flex; align-items: center; gap: 8px; }
+.networth-tiers strong svg { color: #e6b450; flex: none; }
+.networth-tiers button.is-active strong svg { color: #7fe3b1; }
+.networth-ladder { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.networth-ladder li { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); }
+.networth-ladder svg { color: #e6b450; }
+.networth-ladder strong { color: var(--white); font-size: 15px; }
+.networth-ladder span { color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+.networth-ladder em { color: var(--muted); font-size: 12px; font-style: normal; font-variant-numeric: tabular-nums; }
+.networth-country { display: inline-flex; align-items: center; gap: 10px; }
+.networth-country img { border-radius: 3px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+.networth-beyond-grid h3 { display: flex; align-items: center; gap: 8px; }
+.networth-beyond-grid h3 svg { color: #e6b450; flex: none; }
+.networth-expand { margin-top: 14px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--white); font-weight: 700; font-size: 13px; cursor: pointer; }
+.networth-expand:hover { border-color: rgba(127,227,177,.65); color: #7fe3b1; }
+.networth-country { display: inline-flex; align-items: center; gap: 9px; }
+.networth-country img { border-radius: 3px; flex: none; }
+.networth-religion { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 6px; }
+.networth-religion li { display: grid; grid-template-columns: minmax(180px,1fr) minmax(150px,auto) 2fr; gap: 14px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.networth-religion-faith { color: #e6b450; font-weight: 800; font-size: 13px; }
+.networth-religion-basis { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.networth-religion-basis a { color: var(--cyan); white-space: nowrap; }
+@media (max-width: 640px) { .networth-religion li { grid-template-columns: 1fr; gap: 4px; } }

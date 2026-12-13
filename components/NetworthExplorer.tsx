@@ -1,13 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { Crown } from "lucide-react";
-import { BEYOND, WEALTH_TIERS } from "@/lib/data/networth";
+import { Banknote, Castle, Coins, Crown, Diamond, Gem, Landmark, Orbit, Rocket, Sparkles, Vault, Wallet } from "lucide-react";
+import { BEYOND, VERIFIED_RELIGION, WEALTH_LADDER, WEALTH_TIERS } from "@/lib/data/networth";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
+const TIER_ICONS: Record<string, typeof Wallet> = {
+  hnwi: Wallet,
+  uhnwi: Gem,
+  centimillionaire: Landmark,
+  billionaire: Crown,
+};
+const LADDER_ICONS = [Wallet, Coins, Gem, Landmark, Crown, Castle, Rocket, Orbit];
+const BEYOND_ICONS = [Rocket, Sparkles, Orbit];
+
 export default function NetworthExplorer() {
   const [tierId, setTierId] = useState(WEALTH_TIERS[0].id);
+  const [showAll, setShowAll] = useState(false);
   const tier = WEALTH_TIERS.find((t) => t.id === tierId) ?? WEALTH_TIERS[0];
   const max = tier.countries[0]?.count ?? 1;
 
@@ -21,17 +31,39 @@ export default function NetworthExplorer() {
             role="tab"
             aria-selected={t.id === tierId}
             className={t.id === tierId ? "is-active" : ""}
-            onClick={() => setTierId(t.id)}
+            onClick={() => { setTierId(t.id); setShowAll(false); }}
           >
-            <strong>{t.name}</strong>
+            <strong>
+              {(() => { const Icon = TIER_ICONS[t.id] ?? Banknote; return <Icon size={20} aria-hidden="true" />; })()}
+              {t.name}
+            </strong>
             <span>{t.threshold}</span>
           </button>
         ))}
         <a className="networth-beyond-link" href="#beyond">
-          <strong>Beyond</strong>
+          <strong><Vault size={20} aria-hidden="true" />Beyond</strong>
           <span>US$100 billion+</span>
         </a>
       </div>
+
+      <ol className="networth-ladder" aria-label="Wealth ladder, minimum wealth per level">
+        {WEALTH_LADDER.map((l, i) => {
+          const Icon = LADDER_ICONS[i] ?? Diamond;
+          return (
+            <li key={l.name}>
+              <Icon size={18} aria-hidden="true" />
+              <strong>{l.name}</strong>
+              <span>{l.minimum}+</span>
+              <em>{l.count} people</em>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="networth-note">
+        The named ladder, level by level. Counts are the sourced totals used on
+        this page; — means no primary publisher reports an official global
+        count for that level.
+      </p>
 
       <div className="networth-head">
         <div>
@@ -50,12 +82,16 @@ export default function NetworthExplorer() {
       </div>
 
       <ol className="networth-rows">
-        {tier.countries.map((c, i) => {
-          const share = (c.count / tier.globalCount) * 100;
+        {(showAll ? tier.countries : tier.countries.slice(0, 10)).map((c, i) => {
+          const share = (c.count / (tier.shareBase ?? tier.globalCount)) * 100;
           return (
             <li key={c.name}>
               <span className="networth-rank">{i + 1}</span>
-              <span className="networth-country">{c.name}</span>
+              <span className="networth-country">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/flags/${c.iso2}.svg`} alt="" width={24} height={18} loading="lazy" />
+                {c.name}
+              </span>
               <span className="networth-bar" aria-hidden="true">
                 <span style={{ width: `${Math.max(1.5, (c.count / max) * 100)}%` }} />
               </span>
@@ -65,6 +101,11 @@ export default function NetworthExplorer() {
           );
         })}
       </ol>
+      {tier.countries.length > 10 && (
+        <button type="button" className="networth-expand" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll}>
+          {showAll ? "Show top 10" : `Show top ${tier.countries.length} countries`}
+        </button>
+      )}
       <p className="networth-note">
         {tier.note} Percentage = share of the global {tier.name} population
         (derived: country count ÷ global total).
@@ -75,14 +116,14 @@ export default function NetworthExplorer() {
           <Crown size={22} aria-hidden="true" /> And beyond
         </h2>
         <div className="networth-beyond-grid">
-          {BEYOND.map((b) => (
+          {BEYOND.map((b, i) => { const Icon = BEYOND_ICONS[i] ?? Rocket; return (
             <article key={b.name}>
               <p className="networth-beyond-count">{b.count}</p>
-              <h3>{b.name}</h3>
+              <h3><Icon size={20} aria-hidden="true" /> {b.name}</h3>
               <p className="networth-beyond-threshold">{b.threshold}</p>
               <p>{b.detail}</p>
             </article>
-          ))}
+          ); })}
         </div>
         <p className="networth-note">
           Source: Forbes World&apos;s Billionaires 2026 (1 March 2026) and Forbes
@@ -123,7 +164,29 @@ export default function NetworthExplorer() {
           breaks the world&apos;s billionaires down by faith — their tables split
           by country, industry, age and wealth source only. Any religion
           ranking circulating online is an unofficial estimate, so this page
-          does not publish one as data.
+          does not publish one as data. What can be shown honestly is
+          individual, publicly verified cases:
+        </p>
+        <ul className="networth-religion">
+          {VERIFIED_RELIGION.map((r) => (
+            <li key={r.name}>
+              <span className="networth-country">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/flags/${r.iso2}.svg`} alt="" width={24} height={18} loading="lazy" />
+                {r.name}
+              </span>
+              <span className="networth-religion-faith">{r.religion}</span>
+              <span className="networth-religion-basis">
+                {r.country} · {r.basis}{" "}
+                <a href={r.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="networth-note">
+          Verified = self-description or reliable biographical reporting.
+          Religion is never inferred from ethnicity, surname or nationality,
+          and this list is illustrative, not complete.
         </p>
       </section>
     </div>
