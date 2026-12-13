@@ -135,16 +135,6 @@ export default function EarthSplash() {
       // even before the globe texture lands.
       const glowR = globeR * 1.45;
       ctx.drawImage(glowSprite, cx - glowR, cy - glowR, glowR * 2, glowR * 2);
-      ctx.globalAlpha = 0.22;
-      ctx.strokeStyle = "#63c9ee";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 7]);
-      ctx.lineDashOffset = -t * 14;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, globeR * 1.04, globeR * 1.0, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.globalAlpha = 1;
 
       // Assembly: shards hang exploded, then gravity pulls them home.
       const p = easeInOutCubic(clamp01((t - 0.3) / 1.45));
@@ -162,18 +152,6 @@ export default function EarthSplash() {
         const alpha = fadeIn * mergeFade * (0.42 + p * 0.5);
         if (alpha <= 0.01) continue;
 
-        // Motion trail pointing back along the fall path.
-        if (p > 0.04 && p < 0.97) {
-          const trailR = radius + (1 - p) * 46;
-          ctx.strokeStyle = s.color;
-          ctx.globalAlpha = alpha * 0.35;
-          ctx.lineWidth = Math.max(1, size * 0.16);
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(angle) * trailR, cy + Math.sin(angle) * trailR * 0.96);
-          ctx.lineTo(x, y);
-          ctx.stroke();
-        }
 
         const rot = s.phase + t * s.spin * (1 - p * 0.8);
         const cos = Math.cos(rot) * size * dpr;
@@ -185,21 +163,7 @@ export default function EarthSplash() {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      // Reassembly shockwaves + core flash as the last shards land.
-      for (const [at, maxR, width] of [
-        [1.72, 2.5, 2.4],
-        [1.88, 3.1, 1.4],
-      ] as const) {
-        const rp = clamp01((t - at) / 0.75);
-        if (rp <= 0 || rp >= 1) continue;
-        const eased = 1 - Math.pow(1 - rp, 3);
-        ctx.globalAlpha = (1 - rp) * 0.55;
-        ctx.strokeStyle = "#8fdcff";
-        ctx.lineWidth = width * (1 - rp) + 0.4;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, globeR * (1 + eased * maxR), globeR * (1 + eased * maxR) * 0.96, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+      // Core flash as the last shards land.
       const flash = clamp01((t - 1.66) / 0.16) * (1 - clamp01((t - 1.82) / 0.5));
       if (flash > 0) {
         const flashR = globeR * 1.7;
