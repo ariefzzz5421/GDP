@@ -16,18 +16,31 @@ const FADE_MS = 520;
  */
 export default function EarthSplash() {
   const [visible, setVisible] = useState(true);
+  // Mount the WebGL globe only as shards near home: Three.js parse +
+  // texture upload up front was the main source of intro jank.
+  const [globeOn, setGlobeOn] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   /* eslint-disable react-hooks/set-state-in-effect -- Splash decision depends on browser-only session/matchMedia state, synchronized once after hydration. */
   useEffect(() => {
-    if (document.documentElement.dataset.splash === "skip") {
+    if (document.documentElement.dataset.splash !== "show") {
       setVisible(false);
       return;
     }
-    const fadeTimer = setTimeout(() => setLeaving(true), DISPLAY_MS);
+    const idle = window.requestIdleCallback?.(
+      () => { void import("@/components/GlobeCanvas"); },
+      { timeout: 900 },
+    );
+    const globeTimer = setTimeout(() => setGlobeOn(true), 1050);
+    const fadeTimer = setTimeout(() => {
+      document.documentElement.dataset.splash = "done";
+      setLeaving(true);
+    }, DISPLAY_MS);
     const hideTimer = setTimeout(() => setVisible(false), DISPLAY_MS + FADE_MS);
     return () => {
+      if (idle !== undefined) window.cancelIdleCallback?.(idle);
+      clearTimeout(globeTimer);
       clearTimeout(fadeTimer);
       clearTimeout(hideTimer);
     };
@@ -39,7 +52,7 @@ export default function EarthSplash() {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     let w = window.innerWidth;
     let h = window.innerHeight;
     const resize = () => {
@@ -66,9 +79,19 @@ export default function EarthSplash() {
       spin: number;
       phase: number;
       color: string;
-      points: number[];
+      path: Path2D;
     };
-    const shards: Shard[] = Array.from({ length: 88 }, () => ({
+    const shardCount = w < 640 ? 60 : 84;
+    const shards: Shard[] = Array.from({ length: shardCount }, () => {
+      const pts = Array.from({ length: 5 }, () => 0.45 + rand() * 0.75);
+      const path = new Path2D();
+      pts.forEach((m, i) => {
+        const a = (i / pts.length) * Math.PI * 2;
+        if (i === 0) path.moveTo(Math.cos(a) * m, Math.sin(a) * m);
+        else path.lineTo(Math.cos(a) * m, Math.sin(a) * m);
+      });
+      path.closePath();
+      return {
       angle: rand() * Math.PI * 2,
       home: 0.9 + rand() * 0.34,
       burst: 1.35 + rand() * 0.95,
@@ -76,8 +99,22 @@ export default function EarthSplash() {
       spin: (rand() - 0.5) * 5,
       phase: rand() * Math.PI * 2,
       color: palette[Math.floor(rand() * palette.length)],
-      points: Array.from({ length: 5 }, () => 0.45 + rand() * 0.75),
-    }));
+      path,
+      };
+    });
+
+    const sprite = (stops: [number, string][]) => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 256;
+      const g = c.getContext("2d")!;
+      const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      for (const [o, col] of stops) grad.addColorStop(o, col);
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 256, 256);
+      return c;
+    };
+    const glowSprite = sprite([[0, "rgba(99,201,238,0.20)"], [0.62, "rgba(99,201,238,0.07)"], [1, "rgba(99,201,238,0)"]]);
+    const flashSprite = sprite([[0, "rgba(191,233,255,0.34)"], [1, "rgba(191,233,255,0)"]]);
 
     const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
     const easeInOutCubic = (v: number) =>
@@ -96,14 +133,8 @@ export default function EarthSplash() {
 
       // Core glow + orbit ring so the centre reads as a planet forming
       // even before the globe texture lands.
-      const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, globeR * 1.45);
-      core.addColorStop(0, "rgba(99,201,238,0.20)");
-      core.addColorStop(0.62, "rgba(99,201,238,0.07)");
-      core.addColorStop(1, "rgba(99,201,238,0)");
-      ctx.fillStyle = core;
-      ctx.beginPath();
-      ctx.arc(cx, cy, globeR * 1.45, 0, Math.PI * 2);
-      ctx.fill();
+      const glowR = globeR * 1.45;
+      ctx.drawImage(glowSprite, cx - glowR, cy - glowR, glowR * 2, glowR * 2);
       ctx.globalAlpha = 0.22;
       ctx.strokeStyle = "#63c9ee";
       ctx.lineWidth = 1;
@@ -144,22 +175,14 @@ export default function EarthSplash() {
           ctx.stroke();
         }
 
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(s.phase + t * s.spin * (1 - p * 0.8));
+        const rot = s.phase + t * s.spin * (1 - p * 0.8);
+        const cos = Math.cos(rot) * size * dpr;
+        const sin = Math.sin(rot) * size * dpr;
+        ctx.setTransform(cos, sin, -sin, cos, x * dpr, y * dpr);
         ctx.globalAlpha = alpha;
         ctx.fillStyle = s.color;
-        ctx.beginPath();
-        s.points.forEach((m, i) => {
-          const a = (i / s.points.length) * Math.PI * 2;
-          const px = Math.cos(a) * size * m;
-          const py = Math.sin(a) * size * m;
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        });
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
+        ctx.fill(s.path);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
       // Reassembly shockwaves + core flash as the last shards land.
@@ -179,18 +202,13 @@ export default function EarthSplash() {
       }
       const flash = clamp01((t - 1.66) / 0.16) * (1 - clamp01((t - 1.82) / 0.5));
       if (flash > 0) {
-        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, globeR * 1.7);
-        grad.addColorStop(0, `rgba(191,233,255,${0.34 * flash})`);
-        grad.addColorStop(1, "rgba(191,233,255,0)");
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, globeR * 1.7, 0, Math.PI * 2);
-        ctx.fill();
+        const flashR = globeR * 1.7;
+        ctx.globalAlpha = flash;
+        ctx.drawImage(flashSprite, cx - flashR, cy - flashR, flashR * 2, flashR * 2);
       }
       ctx.globalAlpha = 1;
 
-      if (t < DISPLAY_MS / 1000 + 0.4) frame = requestAnimationFrame(tick);
+      if (t < 2.72) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => {
@@ -202,6 +220,7 @@ export default function EarthSplash() {
   if (!visible) return null;
 
   const dismiss = () => {
+    document.documentElement.dataset.splash = "done";
     setLeaving(true);
     setTimeout(() => setVisible(false), FADE_MS);
   };
@@ -213,7 +232,7 @@ export default function EarthSplash() {
       onClick={dismiss}
     >
       <div className="exploded-earth">
-        <HeroGlobe labels={false} spinUp />
+        {globeOn ? <HeroGlobe labels={false} spinUp /> : null}
       </div>
       <canvas ref={canvasRef} className="exploded-splash-canvas" aria-hidden="true" />
       <div className="exploded-brand" aria-hidden="true">
