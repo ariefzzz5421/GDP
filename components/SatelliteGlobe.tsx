@@ -30,6 +30,7 @@ export default function SatelliteGlobe() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<{ flyTo: (o: object) => void; remove: () => void } | null>(null);
   const markersRef = useRef<Map<string, HTMLElement>>(new Map());
+  const dotsRef = useRef<Map<string, HTMLElement>>(new Map());
   const [selected, setSelected] = useState<GlobeLabel | null>(null);
   const [flying, setFlying] = useState<GlobeLabel | null>(null);
   const selectedRef = useRef<GlobeLabel | null>(null);
@@ -125,6 +126,7 @@ export default function SatelliteGlobe() {
         dot.className = "sat-globe-dot";
         dot.setAttribute("aria-hidden", "true");
         new maplibregl.Marker({ element: dot, anchor: "center" }).setLngLat([c.lon, c.lat]).addTo(map);
+        dotsRef.current.set(c.code, dot);
 
         const el = document.createElement("button");
         el.type = "button";
@@ -197,6 +199,44 @@ export default function SatelliteGlobe() {
       };
       map.on("zoom", density);
       density();
+      // Front hemisphere only + no label collisions: hide pins facing away
+      // from the camera, then greedily keep higher ranks when chips overlap.
+      let labelRaf = 0;
+      const updateLabels = () => {
+        cancelAnimationFrame(labelRaf);
+        labelRaf = requestAnimationFrame(() => {
+          const center = map.getCenter();
+          const z = map.getZoom();
+          const horizon = z < 1.7 ? 0.18 : z < 2.4 ? 0.05 : -0.35;
+          const rad = Math.PI / 180;
+          const placed: DOMRect[] = [];
+          [...GLOBE_LABELS].sort((a, b) => a.rank - b.rank).forEach((c) => {
+            const el = markersRef.current.get(c.code);
+            const dot = dotsRef.current.get(c.code);
+            if (!el) return;
+            const cosD =
+              Math.sin(center.lat * rad) * Math.sin(c.lat * rad) +
+              Math.cos(center.lat * rad) * Math.cos(c.lat * rad) *
+                Math.cos((c.lon - center.lng) * rad);
+            let show = cosD > horizon || selectedRef.current?.code === c.code;
+            if (show && cosD <= 0.55) {
+              const r = el.getBoundingClientRect();
+              if (r.width && placed.some((q) => r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top)) show = false;
+              else if (r.width) placed.push(r);
+            } else if (show) {
+              const r = el.getBoundingClientRect();
+              if (r.width) placed.push(r);
+            }
+            el.style.visibility = show ? "visible" : "hidden";
+            el.style.opacity = show ? "" : "0";
+            el.style.pointerEvents = show ? "" : "none";
+            if (dot) dot.style.visibility = cosD > horizon ? "visible" : "hidden";
+          });
+        });
+      };
+      map.on("move", updateLabels);
+      map.on("load", updateLabels);
+      updateLabels();
       let last = performance.now();
       const spin = (now: number) => {
         const dt = Math.min(now - last, 50);
@@ -221,6 +261,7 @@ export default function SatelliteGlobe() {
       mapRef.current?.remove();
       mapRef.current = null;
       markersRef.current.clear();
+      dotsRef.current.clear();
     };
   }, []);
 

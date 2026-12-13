@@ -3519,3 +3519,56 @@ html[data-splash="skip"] .earth-splash { display: none; }
 html[data-splash="show"] body > :not(.earth-splash) {
   content-visibility: hidden;
 }
+/* GDP per capita formula (Methodology, below GDP identity) */
+.gdp-formula-strip--percapita { margin-top: 34px; }
+.gdp-formula-line--percapita { animation-delay: .18s; }
+.gdp-formula-line--percapita .gdp-formula-gdp,
+.gdp-formula-line--percapita .gdp-formula-op,
+.gdp-formula-line--percapita .gdp-formula-term { font-size: clamp(34px, 8.5vw, 76px); }
+/* Networth page */
+.networth { margin: 30px 0 60px; }
+.networth-tiers { display: flex; flex-wrap: wrap; gap: 10px; }
+.networth-tiers button, .networth-beyond-link {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  min-height: 56px; padding: 10px 18px; border-radius: 16px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+  font: inherit; text-decoration: none; transition: transform .2s ease, border-color .2s ease, color .2s ease;
+}
+.networth-tiers button:hover, .networth-beyond-link:hover { transform: translateY(-2px); }
+.networth-tiers strong { font-family: var(--font-oswald), sans-serif; font-size: 20px; letter-spacing: .4px; color: var(--white); }
+.networth-tiers span { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.networth-tiers button.is-active { border-color: rgba(127,227,177,.65); background: rgba(127,227,177,.1); }
+.networth-tiers button.is-active strong { color: #7fe3b1; }
+.networth-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 34px 0 18px; }
+.networth-global { font-family: var(--font-oswald), sans-serif; font-weight: 700; font-size: clamp(44px, 8vw, 76px); line-height: 1; color: var(--white); margin: 0; font-variant-numeric: tabular-nums; }
+.networth-global-label { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+.networth-source { color: var(--muted); font-size: 12px; margin: 0; }
+.networth-source a { color: var(--cyan); }
+.networth-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.networth-rows li {
+  display: grid; grid-template-columns: 34px minmax(120px, 1.2fr) 2fr auto 64px;
+  align-items: center; gap: 14px; padding: 13px 16px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--panel);
+  animation: gdp-formula-reveal .7s cubic-bezier(.22,1,.36,1) both;
+}
+.networth-rank { font-family: var(--font-oswald), sans-serif; color: var(--muted); font-size: 18px; }
+.networth-country { font-weight: 700; color: var(--white); }
+.networth-bar { height: 10px; border-radius: 999px; background: rgba(88,202,240,.14); overflow: hidden; }
+.networth-bar > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), #7fe3b1); transition: width .6s cubic-bezier(.22,1,.36,1); }
+.networth-count { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--white); }
+.networth-share { font-variant-numeric: tabular-nums; text-align: right; color: #7fe3b1; font-weight: 800; }
+.networth-note { color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 720px; margin: 16px 0 0; }
+.networth-beyond { margin-top: 52px; }
+.networth-beyond h2 { display: flex; align-items: center; gap: 10px; font-family: var(--font-oswald), sans-serif; font-size: clamp(30px, 5vw, 44px); color: var(--white); margin: 0 0 18px; }
+.networth-beyond h2 svg { color: #e6b450; }
+.networth-beyond-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.networth-beyond-grid article { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: 22px; }
+.networth-beyond-count { font-family: var(--font-oswald), sans-serif; font-weight: 700; font-size: 56px; line-height: 1; color: #e6b450; margin: 0; }
+.networth-beyond-grid h3 { color: var(--white); margin: 12px 0 2px; font-size: 19px; }
+.networth-beyond-threshold { color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; margin: 0 0 10px; }
+.networth-beyond-grid article p:last-child { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0; }
+@media (max-width: 640px) {
+  .networth-rows li { grid-template-columns: 26px 1fr auto 56px; }
+  .networth-bar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .networth-rows li { animation: none; } .networth-bar > span { transition: none; } }

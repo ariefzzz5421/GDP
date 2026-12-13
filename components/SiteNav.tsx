@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   BarChart3,
   Banknote,
+  Gem,
   BookOpen,
   GitCompareArrows,
   Globe2,
@@ -27,6 +28,7 @@ const links = [
   { href: "/platforms", label: "Platforms", icon: Smartphone },
   { href: "/projection", label: "Projection", icon: TrendingUp },
   { href: "/currency", label: "Currency", icon: Banknote },
+  { href: "/networth", label: "Networth", icon: Gem },
   { href: "/methodology", label: "Methodology", icon: BookOpen },
 ];
 

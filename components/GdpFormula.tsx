@@ -12,12 +12,19 @@ const TERMS = [
 
 type TermKey = (typeof TERMS)[number]["key"];
 
+const PER_CAPITA_TERMS = [
+  { key: "GDP", label: "Total GDP", desc: "Total GDP — the whole economy's output in a year, in current US dollars." },
+  { key: "Population", label: "Population", desc: "Population — everyone who lives in the country. Dividing by it turns a total into an average per person." },
+] as const;
+type PerCapitaKey = (typeof PER_CAPITA_TERMS)[number]["key"];
+
 /**
  * The GDP identity in big type: a horizontally draggable strip (geser if
  * it overflows), each term tappable, legend below explains the active term.
  */
 export default function GdpFormula() {
   const [active, setActive] = useState<TermKey>("C");
+  const [perCapita, setPerCapita] = useState<PerCapitaKey>("GDP");
   const stripRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
 
@@ -82,6 +89,26 @@ export default function GdpFormula() {
       <p className="gdp-formula-desc" aria-live="polite">
         <b>{active} · {TERMS.find((t) => t.key === active)?.label}.</b>{" "}
         {TERMS.find((t) => t.key === active)?.desc}
+      </p>
+      <div className="gdp-formula-strip gdp-formula-strip--percapita">
+        <div className="gdp-formula-line gdp-formula-line--percapita">
+          <span className="gdp-formula-gdp">GDP per capita</span>
+          <span className="gdp-formula-op">=</span>
+          <button type="button" className={`gdp-formula-term${perCapita === "GDP" ? " is-active" : ""}`} aria-pressed={perCapita === "GDP"} onClick={() => setPerCapita("GDP")}>GDP</button>
+          <span className="gdp-formula-op">÷</span>
+          <button type="button" className={`gdp-formula-term${perCapita === "Population" ? " is-active" : ""}`} aria-pressed={perCapita === "Population"} onClick={() => setPerCapita("Population")}>Population</button>
+        </div>
+      </div>
+      <div className="gdp-formula-legend">
+        {PER_CAPITA_TERMS.map((t) => (
+          <button key={t.key} type="button" className={perCapita === t.key ? "is-active" : ""} aria-pressed={perCapita === t.key} onClick={() => setPerCapita(t.key)}>
+            <b>{t.key}</b> {t.label}
+          </button>
+        ))}
+      </div>
+      <p className="gdp-formula-desc" aria-live="polite">
+        <b>{perCapita} · {PER_CAPITA_TERMS.find((t) => t.key === perCapita)?.label}.</b>{" "}
+        {PER_CAPITA_TERMS.find((t) => t.key === perCapita)?.desc}
       </p>
     </section>
   );
