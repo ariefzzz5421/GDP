@@ -1,6 +1,7 @@
 /** Top 20 richest people per country (fewer where the country has fewer
  *  billionaires), Forbes World's Billionaires 2026 (1 March 2026),
  *  by country of citizenship. Worth = US$ billions, Forbes estimate.
+ *  Covers every country listed in any wealth tier on /networth.
  *  Generated from the Forbes list API; do not hand-edit. */
 export type RichPerson = { name: string; worth: number; rank: number; source: string; photo: string };
 export const COUNTRY_RICHEST: Record<string, RichPerson[]> = {
@@ -288,146 +289,146 @@ export const COUNTRY_RICHEST: Record<string, RichPerson[]> = {
    "photo": "https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
   }
  ],
- "in": [
+ "jp": [
   {
-   "name": "Mukesh Ambani",
-   "worth": 99.7,
-   "rank": 21,
-   "source": "Diversified",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c7d7829a7ea434b351ba0b6/416x416.jpg?background=000000&cropX1=206&cropX2=2043&cropY1=250&cropY2=2089"
+   "name": "Tadashi Yanai & family",
+   "worth": 61.8,
+   "rank": 32,
+   "source": "Fashion retail",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6a270dc0b83c3d14714e1f9e/416x416.jpg?background=000000&cropX1=1405&cropX2=3346&cropY1=84&cropY2=2024"
   },
   {
-   "name": "Gautam Adani",
-   "worth": 63.8,
-   "rank": 31,
-   "source": "Infrastructure, commodities",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6abbd46a51031ac7abc9fe4f/416x416.jpg?background=000000&cropX1=222&cropX2=1242&cropY1=177&cropY2=1197"
+   "name": "Masayoshi Son",
+   "worth": 51.5,
+   "rank": 36,
+   "source": "Telecom, Investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e8b632801879f000703e485/416x416.jpg?background=000000&cropX1=0&cropX2=4500&cropY1=833&cropY2=5330"
   },
   {
-   "name": "Savitri Jindal & family",
-   "worth": 39.1,
-   "rank": 51,
-   "source": "Steel",
-   "photo": "//specials-images.forbesimg.com/imageserve/55f77874e4b0ffa7afe4940e/416x416.jpg?background=000000&cropX1=90&cropX2=676&cropY1=53&cropY2=640"
+   "name": "Takemitsu Takizaki",
+   "worth": 20.3,
+   "rank": 128,
+   "source": "Sensors",
+   "photo": "//specials-images.forbesimg.com/imageserve/5eaa4141ed706b0007e62bd7/416x416.jpg?background=000000&cropX1=1310&cropX2=2754&cropY1=224&cropY2=1667"
   },
   {
-   "name": "Lakshmi Mittal",
-   "worth": 31.0,
-   "rank": 70,
-   "source": "Steel",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6abbd414daffc98555d7deb1/416x416.jpg?background=000000&cropX1=223&cropX2=1091&cropY1=32&cropY2=901"
+   "name": "Yasumitsu Shigeta",
+   "worth": 7.0,
+   "rank": 567,
+   "source": "Mobile phone retailer",
+   "photo": "//specials-images.forbesimg.com/imageserve/5ea6e308be3b7600063987a7/416x416.jpg?background=000000&cropX1=893&cropX2=1720&cropY1=109&cropY2=935"
   },
   {
-   "name": "Shiv Nadar",
-   "worth": 30.9,
-   "rank": 71,
-   "source": "Software services",
-   "photo": "https://specials-images.forbesimg.com/imageserve/68e696c624e6cebf6aa2b00a/416x416.jpg?background=000000&cropX1=693&cropX2=1633&cropY1=144&cropY2=1083"
+   "name": "Takao Yasuda",
+   "worth": 5.8,
+   "rank": 720,
+   "source": "Retail",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6470cf2b0a8be109c19d86b2/416x416.jpg?background=000000&cropX1=1135&cropX2=1924&cropY1=333&cropY2=1122"
   },
   {
-   "name": "Cyrus Poonawalla",
-   "worth": 27.0,
-   "rank": 95,
-   "source": "Vaccines",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6345b0f307bca24e9e6bc226/416x416.jpg?background=000000&cropX1=303&cropX2=2284&cropY1=451&cropY2=2434"
-  },
-  {
-   "name": "Dilip Shanghvi",
-   "worth": 25.6,
-   "rank": 100,
-   "source": "Pharmaceuticals",
-   "photo": "https://specials-images.forbesimg.com/imageserve/68e6977871d3d968e2192572/416x416.jpg?background=000000&cropX1=441&cropX2=1576&cropY1=630&cropY2=1766"
-  },
-  {
-   "name": "Kumar Birla",
-   "worth": 21.1,
-   "rank": 119,
-   "source": "Diversified",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6abbd4dced554e226061ee34/416x416.jpg?background=000000&cropX1=326&cropX2=1250&cropY1=32&cropY2=957"
-  },
-  {
-   "name": "Radhakishan Damani",
-   "worth": 15.7,
-   "rank": 185,
-   "source": "Retail, investments",
-   "photo": ""
-  },
-  {
-   "name": "Uday Kotak",
-   "worth": 14.4,
-   "rank": 201,
-   "source": "Banking",
-   "photo": "https://specials-images.forbesimg.com/imageserve/652572b911abb7271c0656fe/416x416.jpg?background=000000&cropX1=1401&cropX2=3921&cropY1=88&cropY2=2607"
-  },
-  {
-   "name": "Sunil Mittal",
-   "worth": 14.2,
-   "rank": 204,
-   "source": "Telecom",
-   "photo": "https://specials-images.forbesimg.com/imageserve/68e69504d678f93a6fd3b32e/416x416.jpg?background=000000&cropX1=343&cropX2=2458&cropY1=259&cropY2=2374"
-  },
-  {
-   "name": "Kushal Pal Singh",
-   "worth": 12.7,
-   "rank": 237,
+   "name": "Akira Mori & family",
+   "worth": 5.1,
+   "rank": 837,
    "source": "Real estate",
-   "photo": "//specials-images.forbesimg.com/imageserve/56ca6a42e4b062f6b59a3447/416x416.jpg?background=000000&cropX1=8&cropX2=744&cropY1=232&cropY2=968"
+   "photo": "//specials-images.forbesimg.com/imageserve/5a7fadfb4bbe6f2652f53485/416x416.jpg?background=000000&cropX1=217&cropX2=2212&cropY1=0&cropY2=1995"
   },
   {
-   "name": "Vikram Lal & family",
-   "worth": 12.6,
-   "rank": 238,
-   "source": "Motorcycles",
-   "photo": "https://specials-images.forbesimg.com/imageserve/652573bee77af2ae13ff5846/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=48&cropY2=792"
+   "name": "Takahisa Takahara",
+   "worth": 4.2,
+   "rank": 1011,
+   "source": "Personal care goods",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6470ce1407a56c6c2c03a6f8/416x416.jpg?background=000000&cropX1=254&cropX2=1369&cropY1=546&cropY2=1661"
   },
   {
-   "name": "Ravi Jaipuria",
-   "worth": 11.9,
-   "rank": 260,
-   "source": "Soft drinks, fast food",
-   "photo": "https://specials-images.forbesimg.com/imageserve/68e6994fbd67526e968398eb/416x416.jpg?background=000000&cropX1=300&cropX2=1740&cropY1=74&cropY2=1515"
+   "name": "Kentaro Ogawa",
+   "worth": 4.0,
+   "rank": 1074,
+   "source": "Restaurants",
+   "photo": "//specials-images.forbesimg.com/imageserve/5ea6e780f2e611000641c2e0/416x416.jpg?background=000000&cropX1=329&cropX2=2103&cropY1=381&cropY2=2155"
   },
   {
-   "name": "Murali Divi & family",
-   "worth": 10.1,
-   "rank": 332,
-   "source": "Pharmaceuticals",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c79ad2d31358e35dd27cd1a/416x416.jpg?background=000000&cropX1=1161&cropX2=2628&cropY1=804&cropY2=2271"
+   "name": "Hiroshi Mikitani",
+   "worth": 3.9,
+   "rank": 1108,
+   "source": "Online retail",
+   "photo": "https://specials-images.forbesimg.com/imageserve/683dc7c62c5b401ae09ec4ce/416x416.jpg?background=000000&cropX1=1389&cropX2=2542&cropY1=5&cropY2=1158"
   },
   {
-   "name": "Rajan Mittal",
-   "worth": 9.3,
-   "rank": 372,
-   "source": "Telecom",
+   "name": "Masahiro Miki",
+   "worth": 3.7,
+   "rank": 1163,
+   "source": "Shoes",
+   "photo": "//specials-images.forbesimg.com/imageserve/4b326a448b4132675e2cb6e3202fa061/416x416.jpg?background=000000&cropX1=0&cropX2=372&cropY1=2&cropY2=374"
+  },
+  {
+   "name": "Yoshiko Mori",
+   "worth": 3.5,
+   "rank": 1223,
+   "source": "Real estate",
+   "photo": "//specials-images.forbesimg.com/imageserve/5ca6813f31358e76a32f7d32/416x416.jpg?background=000000&cropX1=2098&cropX2=4007&cropY1=1776&cropY2=3684"
+  },
+  {
+   "name": "Kagemasa Kozuki",
+   "worth": 3.4,
+   "rank": 1251,
+   "source": "Video games",
+   "photo": "https://specials-images.forbesimg.com/imageserve/683dc88101403700a41237bf/416x416.jpg?background=000000&cropX1=449&cropX2=1322&cropY1=151&cropY2=1024"
+  },
+  {
+   "name": "Masahiro Noda",
+   "worth": 3.4,
+   "rank": 1251,
+   "source": "Software",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76e18b10380d0006fbb8d3/416x416.jpg?background=000000&cropX1=206&cropX2=797&cropY1=58&cropY2=648"
+  },
+  {
+   "name": "Yuji Otsuka",
+   "worth": 3.2,
+   "rank": 1325,
+   "source": "Copy machines, software",
    "photo": ""
   },
   {
-   "name": "Rakesh Mittal",
-   "worth": 9.3,
-   "rank": 372,
-   "source": "Telecom",
-   "photo": ""
+   "name": "Masaaki Arai",
+   "worth": 3.1,
+   "rank": 1376,
+   "source": "Real estate",
+   "photo": "https://specials-images.forbesimg.com/imageserve/683dc99afa96ead8ed79c5b2/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
   },
   {
-   "name": "Azim Premji",
-   "worth": 8.7,
-   "rank": 407,
-   "source": "Software services",
-   "photo": "https://specials-images.forbesimg.com/imageserve/67047aef73a93397265261ff/416x416.jpg?background=000000&cropX1=202&cropX2=3328&cropY1=10&cropY2=3134"
+   "name": "Akio Nitori",
+   "worth": 2.9,
+   "rank": 1440,
+   "source": "Home furnishings",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6a270c1ddca6f364c5537cd6/416x416.jpg?background=000000&cropX1=1202&cropX2=2320&cropY1=47&cropY2=1165"
   },
   {
-   "name": "Rekha Jhunjhunwala",
-   "worth": 8.3,
-   "rank": 430,
-   "source": "Investments",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6abbd59e333fe05a0f2e35dc/416x416.jpg?background=000000&cropX1=633&cropX2=1732&cropY1=233&cropY2=1332"
+   "name": "Shigenobu Nagamori",
+   "worth": 2.5,
+   "rank": 1676,
+   "source": "Motors",
+   "photo": "https://specials-images.forbesimg.com/imageserve/66560b25b150172000f44a93/416x416.jpg?background=000000&cropX1=140&cropX2=1033&cropY1=113&cropY2=1008"
   },
   {
-   "name": "Pankaj Patel",
-   "worth": 8.2,
-   "rank": 440,
-   "source": "Pharmaceuticals",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6afdb51b4323e278af7b4696/416x416.jpg?background=000000&cropX1=470&cropX2=1363&cropY1=32&cropY2=924"
+   "name": "Hisao Nagata",
+   "worth": 2.3,
+   "rank": 1834,
+   "source": "Retail",
+   "photo": "https://specials-images.forbesimg.com/imageserve/683dd6ca91a0174946bfafe6/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
+  },
+  {
+   "name": "Katsumi Tada",
+   "worth": 2.3,
+   "rank": 1834,
+   "source": "Real estate",
+   "photo": "//specials-images.forbesimg.com/imageserve/10c5ecbe5c4b5ce4febd3e3afc9a5196/416x416.jpg?background=000000&cropX1=0&cropX2=372&cropY1=46&cropY2=418"
+  },
+  {
+   "name": "Hiroshi Ishibashi",
+   "worth": 2.2,
+   "rank": 1913,
+   "source": "Tires",
+   "photo": "//specials-images.forbesimg.com/imageserve/551ad26fe4b0ffa93fd26764/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=48&cropY2=792"
   }
  ],
  "de": [
@@ -572,288 +573,288 @@ export const COUNTRY_RICHEST: Record<string, RichPerson[]> = {
    "photo": "https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
   }
  ],
- "ru": [
+ "gb": [
   {
-   "name": "Alexey Mordashov & family",
-   "worth": 37.0,
-   "rank": 57,
-   "source": "Steel, investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e87b07fbf94c200067fcf57/416x416.jpg?background=000000&cropX1=1002&cropX2=4157&cropY1=163&cropY2=3318"
+   "name": "Michael Platt",
+   "worth": 20.9,
+   "rank": 120,
+   "source": "Hedge funds",
+   "photo": "https://specials-images.forbesimg.com/imageserve/5c726aa34bbe6f51818abcd5/416x416.jpg?background=000000&cropX1=1450&cropX2=3510&cropY1=309&cropY2=2368"
   },
   {
-   "name": "Vladimir Potanin",
-   "worth": 29.7,
-   "rank": 79,
-   "source": "Metals",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e87ae86582b5d00068ce78c/416x416.jpg?background=000000&cropX1=1187&cropX2=4259&cropY1=272&cropY2=3347"
+   "name": "Nik Storonsky",
+   "worth": 18.8,
+   "rank": 150,
+   "source": "Fintech",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e7781e910380d0006fbbec0/416x416.jpg?background=000000&cropX1=565&cropX2=3221&cropY1=11&cropY2=2667"
   },
   {
-   "name": "Vagit Alekperov",
-   "worth": 29.5,
-   "rank": 81,
-   "source": "Oil",
-   "photo": "https://specials-images.forbesimg.com/imageserve/62291dbe5c22ffeaf37a7528/416x416.jpg?background=000000&cropX1=232&cropX2=1762&cropY1=83&cropY2=1614"
+   "name": "James Ratcliffe",
+   "worth": 18.4,
+   "rank": 153,
+   "source": "Chemicals",
+   "photo": "https://specials-images.forbesimg.com/imageserve/5c726a0f31358e35dd2701e3/416x416.jpg?background=000000&cropX1=715&cropX2=2215&cropY1=115&cropY2=1614"
   },
   {
-   "name": "Leonid Mikhelson & family",
-   "worth": 28.3,
-   "rank": 88,
-   "source": "Gas, chemicals",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6229141941920264022edc8a/416x416.jpg?background=000000&cropX1=81&cropX2=3456&cropY1=941&cropY2=4318"
+   "name": "James Dyson",
+   "worth": 15.0,
+   "rank": 193,
+   "source": "Vacuums",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77f331d8e1ae0007b738e9/416x416.jpg?background=000000&cropX1=477&cropX2=2227&cropY1=59&cropY2=1808"
   },
   {
-   "name": "Suleiman Kerimov & family",
-   "worth": 25.7,
-   "rank": 99,
-   "source": "Gold",
-   "photo": "https://specials-images.forbesimg.com/imageserve/62471d5c3ff014e6ce2b15f6/416x416.jpg?background=000000&cropX1=146&cropX2=2785&cropY1=0&cropY2=2639"
+   "name": "Dmitri Bukhman",
+   "worth": 13.6,
+   "rank": 216,
+   "source": "Online games",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77f0e6c7b02d000666e1b2/416x416.jpg?background=000000&cropX1=64&cropX2=671&cropY1=19&cropY2=626"
   },
   {
-   "name": "Vladimir Lisin",
-   "worth": 25.5,
-   "rank": 101,
-   "source": "Steel, transport",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77914ec7b02d000666d900/416x416.jpg?background=000000&cropX1=825&cropX2=3235&cropY1=50&cropY2=2459"
+   "name": "Igor Bukhman",
+   "worth": 13.6,
+   "rank": 216,
+   "source": "Online games",
+   "photo": "https://specials-images.forbesimg.com/imageserve/62475447958a861c14859098/416x416.jpg?background=000000&cropX1=0&cropX2=1743&cropY1=0&cropY2=1743"
   },
   {
-   "name": "Gennady Timchenko",
-   "worth": 24.2,
-   "rank": 107,
-   "source": "Oil, gas",
-   "photo": "https://specials-images.forbesimg.com/imageserve/622b778d7c4aefebd5cbea11/416x416.jpg?background=000000&cropX1=0&cropX2=2317&cropY1=426&cropY2=2744"
+   "name": "David Reuben",
+   "worth": 13.3,
+   "rank": 223,
+   "source": "Investments, real estate",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77ef2bc7b02d000666e18c/416x416.jpg?background=000000&cropX1=67&cropX2=1744&cropY1=3&cropY2=1680"
   },
   {
-   "name": "Andrey Melnichenko & family",
-   "worth": 20.4,
-   "rank": 127,
-   "source": "Fertilizers, coal",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c7eb6524bbe6f42abffe4ca/416x416.jpg?background=000000&cropX1=665&cropX2=2917&cropY1=100&cropY2=2353"
+   "name": "Simon Reuben",
+   "worth": 13.3,
+   "rank": 223,
+   "source": "Real estate, investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77f9a510380d0006fbc995/416x416.jpg?background=000000&cropX1=922&cropX2=2645&cropY1=72&cropY2=1796"
   },
   {
-   "name": "Mikhail Fridman",
-   "worth": 16.5,
-   "rank": 175,
-   "source": "Oil, banking, telecom",
-   "photo": "https://specials-images.forbesimg.com/imageserve/622a4eacebc226db357a752a/416x416.jpg?background=000000&cropX1=228&cropX2=1253&cropY1=0&cropY2=1025"
-  },
-  {
-   "name": "Alisher Usmanov",
-   "worth": 14.5,
-   "rank": 199,
-   "source": "Steel, telecom, investments",
-   "photo": "https://specials-images.forbesimg.com/imageserve/607a044ee9910fe868a69505/416x416.jpg?background=000000&cropX1=183&cropX2=812&cropY1=23&cropY2=651"
-  },
-  {
-   "name": "Viatcheslav Kantor",
+   "name": "Alexander Gerko",
    "worth": 12.0,
    "rank": 255,
-   "source": "Fertilizer, real estate",
-   "photo": "https://specials-images.forbesimg.com/imageserve/62471e214fd8b86f962b15f6/416x416.jpg?background=000000&cropX1=0&cropX2=1018&cropY1=516&cropY2=1534"
-  },
-  {
-   "name": "Mikhail Prokhorov",
-   "worth": 11.0,
-   "rank": 293,
-   "source": "Investments",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6229148ba4b9db39c42edc8a/416x416.jpg?background=000000&cropX1=965&cropX2=3404&cropY1=200&cropY2=2639"
-  },
-  {
-   "name": "Andrei Guryev & family",
-   "worth": 10.8,
-   "rank": 298,
-   "source": "Fertilizers",
-   "photo": "https://specials-images.forbesimg.com/imageserve/606c75e71798092c29d2e4c2/416x416.jpg?background=000000&cropX1=437&cropX2=3273&cropY1=67&cropY2=2902"
-  },
-  {
-   "name": "German Khan",
-   "worth": 10.6,
-   "rank": 304,
-   "source": "Oil, banking, telecom",
-   "photo": "https://specials-images.forbesimg.com/imageserve/62471c96d9d016541f503f31/416x416.jpg?background=000000&cropX1=640&cropX2=3303&cropY1=0&cropY2=2660"
-  },
-  {
-   "name": "Leonid Fedun",
-   "worth": 10.3,
-   "rank": 316,
-   "source": "Oil",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e777f8cd8e1ae0007b72d4b/416x416.jpg?background=000000&cropX1=813&cropX2=4013&cropY1=22&cropY2=3225"
-  },
-  {
-   "name": "Viktor Vekselberg",
-   "worth": 10.2,
-   "rank": 323,
-   "source": "Metals, investments",
-   "photo": "https://specials-images.forbesimg.com/imageserve/62471db4daae70f1df2b15f6/416x416.jpg?background=000000&cropX1=537&cropX2=2441&cropY1=13&cropY2=1917"
-  },
-  {
-   "name": "Iskander Makhmudov",
-   "worth": 9.7,
-   "rank": 359,
-   "source": "Mining, metals, machinery",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c71a2faa7ea4310004348d4/416x416.jpg?background=000000&cropX1=457&cropX2=1515&cropY1=80&cropY2=1139"
-  },
-  {
-   "name": "Roman Abramovich & family",
-   "worth": 9.3,
-   "rank": 372,
-   "source": "Steel, investments",
-   "photo": "https://specials-images.forbesimg.com/imageserve/62291a5d0ec641a4c77a7528/416x416.jpg?background=000000&cropX1=615&cropX2=2814&cropY1=7&cropY2=2205"
-  },
-  {
-   "name": "Viktor Rashnikov",
-   "worth": 9.3,
-   "rank": 372,
-   "source": "Steel",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77906c10380d0006fbc0ec/416x416.jpg?background=000000&cropX1=534&cropX2=1689&cropY1=53&cropY2=1208"
-  },
-  {
-   "name": "Alexei Kuzmichev",
-   "worth": 8.3,
-   "rank": 430,
-   "source": "Oil, banking, telecom",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6230aa328e8bff4b3673de07/416x416.jpg?background=000000&cropX1=594&cropX2=3042&cropY1=0&cropY2=2450"
-  }
- ],
- "it": [
-  {
-   "name": "Giancarlo Devasini",
-   "worth": 89.3,
-   "rank": 22,
-   "source": "Cryptocurrency",
+   "source": "Trading",
    "photo": ""
   },
   {
-   "name": "Giovanni Ferrero",
-   "worth": 48.8,
-   "rank": 41,
-   "source": "Nutella, chocolates",
-   "photo": "https://specials-images.forbesimg.com/imageserve/5b11bc5ca7ea436b547f29cb/416x416.jpg?background=000000&cropX1=622&cropX2=1844&cropY1=361&cropY2=1582"
+   "name": "Christopher Hohn",
+   "worth": 11.8,
+   "rank": 262,
+   "source": "Hedge funds",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c7273624bbe6f51818abd52/416x416.jpg?background=000000&cropX1=263&cropX2=1878&cropY1=304&cropY2=1921"
   },
   {
-   "name": "Andrea Pignataro",
-   "worth": 42.6,
-   "rank": 46,
-   "source": "Financial software",
-   "photo": "https://specials-images.forbesimg.com/imageserve/660c251294ad0b108cfcdf06/416x416.jpg?background=000000&cropX1=711&cropX2=2015&cropY1=56&cropY2=1360"
+   "name": "Anthony Bamford & family",
+   "worth": 10.0,
+   "rank": 341,
+   "source": "Construction equipment",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77eb8e10380d0006fbc8c3/416x416.jpg?background=000000&cropX1=18&cropX2=210&cropY1=5&cropY2=197"
   },
   {
-   "name": "Paolo Ardoino",
-   "worth": 38.0,
-   "rank": 53,
-   "source": "Cryptocurrency",
-   "photo": "https://specials-images.forbesimg.com/imageserve/661827e969e40f255f3c6d0a/416x416.jpg?background=000000&cropX1=941&cropX2=1761&cropY1=336&cropY2=1156"
+   "name": "Denise Coates",
+   "worth": 8.1,
+   "rank": 444,
+   "source": "Online gambling",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a8157de4bbe6f2652f547d0/416x416.jpg?background=000000&cropX1=360&cropX2=1255&cropY1=134&cropY2=1029"
   },
   {
-   "name": "Francesco Gaetano Caltagirone",
-   "worth": 11.1,
-   "rank": 289,
-   "source": "Cement, diversified",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e76d3f1c7b02d000666d2fc/416x416.jpg?background=000000&cropX1=865&cropX2=2685&cropY1=125&cropY2=1946"
-  },
-  {
-   "name": "Massimiliana Landini Aleotti & family",
-   "worth": 9.2,
-   "rank": 381,
-   "source": "Pharmaceuticals",
-   "photo": ""
-  },
-  {
-   "name": "Piero Ferrari & family",
-   "worth": 7.9,
-   "rank": 461,
-   "source": "Automobiles",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e76d9e2d8e1ae0007b7266c/416x416.jpg?background=000000&cropX1=1231&cropX2=4241&cropY1=0&cropY2=3008"
-  },
-  {
-   "name": "Gianfelice Rocca",
-   "worth": 7.3,
-   "rank": 528,
-   "source": "Pipe Manufacturing",
-   "photo": ""
-  },
-  {
-   "name": "Paolo Rocca",
-   "worth": 7.3,
-   "rank": 528,
-   "source": "Pipe Manufacturing",
-   "photo": ""
-  },
-  {
-   "name": "Leonardo Maria Del Vecchio",
+   "name": "Joe Lewis",
    "worth": 7.0,
    "rank": 567,
-   "source": "Eyeglasses",
-   "photo": "https://specials-images.forbesimg.com/imageserve/642b2dec3f6bbdcb48e1c15d/416x416.jpg?background=000000&cropX1=798&cropX2=3319&cropY1=169&cropY2=2689"
+   "source": "Investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/2d5e4df45e57233fed043051652af0b8/416x416.jpg?background=000000&cropX1=124&cropX2=2188&cropY1=0&cropY2=2066"
   },
   {
-   "name": "Rocco Basilico",
-   "worth": 6.8,
-   "rank": 595,
-   "source": "Eyeglasses",
-   "photo": "https://specials-images.forbesimg.com/imageserve/642b2f7be1a7be2823eb4792/416x416.jpg?background=000000&cropX1=265&cropX2=1424&cropY1=129&cropY2=1288"
+   "name": "Clive Calder",
+   "worth": 6.9,
+   "rank": 588,
+   "source": "Record label",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c726e2131358e35dd270216/416x416.jpg?background=000000&cropX1=159&cropX2=978&cropY1=59&cropY2=878"
   },
   {
-   "name": "Claudio Del Vecchio",
-   "worth": 6.8,
-   "rank": 595,
-   "source": "Eyeglasses",
-   "photo": "https://specials-images.forbesimg.com/imageserve/642b2d3d240725d2a7eb479e/416x416.jpg?background=000000&cropX1=310&cropX2=1086&cropY1=145&cropY2=922"
+   "name": "Andrew Currie",
+   "worth": 6.1,
+   "rank": 684,
+   "source": "Chemicals",
+   "photo": "//specials-images.forbesimg.com/imageserve/58a0ae994bbe6f0e55869b78/416x416.jpg?background=000000&cropX1=2&cropX2=744&cropY1=24&cropY2=767"
   },
   {
-   "name": "Clemente Del Vecchio",
-   "worth": 6.8,
-   "rank": 595,
-   "source": "Eyeglasses",
+   "name": "Tom Morris",
+   "worth": 6.1,
+   "rank": 684,
+   "source": "Retail",
    "photo": ""
   },
   {
-   "name": "Luca Del Vecchio",
-   "worth": 6.8,
-   "rank": 595,
-   "source": "Eyeglasses",
+   "name": "John Reece",
+   "worth": 6.1,
+   "rank": 684,
+   "source": "Chemicals",
+   "photo": "//specials-images.forbesimg.com/imageserve/58a0baa54bbe6f0e55869bfa/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=77&cropY2=821"
+  },
+  {
+   "name": "Michael Ashley",
+   "worth": 5.7,
+   "rank": 730,
+   "source": "Sports retailing",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77f678c7b02d000666e20c/416x416.jpg?background=000000&cropX1=241&cropX2=1618&cropY1=37&cropY2=1413"
+  },
+  {
+   "name": "Ian Livingstone",
+   "worth": 5.3,
+   "rank": 806,
+   "source": "Real estate",
    "photo": ""
   },
   {
-   "name": "Marisa Del Vecchio",
-   "worth": 6.8,
-   "rank": 595,
-   "source": "Eyeglasses",
+   "name": "Richard Livingstone",
+   "worth": 5.3,
+   "rank": 806,
+   "source": "Real estate",
    "photo": ""
+  }
+ ],
+ "fr": [
+  {
+   "name": "Bernard Arnault & family",
+   "worth": 171.0,
+   "rank": 7,
+   "source": "LVMH",
+   "photo": "//specials-images.forbesimg.com/imageserve/5dc05518ca425400079c659f/416x416.jpg?background=000000&cropX1=0&cropX2=4000&cropY1=1209&cropY2=5212"
   },
   {
-   "name": "Paola Del Vecchio",
-   "worth": 6.8,
-   "rank": 595,
-   "source": "Eyeglasses",
-   "photo": ""
+   "name": "Francoise Bettencourt Meyers & family",
+   "worth": 100.0,
+   "rank": 20,
+   "source": "L'Oréal",
+   "photo": "https://specials-images.forbesimg.com/imageserve/605e26e3c65f7c2596bd3e15/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080"
   },
   {
-   "name": "Nicoletta Zampillo",
-   "worth": 6.8,
-   "rank": 595,
-   "source": "Eyeglasses",
-   "photo": "https://specials-images.forbesimg.com/imageserve/642b2ed4c3eb76d979e1c15c/416x416.jpg?background=000000&cropX1=116&cropX2=1020&cropY1=266&cropY2=1170"
+   "name": "Alain Wertheimer",
+   "worth": 39.4,
+   "rank": 49,
+   "source": "Chanel",
+   "photo": "https://specials-images.forbesimg.com/imageserve/645d0add2a0a83a54a9aa149/416x416.jpg?background=000000&cropX1=0&cropX2=2730&cropY1=100&cropY2=2831"
   },
   {
-   "name": "Giuseppe De'Longhi & family",
-   "worth": 6.3,
-   "rank": 664,
-   "source": "Coffee makers",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c70d0534bbe6f79c547410d/416x416.jpg?background=000000&cropX1=6&cropX2=800&cropY1=13&cropY2=808"
+   "name": "Gerard Wertheimer",
+   "worth": 39.4,
+   "rank": 49,
+   "source": "Chanel",
+   "photo": "https://specials-images.forbesimg.com/imageserve/645d02e2c7d39022642796dd/416x416.jpg?background=000000&cropX1=1150&cropX2=4216&cropY1=0&cropY2=3068"
   },
   {
-   "name": "Patrizio Bertelli",
-   "worth": 4.8,
-   "rank": 891,
+   "name": "François Pinault & family",
+   "worth": 29.5,
+   "rank": 81,
    "source": "Luxury goods",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e76d9a3d8e1ae0007b72654/416x416.jpg?background=000000&cropX1=236&cropX2=3184&cropY1=214&cropY2=3164"
+   "photo": "//specials-images.forbesimg.com/imageserve/5f1eeca8e77f92a058fb1a81/416x416.jpg?background=000000&cropX1=1806&cropX2=3901&cropY1=36&cropY2=2133"
   },
   {
-   "name": "Miuccia Prada",
-   "worth": 4.8,
-   "rank": 891,
-   "source": "Luxury goods",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e76d828d8e1ae0007b7263e/416x416.jpg?background=000000&cropX1=808&cropX2=2296&cropY1=681&cropY2=2171"
+   "name": "Emmanuel Besnier",
+   "worth": 28.3,
+   "rank": 88,
+   "source": "Cheese",
+   "photo": "https://specials-images.forbesimg.com/imageserve/5e759e31c7b02d000666c445/416x416.jpg?background=000000&cropX1=283&cropX2=1696&cropY1=1002&cropY2=2414"
+  },
+  {
+   "name": "Xavier Niel & family",
+   "worth": 14.6,
+   "rank": 197,
+   "source": "Internet, telecom",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e75a6c2d8e1ae0007b716d8/416x416.jpg?background=000000&cropX1=1022&cropX2=3225&cropY1=122&cropY2=2324"
+  },
+  {
+   "name": "Carrie Perrodo & family",
+   "worth": 10.2,
+   "rank": 323,
+   "source": "Oil",
+   "photo": "//specials-images.forbesimg.com/imageserve/5ed4563bce65aef57ded29dc3a87eea7/416x416.jpg?background=000000&cropX1=2&cropX2=709&cropY1=5&cropY2=712"
+  },
+  {
+   "name": "Jean-Michel Besnier",
+   "worth": 9.9,
+   "rank": 346,
+   "source": "Cheese",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a953ea1a7ea434a0c275f32/416x416.jpg?background=000000&cropX1=756&cropX2=2664&cropY1=0&cropY2=1906"
+  },
+  {
+   "name": "Marie Besnier Beauvalot",
+   "worth": 9.9,
+   "rank": 346,
+   "source": "Cheese",
+   "photo": ""
+  },
+  {
+   "name": "Vincent Bolloré & family",
+   "worth": 9.8,
+   "rank": 353,
+   "source": "Investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e75a67c10380d0006fbaa27/416x416.jpg?background=000000&cropX1=71&cropX2=963&cropY1=65&cropY2=958"
+  },
+  {
+   "name": "Laurent Dassault",
+   "worth": 9.0,
+   "rank": 392,
+   "source": "Diversified",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e75a0c1d8e1ae0007b716a3/416x416.jpg?background=000000&cropX1=1483&cropX2=4389&cropY1=26&cropY2=2930"
+  },
+  {
+   "name": "Thierry Dassault",
+   "worth": 9.0,
+   "rank": 392,
+   "source": "Diversified",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e75a62ac7b02d000666c473/416x416.jpg?background=000000&cropX1=0&cropX2=3712&cropY1=382&cropY2=4097"
+  },
+  {
+   "name": "Marie-Hélène Habert-Dassault",
+   "worth": 9.0,
+   "rank": 392,
+   "source": "Diversified",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c6f874da7ea431000431feb/416x416.jpg?background=000000&cropX1=116&cropX2=628&cropY1=96&cropY2=609"
+  },
+  {
+   "name": "Patrick Drahi",
+   "worth": 8.4,
+   "rank": 422,
+   "source": "Telecom",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e75a44c10380d0006fbaa17/416x416.jpg?background=000000&cropX1=860&cropX2=2080&cropY1=61&cropY2=1280"
+  },
+  {
+   "name": "Jacques Saadé, Jr.",
+   "worth": 7.9,
+   "rank": 461,
+   "source": "Shipping",
+   "photo": ""
+  },
+  {
+   "name": "Rodolphe Saadé",
+   "worth": 7.9,
+   "rank": 461,
+   "source": "Shipping",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e75a5ce10380d0006fbaa1b/416x416.jpg?background=000000&cropX1=249&cropX2=1628&cropY1=16&cropY2=1394"
+  },
+  {
+   "name": "Tanya Saadé Zeenny",
+   "worth": 7.9,
+   "rank": 461,
+   "source": "Shipping",
+   "photo": ""
+  },
+  {
+   "name": "Alain Merieux & family",
+   "worth": 7.3,
+   "rank": 528,
+   "source": "Pharmaceuticals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e75984410380d0006fba986/416x416.jpg?background=000000&cropX1=1530&cropX2=3561&cropY1=296&cropY2=2326"
+  },
+  {
+   "name": "Mohed Altrad",
+   "worth": 6.7,
+   "rank": 612,
+   "source": "Scaffolding, cement mixers",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e75a303d8e1ae0007b716c9/416x416.jpg?background=000000&cropX1=794&cropX2=3137&cropY1=6&cropY2=2348"
   }
  ],
  "ca": [
@@ -998,288 +999,949 @@ export const COUNTRY_RICHEST: Record<string, RichPerson[]> = {
    "photo": "//specials-images.forbesimg.com/imageserve/5e74437e2a573300068fcd76/416x416.jpg?background=000000&cropX1=0&cropX2=1092&cropY1=284&cropY2=1376"
   }
  ],
- "hk": [
+ "au": [
   {
-   "name": "Robin Zeng",
-   "worth": 53.2,
-   "rank": 34,
-   "source": "Batteries",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6aeb4a9e7fc7be74f67ddca0/416x416.jpg?background=000000&cropX1=1174&cropX2=2760&cropY1=71&cropY2=1656"
+   "name": "Gina Rinehart",
+   "worth": 25.5,
+   "rank": 101,
+   "source": "Mining",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67aa659166c227f5f4d5062f/416x416.jpg?background=000000&cropX1=102&cropX2=1428&cropY1=416&cropY2=1744"
   },
   {
-   "name": "Li Ka-shing",
-   "worth": 47.0,
-   "rank": 42,
-   "source": "Diversified",
-   "photo": "https://specials-images.forbesimg.com/imageserve/65d4c4432a6eece8368e841b/416x416.jpg?background=000000&cropX1=250&cropX2=1494&cropY1=226&cropY2=1471"
-  },
-  {
-   "name": "Kwong Siu-hing",
-   "worth": 20.7,
-   "rank": 123,
+   "name": "Harry Triguboff",
+   "worth": 23.4,
+   "rank": 110,
    "source": "Real estate",
-   "photo": "https://specials-images.forbesimg.com/imageserve/603522f7a9db4e55a215df75/416x416.jpg?background=000000&cropX1=144&cropX2=656&cropY1=1&cropY2=513"
+   "photo": "https://specials-images.forbesimg.com/imageserve/63ea5408a2141a8698e3c457/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1079"
   },
   {
-   "name": "Zhou Qunfei & family",
-   "worth": 17.1,
-   "rank": 166,
-   "source": "Smartphone screens",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6aeb51017fc7be74f67ddca2/416x416.jpg?background=000000&cropX1=322&cropX2=1484&cropY1=5&cropY2=1166"
+   "name": "Andrew Forrest & family",
+   "worth": 20.3,
+   "rank": 128,
+   "source": "Mining",
+   "photo": "https://specials-images.forbesimg.com/imageserve/65ca49b8ad26e48437eb62c6/416x416.jpg?background=000000&cropX1=224&cropX2=890&cropY1=0&cropY2=666"
   },
   {
-   "name": "Peter Woo",
-   "worth": 15.5,
-   "rank": 186,
-   "source": "Real estate",
-   "photo": "https://specials-images.forbesimg.com/imageserve/620d2693995b45d70b8590b0/416x416.jpg?background=000000&cropX1=806&cropX2=1851&cropY1=642&cropY2=1687"
+   "name": "Anthony Pratt",
+   "worth": 12.8,
+   "rank": 234,
+   "source": "Manufacturing",
+   "photo": "https://specials-images.forbesimg.com/imageserve/65ca4afebb8e952eca596533/416x416.jpg?background=000000&cropX1=160&cropX2=729&cropY1=34&cropY2=602"
   },
   {
-   "name": "Joseph Lau",
-   "worth": 14.3,
-   "rank": 202,
-   "source": "Real estate",
-   "photo": "https://specials-images.forbesimg.com/imageserve/65d4c5dda401ff9cf4b74438/416x416.jpg?background=000000&cropX1=583&cropX2=1313&cropY1=100&cropY2=830"
+   "name": "Frank Lowy",
+   "worth": 8.8,
+   "rank": 402,
+   "source": "Investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e73f5382a573300068fc875/416x416.jpg?background=000000&cropX1=0&cropX2=3271&cropY1=6&cropY2=3280"
   },
   {
-   "name": "Wang Laisheng",
-   "worth": 11.5,
-   "rank": 275,
-   "source": "Electronics components",
+   "name": "Kerry Stokes",
+   "worth": 8.1,
+   "rank": 444,
+   "source": "Construction equipment, media",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69823dd8c13c292a8bce2a11/416x416.jpg?background=000000&cropX1=6&cropX2=1970&cropY1=0&cropY2=1964"
+  },
+  {
+   "name": "Cliff Obrecht",
+   "worth": 7.6,
+   "rank": 498,
+   "source": "Software",
+   "photo": "https://specials-images.forbesimg.com/imageserve/624430fcba07b141424ab6ab/416x416.jpg?background=000000&cropX1=543&cropX2=1057&cropY1=149&cropY2=663"
+  },
+  {
+   "name": "Melanie Perkins",
+   "worth": 7.6,
+   "rank": 498,
+   "source": "Software",
+   "photo": "https://specials-images.forbesimg.com/imageserve/61a4f746e844c5c50c06c32e/416x416.jpg?background=000000&cropX1=0&cropX2=2221&cropY1=268&cropY2=2491"
+  },
+  {
+   "name": "Vivek Chaand Sehgal",
+   "worth": 7.5,
+   "rank": 509,
+   "source": "Auto parts",
+   "photo": "https://specials-images.forbesimg.com/imageserve/603eab25a5f320822476aba3/416x416.jpg?background=000000&cropX1=1222&cropX2=2117&cropY1=106&cropY2=1001"
+  },
+  {
+   "name": "Mike Cannon-Brookes",
+   "worth": 7.4,
+   "rank": 520,
+   "source": "Software",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67aa660c09e22c40be7575fa/416x416.jpg?background=000000&cropX1=871&cropX2=3260&cropY1=5&cropY2=2392"
+  },
+  {
+   "name": "Scott Farquhar",
+   "worth": 7.0,
+   "rank": 567,
+   "source": "Software",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69822bd24b585c1fee62410d/416x416.jpg?background=000000&cropX1=3&cropX2=2354&cropY1=3&cropY2=2354"
+  },
+  {
+   "name": "Mario Verrocchi",
+   "worth": 5.7,
+   "rank": 730,
+   "source": "Pharmacies",
+   "photo": "https://specials-images.forbesimg.com/imageserve/698242080b968b21be334fc5/416x416.jpg?background=000000&cropX1=6&cropX2=1407&cropY1=2&cropY2=1404"
+  },
+  {
+   "name": "Richard White",
+   "worth": 4.7,
+   "rank": 908,
+   "source": "Software",
+   "photo": "https://specials-images.forbesimg.com/imageserve/698242a210c7876dd90b2ed4/416x416.jpg?background=000000&cropX1=3&cropX2=1912&cropY1=0&cropY2=1909"
+  },
+  {
+   "name": "John Gandel",
+   "worth": 4.6,
+   "rank": 934,
+   "source": "Shopping malls",
+   "photo": "https://specials-images.forbesimg.com/imageserve/63ea5d473566dd44e5ffa61e/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080"
+  },
+  {
+   "name": "Angela Bennett",
+   "worth": 4.4,
+   "rank": 972,
+   "source": "Mining",
    "photo": "https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
   },
   {
-   "name": "Wang Laichun",
-   "worth": 11.3,
-   "rank": 281,
-   "source": "Electronics components",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6aeb524350dd17c9fcb8e43c/416x416.jpg?background=000000&cropX1=61&cropX2=578&cropY1=37&cropY2=554"
+   "name": "Clive Palmer",
+   "worth": 4.0,
+   "rank": 1074,
+   "source": "Mining",
+   "photo": "https://specials-images.forbesimg.com/imageserve/698243194d2bed503c9e8798/416x416.jpg?background=000000&cropX1=0&cropX2=2811&cropY1=0&cropY2=2812"
   },
   {
-   "name": "Gong Hongjia & family",
-   "worth": 11.0,
-   "rank": 293,
-   "source": "Video surveillance",
-   "photo": "https://specials-images.forbesimg.com/imageserve/5f89c0f2bea0bbe373992b7f/416x416.jpg?background=000000&cropX1=820&cropX2=1800&cropY1=631&cropY2=1612"
+   "name": "Cameron Adams",
+   "worth": 3.8,
+   "rank": 1137,
+   "source": "Software",
+   "photo": "https://specials-images.forbesimg.com/imageserve/63ea7154b1bfdd47b1d77e9c/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080"
   },
   {
-   "name": "Wu Jianshu",
-   "worth": 10.5,
-   "rank": 308,
-   "source": "Auto parts",
-   "photo": "https://specials-images.forbesimg.com/imageserve/67250326aa071f910ea5495b/416x416.jpg?background=000000&cropX1=1&cropX2=800&cropY1=1&cropY2=800"
+   "name": "Dennis Bastas",
+   "worth": 3.8,
+   "rank": 1137,
+   "source": "pharmaceuticals",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6982440058c9d3f738624cae/416x416.jpg?background=000000&cropX1=184&cropX2=981&cropY1=84&cropY2=881"
   },
   {
-   "name": "Li Ping",
-   "worth": 10.2,
-   "rank": 323,
-   "source": "Batteries",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6182c14679844b6688e9678e/416x416.jpg?background=000000&cropX1=1460&cropX2=2555&cropY1=493&cropY2=1587"
-  },
-  {
-   "name": "Zeng Fangqin",
-   "worth": 9.8,
-   "rank": 353,
-   "source": "Smartphone components",
-   "photo": "https://specials-images.forbesimg.com/imageserve/672507afcd0a31fe0c9be723/416x416.jpg?background=000000&cropX1=1&cropX2=800&cropY1=1&cropY2=800"
-  },
-  {
-   "name": "Law Kar Po",
-   "worth": 9.4,
-   "rank": 370,
-   "source": "Real estate",
-   "photo": "https://specials-images.forbesimg.com/imageserve/60352d6353fe983e44f83a36/416x416.jpg?background=000000&cropX1=93&cropX2=909&cropY1=78&cropY2=894"
-  },
-  {
-   "name": "Francis Choi",
-   "worth": 8.0,
-   "rank": 455,
-   "source": "Real estate",
-   "photo": "https://specials-images.forbesimg.com/imageserve/60352c8173054c64f4f83a36/416x416.jpg?background=000000&cropX1=0&cropX2=1638&cropY1=98&cropY2=1736"
-  },
-  {
-   "name": "Michael Kadoorie",
-   "worth": 7.7,
-   "rank": 487,
-   "source": "Hotels, energy",
-   "photo": "https://specials-images.forbesimg.com/imageserve/63efa22f9c825f3107b8d5ae/416x416.jpg?background=000000&cropX1=784&cropX2=1174&cropY1=423&cropY2=813"
-  },
-  {
-   "name": "Xu Hang",
-   "worth": 7.3,
-   "rank": 528,
-   "source": "Medical devices",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6182bb73ac4ca523bf1e3a2c/416x416.jpg?background=000000&cropX1=304&cropX2=1307&cropY1=62&cropY2=1064"
-  },
-  {
-   "name": "Richard Li",
-   "worth": 6.9,
-   "rank": 588,
-   "source": "Insurance, telecom",
-   "photo": "https://specials-images.forbesimg.com/imageserve/65d4c7bbf37542227f60948b/416x416.jpg?background=000000&cropX1=171&cropX2=812&cropY1=47&cropY2=689"
-  },
-  {
-   "name": "Ruan Liping",
-   "worth": 5.3,
-   "rank": 806,
-   "source": "Power strips",
-   "photo": "https://specials-images.forbesimg.com/imageserve/654a5403d2b82a2d2ec91c50/416x416.jpg?background=000000&cropX1=1259&cropX2=4717&cropY1=0&cropY2=3456"
-  },
-  {
-   "name": "Ruan Xueping",
-   "worth": 5.3,
-   "rank": 806,
-   "source": "Power strip",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6725059b6ee6acdbddb85f6d/416x416.jpg?background=000000&cropX1=2&cropX2=800&cropY1=0&cropY2=798"
-  },
-  {
-   "name": "Cho Tak Wong",
-   "worth": 5.1,
-   "rank": 837,
-   "source": "Auto parts",
-   "photo": "https://specials-images.forbesimg.com/imageserve/67250a3a94dde50120f79609/416x416.jpg?background=000000&cropX1=1314&cropX2=2725&cropY1=360&cropY2=1771"
-  }
- ],
- "br": [
-  {
-   "name": "Eduardo Saverin",
-   "worth": 35.9,
-   "rank": 59,
-   "source": "Facebook",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6a959a19913f49fe85cf28ad/416x416.jpg?background=000000&cropX1=1245&cropX2=2479&cropY1=149&cropY2=1382"
-  },
-  {
-   "name": "Andre Esteves",
-   "worth": 20.2,
-   "rank": 131,
-   "source": "Banking",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6a8de3ab5d82d150e4f5009d/416x416.jpg?background=000000&cropX1=291&cropX2=791&cropY1=137&cropY2=638"
-  },
-  {
-   "name": "Jorge Paulo Lemann & family",
-   "worth": 19.8,
-   "rank": 137,
-   "source": "Beer",
-   "photo": "https://specials-images.forbesimg.com/imageserve/5c6cc0bfa7ea437e33f375c1/416x416.jpg?background=000000&cropX1=1589&cropX2=3189&cropY1=0&cropY2=1599"
-  },
-  {
-   "name": "Fernando Roberto Moreira Salles",
-   "worth": 9.9,
-   "rank": 346,
-   "source": "Banking, minerals",
-   "photo": "https://specials-images.forbesimg.com/imageserve/61a52212402ed8086d7a1ac9/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
-  },
-  {
-   "name": "Pedro Moreira Salles",
-   "worth": 9.1,
-   "rank": 383,
-   "source": "Banking, minerals",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e7437fd2a573300068fccbf/416x416.jpg?background=000000&cropX1=1022&cropX2=2667&cropY1=0&cropY2=1644"
-  },
-  {
-   "name": "Jorge Moll Filho & family",
-   "worth": 7.5,
-   "rank": 509,
-   "source": "Hospitals",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c6ccd99a7ea437e33f37640/416x416.jpg?background=000000&cropX1=304&cropX2=987&cropY1=0&cropY2=683"
-  },
-  {
-   "name": "Max Van Hoegaerden Herrmann Telles",
-   "worth": 7.4,
-   "rank": 520,
-   "source": "Beer",
-   "photo": ""
-  },
-  {
-   "name": "Carlos Alberto Sicupira & family",
-   "worth": 6.9,
-   "rank": 588,
-   "source": "Beer",
-   "photo": "//specials-images.forbesimg.com/imageserve/5a8ddcfd4bbe6f2652f6287e/416x416.jpg?background=000000&cropX1=124&cropX2=661&cropY1=0&cropY2=537"
-  },
-  {
-   "name": "Miguel Krigsner",
-   "worth": 6.8,
-   "rank": 595,
-   "source": "Cosmetics",
-   "photo": "//specials-images.forbesimg.com/imageserve/b9ab1ce76ad01ef77189b9172be31aa1/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=60&cropY2=804"
-  },
-  {
-   "name": "Alex Behring",
-   "worth": 5.8,
-   "rank": 720,
-   "source": "Investments",
-   "photo": ""
-  },
-  {
-   "name": "Joesley Batista",
-   "worth": 5.4,
-   "rank": 780,
-   "source": "Beef processing",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e74298e07adf00006db9ec0/416x416.jpg?background=000000&cropX1=913&cropX2=4756&cropY1=0&cropY2=3840"
-  },
-  {
-   "name": "Wesley Batista",
-   "worth": 5.4,
-   "rank": 780,
-   "source": "Beef packing",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e743b6610380d0006bdaccf/416x416.jpg?background=000000&cropX1=417&cropX2=3079&cropY1=6&cropY2=2667"
-  },
-  {
-   "name": "Joao Moreira Salles",
-   "worth": 5.1,
-   "rank": 837,
-   "source": "Banking, minerals",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c6cc5aa31358e1c187f10b2/416x416.jpg?background=000000&cropX1=1638&cropX2=5117&cropY1=7&cropY2=3488"
-  },
-  {
-   "name": "Walther Moreira Salles Junior",
-   "worth": 5.1,
-   "rank": 837,
-   "source": "Banking, minerals",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c6cc6b34bbe6f3a74231da2/416x416.jpg?background=000000&cropX1=266&cropX2=1269&cropY1=2&cropY2=1005"
-  },
-  {
-   "name": "Roberto Sallouti",
-   "worth": 4.7,
-   "rank": 908,
-   "source": "banking",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69af276a488b00594d8f870c/416x416.jpg?background=000000&cropX1=219&cropX2=1426&cropY1=278&cropY2=1486"
-  },
-  {
-   "name": "Jose Joao Abdalla Filho",
-   "worth": 4.2,
-   "rank": 1011,
-   "source": "Investments",
-   "photo": ""
-  },
-  {
-   "name": "Maurizio Billi",
-   "worth": 4.2,
-   "rank": 1011,
-   "source": "Generic drugs",
-   "photo": "//specials-images.forbesimg.com/imageserve/5a7b8e8ea7ea43169012f07e/416x416.jpg?background=000000&cropX1=307&cropX2=843&cropY1=812&cropY2=1349"
-  },
-  {
-   "name": "Joao Roberto Marinho",
-   "worth": 4.1,
-   "rank": 1044,
-   "source": "Media",
-   "photo": "//specials-images.forbesimg.com/imageserve/5a7b7fd231358e4955acddb8/416x416.jpg?background=000000&cropX1=234&cropX2=1084&cropY1=2&cropY2=853"
-  },
-  {
-   "name": "Jose Roberto Marinho",
-   "worth": 4.1,
-   "rank": 1044,
-   "source": "Media",
-   "photo": "https://specials-images.forbesimg.com/imageserve/603e8f5d4a2df75cef4fb25a/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
-  },
-  {
-   "name": "Alceu Elias Feldmann & family",
+   "name": "Gerry Harvey",
    "worth": 3.7,
    "rank": 1163,
-   "source": "Fertilizer",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c6ccb8631358e1c187f1105/416x416.jpg?background=000000&cropX1=19&cropX2=617&cropY1=5&cropY2=603"
+   "source": "Retail",
+   "photo": "https://specials-images.forbesimg.com/imageserve/698243860b968b21be334fc9/416x416.jpg?background=000000&cropX1=0&cropX2=2992&cropY1=52&cropY2=3045"
+  },
+  {
+   "name": "James Packer",
+   "worth": 3.7,
+   "rank": 1163,
+   "source": "Investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e73f78c07adf00006db9b99/416x416.jpg?background=000000&cropX1=1097&cropX2=3748&cropY1=0&cropY2=2654"
+  }
+ ],
+ "kr": [
+  {
+   "name": "Jay Y. Lee",
+   "worth": 27.0,
+   "rank": 95,
+   "source": "Samsung",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69d92071f818bcd1553283ed/416x416.jpg?background=000000&cropX1=141&cropX2=1440&cropY1=78&cropY2=1378"
+  },
+  {
+   "name": "Chung Yong-ji",
+   "worth": 11.7,
+   "rank": 268,
+   "source": "Biotech",
+   "photo": ""
+  },
+  {
+   "name": "Seo Jung-jin",
+   "worth": 9.9,
+   "rank": 346,
+   "source": "Biotech",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69d92194910c9d357f5cd980/416x416.jpg?background=000000&cropX1=434&cropX2=1781&cropY1=143&cropY2=1490"
+  },
+  {
+   "name": "Lee Boo-jin",
+   "worth": 9.8,
+   "rank": 353,
+   "source": "Samsung",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69d921f73dac12a59d55c038/416x416.jpg?background=000000&cropX1=474&cropX2=2035&cropY1=181&cropY2=1743"
+  },
+  {
+   "name": "Mong-Koo Chung",
+   "worth": 9.7,
+   "rank": 359,
+   "source": "Hyundai",
+   "photo": "https://specials-images.forbesimg.com/imageserve/625f1307e00af37ba126f9f0/416x416.jpg?background=000000&cropX1=37&cropX2=578&cropY1=7&cropY2=548"
+  },
+  {
+   "name": "Lee Seo-hyun",
+   "worth": 9.5,
+   "rank": 364,
+   "source": "Samsung",
+   "photo": "https://specials-images.forbesimg.com/imageserve/643e99ad9a44d7e60d1e5605/416x416.jpg?background=000000&cropX1=101&cropX2=676&cropY1=195&cropY2=770"
+  },
+  {
+   "name": "Cho Jung-ho",
+   "worth": 9.1,
+   "rank": 383,
+   "source": "Finance",
+   "photo": "https://specials-images.forbesimg.com/imageserve/60b1254d310af4072bd1fb5d/416x416.jpg?background=000000&cropX1=135&cropX2=1128&cropY1=247&cropY2=1239"
+  },
+  {
+   "name": "Hong Ra-hee",
+   "worth": 8.8,
+   "rank": 402,
+   "source": "Samsung",
+   "photo": "https://specials-images.forbesimg.com/imageserve/60b1218c43df2efd65e1625c/416x416.jpg?background=000000&cropX1=26&cropX2=744&cropY1=55&cropY2=774"
+  },
+  {
+   "name": "Euisun Chung",
+   "worth": 8.3,
+   "rank": 430,
+   "source": "Hyundai",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69d922569cfaa2ede9b910a0/416x416.jpg?background=000000&cropX1=357&cropX2=2174&cropY1=249&cropY2=2066"
+  },
+  {
+   "name": "Kwak Dong-shin",
+   "worth": 7.0,
+   "rank": 567,
+   "source": "Semiconductors",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6672e76e71069e9fd6c68a0a/416x416.jpg?background=000000&cropX1=0&cropX2=354&cropY1=17&cropY2=372"
+  },
+  {
+   "name": "Park Hyeon-joo",
+   "worth": 5.7,
+   "rank": 730,
+   "source": "mutual funds",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67c9c6762c40f79a1c31798d/416x416.jpg?background=000000&cropX1=22&cropX2=494&cropY1=19&cropY2=491"
+  },
+  {
+   "name": "Kim Beom-su",
+   "worth": 5.0,
+   "rank": 852,
+   "source": "Online services",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69d9245f9f14fa2e40c70736/416x416.jpg?background=000000&cropX1=206&cropX2=925&cropY1=151&cropY2=870"
+  },
+  {
+   "name": "Chey Tae-won",
+   "worth": 3.6,
+   "rank": 1189,
+   "source": "Oil, semiconductor",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69d924dec9d3bdffdddf82ef/416x416.jpg?background=000000&cropX1=392&cropX2=1796&cropY1=392&cropY2=1796"
+  },
+  {
+   "name": "Chung Mong-joon",
+   "worth": 3.4,
+   "rank": 1251,
+   "source": "Shipbuilding, industrial machines",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69d9255a882041208af195ee/416x416.jpg?background=000000&cropX1=355&cropX2=1227&cropY1=50&cropY2=922"
+  },
+  {
+   "name": "Cho Hyun-joon",
+   "worth": 3.3,
+   "rank": 1285,
+   "source": "Diversified",
+   "photo": "//specials-images.forbesimg.com/imageserve/5b69f81e31358e0429c55cb8/416x416.jpg?background=000000&cropX1=88&cropX2=617&cropY1=131&cropY2=660"
+  },
+  {
+   "name": "Kwon Hyuk-bin",
+   "worth": 3.3,
+   "rank": 1285,
+   "source": "Online games",
+   "photo": "https://specials-images.forbesimg.com/imageserve/60b11d466e6a8a5ae8e1625a/416x416.jpg?background=000000&cropX1=58&cropX2=799&cropY1=99&cropY2=840"
+  },
+  {
+   "name": "Kim Jun-ki",
+   "worth": 3.1,
+   "rank": 1376,
+   "source": "Diversified",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77b38bc7b02d000666dbb1/416x416.jpg?background=000000&cropX1=1005&cropX2=2302&cropY1=4&cropY2=1302"
+  },
+  {
+   "name": "Lee Dong-chae",
+   "worth": 3.1,
+   "rank": 1376,
+   "source": "Chemicals",
+   "photo": "https://specials-images.forbesimg.com/imageserve/643e9a0d49b49c127e1e5605/416x416.jpg?background=000000&cropX1=0&cropX2=923&cropY1=145&cropY2=1068"
+  },
+  {
+   "name": "Park Soon-jae",
+   "worth": 2.9,
+   "rank": 1440,
+   "source": "Biopharmaceuticals",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67fd3c5f25e996bda906eeba/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
+  },
+  {
+   "name": "Yoo Jung-hyun",
+   "worth": 2.8,
+   "rank": 1504,
+   "source": "Online games",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67fd3c9532aa474a801ef224/416x416.jpg?background=000000&cropX1=0&cropX2=799&cropY1=1&cropY2=800"
+  }
+ ],
+ "nl": [
+  {
+   "name": "Jean-Louis van der Velde",
+   "worth": 38.0,
+   "rank": 53,
+   "source": "Cryptocurrency",
+   "photo": ""
+  },
+  {
+   "name": "Charlene de Carvalho-Heineken & family",
+   "worth": 17.9,
+   "rank": 160,
+   "source": "Heineken",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76fd5fd8e1ae0007b72836/416x416.jpg?background=000000&cropX1=40&cropX2=1122&cropY1=61&cropY2=1144"
+  },
+  {
+   "name": "Remon Vos",
+   "worth": 7.4,
+   "rank": 520,
+   "source": "Logistics real estate",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67e43944de34e39d60cba3d9/416x416.jpg?background=000000&cropX1=144&cropX2=933&cropY1=2&cropY2=791"
+  },
+  {
+   "name": "Kommer Damen",
+   "worth": 4.0,
+   "rank": 1074,
+   "source": "Shipbuilding",
+   "photo": "//specials-images.forbesimg.com/imageserve/58a241e3a7ea431f321972d9/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=356&cropY2=1100"
+  },
+  {
+   "name": "Arnout Schuijff",
+   "worth": 2.5,
+   "rank": 1676,
+   "source": "Payments software",
+   "photo": ""
+  },
+  {
+   "name": "John de Mol",
+   "worth": 2.4,
+   "rank": 1755,
+   "source": "TV programs",
+   "photo": "//specials-images.forbesimg.com/imageserve/58a241814bbe6f0e5586b932/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=327&cropY2=1071"
+  },
+  {
+   "name": "Lesley Bamberger",
+   "worth": 1.9,
+   "rank": 2177,
+   "source": "Real estate",
+   "photo": "//specials-images.forbesimg.com/imageserve/58a380994bbe6f0e5586cf65/416x416.jpg?background=000000&cropX1=129&cropX2=712&cropY1=135&cropY2=718"
+  },
+  {
+   "name": "Joop van den Ende",
+   "worth": 1.9,
+   "rank": 2177,
+   "source": "TV shows",
+   "photo": ""
+  },
+  {
+   "name": "Pieter van der Does",
+   "worth": 1.8,
+   "rank": 2274,
+   "source": "Payments software",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c7156744bbe6f79c54746ce/416x416.jpg?background=000000&cropX1=494&cropX2=2752&cropY1=77&cropY2=2333"
+  },
+  {
+   "name": "Rolly van Rappard",
+   "worth": 1.6,
+   "rank": 2481,
+   "source": "Private Equity",
+   "photo": ""
+  },
+  {
+   "name": "Adriaan Mol",
+   "worth": 1.4,
+   "rank": 2712,
+   "source": "Fintech",
+   "photo": ""
+  },
+  {
+   "name": "Martin Lavoo",
+   "worth": 1.3,
+   "rank": 2858,
+   "source": "Paints",
+   "photo": ""
+  },
+  {
+   "name": "Steven Schuurman",
+   "worth": 1.2,
+   "rank": 3017,
+   "source": "software",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c71560e31358e35dd26f1da/416x416.jpg?background=000000&cropX1=931&cropX2=3320&cropY1=246&cropY2=2633"
+  }
+ ],
+ "it": [
+  {
+   "name": "Giancarlo Devasini",
+   "worth": 89.3,
+   "rank": 22,
+   "source": "Cryptocurrency",
+   "photo": ""
+  },
+  {
+   "name": "Giovanni Ferrero",
+   "worth": 48.8,
+   "rank": 41,
+   "source": "Nutella, chocolates",
+   "photo": "https://specials-images.forbesimg.com/imageserve/5b11bc5ca7ea436b547f29cb/416x416.jpg?background=000000&cropX1=622&cropX2=1844&cropY1=361&cropY2=1582"
+  },
+  {
+   "name": "Andrea Pignataro",
+   "worth": 42.6,
+   "rank": 46,
+   "source": "Financial software",
+   "photo": "https://specials-images.forbesimg.com/imageserve/660c251294ad0b108cfcdf06/416x416.jpg?background=000000&cropX1=711&cropX2=2015&cropY1=56&cropY2=1360"
+  },
+  {
+   "name": "Paolo Ardoino",
+   "worth": 38.0,
+   "rank": 53,
+   "source": "Cryptocurrency",
+   "photo": "https://specials-images.forbesimg.com/imageserve/661827e969e40f255f3c6d0a/416x416.jpg?background=000000&cropX1=941&cropX2=1761&cropY1=336&cropY2=1156"
+  },
+  {
+   "name": "Francesco Gaetano Caltagirone",
+   "worth": 11.1,
+   "rank": 289,
+   "source": "Cement, diversified",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76d3f1c7b02d000666d2fc/416x416.jpg?background=000000&cropX1=865&cropX2=2685&cropY1=125&cropY2=1946"
+  },
+  {
+   "name": "Massimiliana Landini Aleotti & family",
+   "worth": 9.2,
+   "rank": 381,
+   "source": "Pharmaceuticals",
+   "photo": ""
+  },
+  {
+   "name": "Piero Ferrari & family",
+   "worth": 7.9,
+   "rank": 461,
+   "source": "Automobiles",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76d9e2d8e1ae0007b7266c/416x416.jpg?background=000000&cropX1=1231&cropX2=4241&cropY1=0&cropY2=3008"
+  },
+  {
+   "name": "Gianfelice Rocca",
+   "worth": 7.3,
+   "rank": 528,
+   "source": "Pipe Manufacturing",
+   "photo": ""
+  },
+  {
+   "name": "Paolo Rocca",
+   "worth": 7.3,
+   "rank": 528,
+   "source": "Pipe Manufacturing",
+   "photo": ""
+  },
+  {
+   "name": "Leonardo Maria Del Vecchio",
+   "worth": 7.0,
+   "rank": 567,
+   "source": "Eyeglasses",
+   "photo": "https://specials-images.forbesimg.com/imageserve/642b2dec3f6bbdcb48e1c15d/416x416.jpg?background=000000&cropX1=798&cropX2=3319&cropY1=169&cropY2=2689"
+  },
+  {
+   "name": "Rocco Basilico",
+   "worth": 6.8,
+   "rank": 595,
+   "source": "Eyeglasses",
+   "photo": "https://specials-images.forbesimg.com/imageserve/642b2f7be1a7be2823eb4792/416x416.jpg?background=000000&cropX1=265&cropX2=1424&cropY1=129&cropY2=1288"
+  },
+  {
+   "name": "Claudio Del Vecchio",
+   "worth": 6.8,
+   "rank": 595,
+   "source": "Eyeglasses",
+   "photo": "https://specials-images.forbesimg.com/imageserve/642b2d3d240725d2a7eb479e/416x416.jpg?background=000000&cropX1=310&cropX2=1086&cropY1=145&cropY2=922"
+  },
+  {
+   "name": "Clemente Del Vecchio",
+   "worth": 6.8,
+   "rank": 595,
+   "source": "Eyeglasses",
+   "photo": ""
+  },
+  {
+   "name": "Luca Del Vecchio",
+   "worth": 6.8,
+   "rank": 595,
+   "source": "Eyeglasses",
+   "photo": ""
+  },
+  {
+   "name": "Marisa Del Vecchio",
+   "worth": 6.8,
+   "rank": 595,
+   "source": "Eyeglasses",
+   "photo": ""
+  },
+  {
+   "name": "Paola Del Vecchio",
+   "worth": 6.8,
+   "rank": 595,
+   "source": "Eyeglasses",
+   "photo": ""
+  },
+  {
+   "name": "Nicoletta Zampillo",
+   "worth": 6.8,
+   "rank": 595,
+   "source": "Eyeglasses",
+   "photo": "https://specials-images.forbesimg.com/imageserve/642b2ed4c3eb76d979e1c15c/416x416.jpg?background=000000&cropX1=116&cropX2=1020&cropY1=266&cropY2=1170"
+  },
+  {
+   "name": "Giuseppe De'Longhi & family",
+   "worth": 6.3,
+   "rank": 664,
+   "source": "Coffee makers",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c70d0534bbe6f79c547410d/416x416.jpg?background=000000&cropX1=6&cropX2=800&cropY1=13&cropY2=808"
+  },
+  {
+   "name": "Patrizio Bertelli",
+   "worth": 4.8,
+   "rank": 891,
+   "source": "Luxury goods",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76d9a3d8e1ae0007b72654/416x416.jpg?background=000000&cropX1=236&cropX2=3184&cropY1=214&cropY2=3164"
+  },
+  {
+   "name": "Miuccia Prada",
+   "worth": 4.8,
+   "rank": 891,
+   "source": "Luxury goods",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76d828d8e1ae0007b7263e/416x416.jpg?background=000000&cropX1=808&cropX2=2296&cropY1=681&cropY2=2171"
+  }
+ ],
+ "es": [
+  {
+   "name": "Amancio Ortega",
+   "worth": 148.0,
+   "rank": 10,
+   "source": "Zara",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c76b94131358e35dd27748e/416x416.jpg?background=000000&cropX1=179&cropX2=2232&cropY1=216&cropY2=2269"
+  },
+  {
+   "name": "Sandra Ortega Mera",
+   "worth": 13.2,
+   "rank": 226,
+   "source": "Zara",
+   "photo": "//specials-images.forbesimg.com/imageserve/cf7804ae82275751814f94dc5378387a/416x416.jpg?background=000000&cropX1=31&cropX2=648&cropY1=15&cropY2=632"
+  },
+  {
+   "name": "Rafael Del Pino",
+   "worth": 11.8,
+   "rank": 262,
+   "source": "Construction",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c720d0d4bbe6f51818ab7e5/416x416.jpg?background=000000&cropX1=206&cropX2=2875&cropY1=0&cropY2=2667"
+  },
+  {
+   "name": "Juan Roig",
+   "worth": 10.1,
+   "rank": 332,
+   "source": "Supermarkets",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77be9b10380d0006fbc5c4/416x416.jpg?background=000000&cropX1=483&cropX2=2323&cropY1=258&cropY2=2097"
+  },
+  {
+   "name": "Florentino Perez",
+   "worth": 6.3,
+   "rank": 664,
+   "source": "Construction",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77bd25d8e1ae0007b734e1/416x416.jpg?background=000000&cropX1=775&cropX2=2638&cropY1=0&cropY2=1861"
+  },
+  {
+   "name": "Maria Del Pino",
+   "worth": 6.0,
+   "rank": 694,
+   "source": "Construction",
+   "photo": "//specials-images.forbesimg.com/imageserve/e16f32e7a5efbd4ac1b94e727f0b236f/416x416.jpg?background=000000&cropX1=2&cropX2=744&cropY1=0&cropY2=743"
+  },
+  {
+   "name": "Tomas Olivo Lopez",
+   "worth": 5.8,
+   "rank": 720,
+   "source": "Shopping centers",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a8115e1a7ea43169013404b/416x416.jpg?background=000000&cropX1=714&cropX2=1463&cropY1=120&cropY2=868"
+  },
+  {
+   "name": "Hortensia Herrero",
+   "worth": 5.6,
+   "rank": 749,
+   "source": "Supermarkets",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77bd9ed8e1ae0007b734f3/416x416.jpg?background=000000&cropX1=2210&cropX2=3399&cropY1=414&cropY2=1604"
+  },
+  {
+   "name": "Miguel Fluxa Rossello",
+   "worth": 4.3,
+   "rank": 984,
+   "source": "Hotels",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c720c9fa7ea4310004350f1/416x416.jpg?background=000000&cropX1=63&cropX2=480&cropY1=0&cropY2=417"
+  },
+  {
+   "name": "Sol Daurella",
+   "worth": 4.1,
+   "rank": 1044,
+   "source": "Coca-Cola bottler",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77bfc4d8e1ae0007b7351b/416x416.jpg?background=000000&cropX1=1114&cropX2=3885&cropY1=121&cropY2=2893"
+  },
+  {
+   "name": "Daniel Mate",
+   "worth": 3.9,
+   "rank": 1108,
+   "source": "Mining, commodities",
+   "photo": ""
+  },
+  {
+   "name": "Juan Abello",
+   "worth": 3.6,
+   "rank": 1189,
+   "source": "Investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77be54c7b02d000666dccc/416x416.jpg?background=000000&cropX1=1222&cropX2=2893&cropY1=11&cropY2=1681"
+  },
+  {
+   "name": "Alberto Palatchi",
+   "worth": 3.0,
+   "rank": 1406,
+   "source": "Wedding dresses",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c7218a6a7ea431000435138/416x416.jpg?background=000000&cropX1=399&cropX2=2379&cropY1=21&cropY2=2003"
+  },
+  {
+   "name": "D. Leopoldo Del Pino",
+   "worth": 2.6,
+   "rank": 1611,
+   "source": "Construction",
+   "photo": ""
+  },
+  {
+   "name": "Fernando Roig",
+   "worth": 2.6,
+   "rank": 1611,
+   "source": "Supermarkets",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a810d5b4bbe6f2652f54498/416x416.jpg?background=000000&cropX1=297&cropX2=1859&cropY1=173&cropY2=1734"
+  },
+  {
+   "name": "Joaquin del Pino y Calvo-Sotelo",
+   "worth": 2.4,
+   "rank": 1755,
+   "source": "Construction",
+   "photo": ""
+  },
+  {
+   "name": "Manuel Puig Rocha",
+   "worth": 2.4,
+   "rank": 1755,
+   "source": "Beauty retail",
+   "photo": ""
+  },
+  {
+   "name": "Carmen Daurella Aguilera",
+   "worth": 2.3,
+   "rank": 1834,
+   "source": "Coca-Cola bottler",
+   "photo": ""
+  },
+  {
+   "name": "Alicia Koplowitz",
+   "worth": 2.3,
+   "rank": 1834,
+   "source": "Construction, investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/66fc122ebc26dbb877a81e72/416x416.jpg?background=000000&cropX1=4&cropX2=2477&cropY1=0&cropY2=2472"
+  },
+  {
+   "name": "Carlos March Delgado",
+   "worth": 2.3,
+   "rank": 1834,
+   "source": "Banking",
+   "photo": ""
+  }
+ ],
+ "ch": [
+  {
+   "name": "Gianluigi Aponte",
+   "worth": 44.5,
+   "rank": 44,
+   "source": "Shipping",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77ceeac7b02d000666de20/416x416.jpg?background=000000&cropX1=1096&cropX2=5302&cropY1=46&cropY2=4249"
+  },
+  {
+   "name": "Rafaela Aponte-Diamant",
+   "worth": 44.5,
+   "rank": 44,
+   "source": "Shipping",
+   "photo": ""
+  },
+  {
+   "name": "Ivan Glasenberg",
+   "worth": 13.4,
+   "rank": 221,
+   "source": "Mining",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77d02310380d0006fbc6b6/416x416.jpg?background=000000&cropX1=1345&cropX2=4926&cropY1=255&cropY2=3840"
+  },
+  {
+   "name": "Ernesto Bertarelli",
+   "worth": 11.6,
+   "rank": 271,
+   "source": "Biotech, investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77cdaad8e1ae0007b7364f/416x416.jpg?background=000000&cropX1=906&cropX2=2274&cropY1=354&cropY2=1721"
+  },
+  {
+   "name": "Thomas Schmidheiny",
+   "worth": 11.1,
+   "rank": 289,
+   "source": "Cement",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c723437a7ea431000435227/416x416.jpg?background=000000&cropX1=1427&cropX2=2405&cropY1=14&cropY2=991"
+  },
+  {
+   "name": "Magdalena Martullo-Blocher",
+   "worth": 10.3,
+   "rank": 316,
+   "source": "Chemicals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77d0b2d8e1ae0007b73689/416x416.jpg?background=000000&cropX1=786&cropX2=3139&cropY1=195&cropY2=2549"
+  },
+  {
+   "name": "Guillaume Pousaz",
+   "worth": 7.8,
+   "rank": 477,
+   "source": "Fintech",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6063905ac98d8bbfdbce7e1c/416x416.jpg?background=000000&cropX1=40&cropX2=2632&cropY1=467&cropY2=3058"
+  },
+  {
+   "name": "Rahel Blocher",
+   "worth": 7.7,
+   "rank": 487,
+   "source": "Chemicals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c72351a31358e35dd26ff8a/416x416.jpg?background=000000&cropX1=41&cropX2=532&cropY1=34&cropY2=525"
+  },
+  {
+   "name": "Dona Bertarelli",
+   "worth": 7.5,
+   "rank": 509,
+   "source": "Biotech and investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/c1dbd4fa31b702a401ff195c647b54e4/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=73&cropY2=817"
+  },
+  {
+   "name": "Rudolf Maag",
+   "worth": 6.8,
+   "rank": 595,
+   "source": "Medical devices",
+   "photo": ""
+  },
+  {
+   "name": "Matthias Reinhart",
+   "worth": 5.5,
+   "rank": 762,
+   "source": "Financial services",
+   "photo": "//specials-images.forbesimg.com/imageserve/58a1dfaa4bbe6f0e5586a999/416x416.jpg?background=000000&cropX1=3&cropX2=744&cropY1=97&cropY2=838"
+  },
+  {
+   "name": "Peter Spuhler",
+   "worth": 5.5,
+   "rank": 762,
+   "source": "Train cars",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77d285d8e1ae0007b73696/416x416.jpg?background=000000&cropX1=2084&cropX2=4053&cropY1=23&cropY2=1990"
+  },
+  {
+   "name": "Margarita Louis-Dreyfus & family",
+   "worth": 5.4,
+   "rank": 780,
+   "source": "Commodities",
+   "photo": "//specials-images.forbesimg.com/imageserve/5deed561b269e900075dc2bd/416x416.jpg?background=000000&cropX1=6&cropX2=1223&cropY1=49&cropY2=1266"
+  },
+  {
+   "name": "Martin Haefner",
+   "worth": 5.3,
+   "rank": 806,
+   "source": "Software, investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c72358ea7ea43100043522e/416x416.jpg?background=000000&cropX1=84&cropX2=455&cropY1=2&cropY2=373"
+  },
+  {
+   "name": "Thomas Straumann",
+   "worth": 5.3,
+   "rank": 806,
+   "source": "Dental implants",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77d3b6d8e1ae0007b736a4/416x416.jpg?background=000000&cropX1=1902&cropX2=5027&cropY1=82&cropY2=3208"
+  },
+  {
+   "name": "Markus Blocher",
+   "worth": 5.2,
+   "rank": 823,
+   "source": "Chemicals",
+   "photo": "//specials-images.forbesimg.com/imageserve/58a65e8b4bbe6f0e55870188/416x416.jpg?background=000000&cropX1=3&cropX2=744&cropY1=87&cropY2=828"
+  },
+  {
+   "name": "Michael Pieper",
+   "worth": 5.1,
+   "rank": 837,
+   "source": "Kitchen appliances",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77d1efc7b02d000666de67/416x416.jpg?background=000000&cropX1=482&cropX2=2570&cropY1=154&cropY2=2243"
+  },
+  {
+   "name": "Walter Frey",
+   "worth": 4.8,
+   "rank": 891,
+   "source": "Car dealerships",
+   "photo": ""
+  },
+  {
+   "name": "Hans Peter Wild",
+   "worth": 4.8,
+   "rank": 891,
+   "source": "Flavorings",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77cf7ed8e1ae0007b7365e/416x416.jpg?background=000000&cropX1=1552&cropX2=3419&cropY1=63&cropY2=1929"
+  },
+  {
+   "name": "Hansjoerg Wyss",
+   "worth": 4.7,
+   "rank": 908,
+   "source": "Medical devices",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a81269031358e4955ad311c/416x416.jpg?background=000000&cropX1=221&cropX2=987&cropY1=38&cropY2=803"
+  }
+ ],
+ "in": [
+  {
+   "name": "Mukesh Ambani",
+   "worth": 99.7,
+   "rank": 21,
+   "source": "Diversified",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c7d7829a7ea434b351ba0b6/416x416.jpg?background=000000&cropX1=206&cropX2=2043&cropY1=250&cropY2=2089"
+  },
+  {
+   "name": "Gautam Adani",
+   "worth": 63.8,
+   "rank": 31,
+   "source": "Infrastructure, commodities",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6abbd46a51031ac7abc9fe4f/416x416.jpg?background=000000&cropX1=222&cropX2=1242&cropY1=177&cropY2=1197"
+  },
+  {
+   "name": "Savitri Jindal & family",
+   "worth": 39.1,
+   "rank": 51,
+   "source": "Steel",
+   "photo": "//specials-images.forbesimg.com/imageserve/55f77874e4b0ffa7afe4940e/416x416.jpg?background=000000&cropX1=90&cropX2=676&cropY1=53&cropY2=640"
+  },
+  {
+   "name": "Lakshmi Mittal",
+   "worth": 31.0,
+   "rank": 70,
+   "source": "Steel",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6abbd414daffc98555d7deb1/416x416.jpg?background=000000&cropX1=223&cropX2=1091&cropY1=32&cropY2=901"
+  },
+  {
+   "name": "Shiv Nadar",
+   "worth": 30.9,
+   "rank": 71,
+   "source": "Software services",
+   "photo": "https://specials-images.forbesimg.com/imageserve/68e696c624e6cebf6aa2b00a/416x416.jpg?background=000000&cropX1=693&cropX2=1633&cropY1=144&cropY2=1083"
+  },
+  {
+   "name": "Cyrus Poonawalla",
+   "worth": 27.0,
+   "rank": 95,
+   "source": "Vaccines",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6345b0f307bca24e9e6bc226/416x416.jpg?background=000000&cropX1=303&cropX2=2284&cropY1=451&cropY2=2434"
+  },
+  {
+   "name": "Dilip Shanghvi",
+   "worth": 25.6,
+   "rank": 100,
+   "source": "Pharmaceuticals",
+   "photo": "https://specials-images.forbesimg.com/imageserve/68e6977871d3d968e2192572/416x416.jpg?background=000000&cropX1=441&cropX2=1576&cropY1=630&cropY2=1766"
+  },
+  {
+   "name": "Kumar Birla",
+   "worth": 21.1,
+   "rank": 119,
+   "source": "Diversified",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6abbd4dced554e226061ee34/416x416.jpg?background=000000&cropX1=326&cropX2=1250&cropY1=32&cropY2=957"
+  },
+  {
+   "name": "Radhakishan Damani",
+   "worth": 15.7,
+   "rank": 185,
+   "source": "Retail, investments",
+   "photo": ""
+  },
+  {
+   "name": "Uday Kotak",
+   "worth": 14.4,
+   "rank": 201,
+   "source": "Banking",
+   "photo": "https://specials-images.forbesimg.com/imageserve/652572b911abb7271c0656fe/416x416.jpg?background=000000&cropX1=1401&cropX2=3921&cropY1=88&cropY2=2607"
+  },
+  {
+   "name": "Sunil Mittal",
+   "worth": 14.2,
+   "rank": 204,
+   "source": "Telecom",
+   "photo": "https://specials-images.forbesimg.com/imageserve/68e69504d678f93a6fd3b32e/416x416.jpg?background=000000&cropX1=343&cropX2=2458&cropY1=259&cropY2=2374"
+  },
+  {
+   "name": "Kushal Pal Singh",
+   "worth": 12.7,
+   "rank": 237,
+   "source": "Real estate",
+   "photo": "//specials-images.forbesimg.com/imageserve/56ca6a42e4b062f6b59a3447/416x416.jpg?background=000000&cropX1=8&cropX2=744&cropY1=232&cropY2=968"
+  },
+  {
+   "name": "Vikram Lal & family",
+   "worth": 12.6,
+   "rank": 238,
+   "source": "Motorcycles",
+   "photo": "https://specials-images.forbesimg.com/imageserve/652573bee77af2ae13ff5846/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=48&cropY2=792"
+  },
+  {
+   "name": "Ravi Jaipuria",
+   "worth": 11.9,
+   "rank": 260,
+   "source": "Soft drinks, fast food",
+   "photo": "https://specials-images.forbesimg.com/imageserve/68e6994fbd67526e968398eb/416x416.jpg?background=000000&cropX1=300&cropX2=1740&cropY1=74&cropY2=1515"
+  },
+  {
+   "name": "Murali Divi & family",
+   "worth": 10.1,
+   "rank": 332,
+   "source": "Pharmaceuticals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c79ad2d31358e35dd27cd1a/416x416.jpg?background=000000&cropX1=1161&cropX2=2628&cropY1=804&cropY2=2271"
+  },
+  {
+   "name": "Rajan Mittal",
+   "worth": 9.3,
+   "rank": 372,
+   "source": "Telecom",
+   "photo": ""
+  },
+  {
+   "name": "Rakesh Mittal",
+   "worth": 9.3,
+   "rank": 372,
+   "source": "Telecom",
+   "photo": ""
+  },
+  {
+   "name": "Azim Premji",
+   "worth": 8.7,
+   "rank": 407,
+   "source": "Software services",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67047aef73a93397265261ff/416x416.jpg?background=000000&cropX1=202&cropX2=3328&cropY1=10&cropY2=3134"
+  },
+  {
+   "name": "Rekha Jhunjhunwala",
+   "worth": 8.3,
+   "rank": 430,
+   "source": "Investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6abbd59e333fe05a0f2e35dc/416x416.jpg?background=000000&cropX1=633&cropX2=1732&cropY1=233&cropY2=1332"
+  },
+  {
+   "name": "Pankaj Patel",
+   "worth": 8.2,
+   "rank": 440,
+   "source": "Pharmaceuticals",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6afdb51b4323e278af7b4696/416x416.jpg?background=000000&cropX1=470&cropX2=1363&cropY1=32&cropY2=924"
   }
  ],
  "tw": [
@@ -1424,145 +2086,927 @@ export const COUNTRY_RICHEST: Record<string, RichPerson[]> = {
    "photo": ""
   }
  ],
- "gb": [
+ "hk": [
   {
-   "name": "Michael Platt",
-   "worth": 20.9,
-   "rank": 120,
-   "source": "Hedge funds",
-   "photo": "https://specials-images.forbesimg.com/imageserve/5c726aa34bbe6f51818abcd5/416x416.jpg?background=000000&cropX1=1450&cropX2=3510&cropY1=309&cropY2=2368"
+   "name": "Robin Zeng",
+   "worth": 53.2,
+   "rank": 34,
+   "source": "Batteries",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6aeb4a9e7fc7be74f67ddca0/416x416.jpg?background=000000&cropX1=1174&cropX2=2760&cropY1=71&cropY2=1656"
   },
   {
-   "name": "Nik Storonsky",
-   "worth": 18.8,
-   "rank": 150,
-   "source": "Fintech",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e7781e910380d0006fbbec0/416x416.jpg?background=000000&cropX1=565&cropX2=3221&cropY1=11&cropY2=2667"
+   "name": "Li Ka-shing",
+   "worth": 47.0,
+   "rank": 42,
+   "source": "Diversified",
+   "photo": "https://specials-images.forbesimg.com/imageserve/65d4c4432a6eece8368e841b/416x416.jpg?background=000000&cropX1=250&cropX2=1494&cropY1=226&cropY2=1471"
   },
   {
-   "name": "James Ratcliffe",
-   "worth": 18.4,
-   "rank": 153,
-   "source": "Chemicals",
-   "photo": "https://specials-images.forbesimg.com/imageserve/5c726a0f31358e35dd2701e3/416x416.jpg?background=000000&cropX1=715&cropX2=2215&cropY1=115&cropY2=1614"
+   "name": "Kwong Siu-hing",
+   "worth": 20.7,
+   "rank": 123,
+   "source": "Real estate",
+   "photo": "https://specials-images.forbesimg.com/imageserve/603522f7a9db4e55a215df75/416x416.jpg?background=000000&cropX1=144&cropX2=656&cropY1=1&cropY2=513"
   },
   {
-   "name": "James Dyson",
-   "worth": 15.0,
-   "rank": 193,
-   "source": "Vacuums",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77f331d8e1ae0007b738e9/416x416.jpg?background=000000&cropX1=477&cropX2=2227&cropY1=59&cropY2=1808"
+   "name": "Zhou Qunfei & family",
+   "worth": 17.1,
+   "rank": 166,
+   "source": "Smartphone screens",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6aeb51017fc7be74f67ddca2/416x416.jpg?background=000000&cropX1=322&cropX2=1484&cropY1=5&cropY2=1166"
   },
   {
-   "name": "Dmitri Bukhman",
-   "worth": 13.6,
-   "rank": 216,
-   "source": "Online games",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77f0e6c7b02d000666e1b2/416x416.jpg?background=000000&cropX1=64&cropX2=671&cropY1=19&cropY2=626"
+   "name": "Peter Woo",
+   "worth": 15.5,
+   "rank": 186,
+   "source": "Real estate",
+   "photo": "https://specials-images.forbesimg.com/imageserve/620d2693995b45d70b8590b0/416x416.jpg?background=000000&cropX1=806&cropX2=1851&cropY1=642&cropY2=1687"
   },
   {
-   "name": "Igor Bukhman",
-   "worth": 13.6,
-   "rank": 216,
-   "source": "Online games",
-   "photo": "https://specials-images.forbesimg.com/imageserve/62475447958a861c14859098/416x416.jpg?background=000000&cropX1=0&cropX2=1743&cropY1=0&cropY2=1743"
+   "name": "Joseph Lau",
+   "worth": 14.3,
+   "rank": 202,
+   "source": "Real estate",
+   "photo": "https://specials-images.forbesimg.com/imageserve/65d4c5dda401ff9cf4b74438/416x416.jpg?background=000000&cropX1=583&cropX2=1313&cropY1=100&cropY2=830"
   },
   {
-   "name": "David Reuben",
-   "worth": 13.3,
-   "rank": 223,
-   "source": "Investments, real estate",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77ef2bc7b02d000666e18c/416x416.jpg?background=000000&cropX1=67&cropX2=1744&cropY1=3&cropY2=1680"
+   "name": "Wang Laisheng",
+   "worth": 11.5,
+   "rank": 275,
+   "source": "Electronics components",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
   },
   {
-   "name": "Simon Reuben",
-   "worth": 13.3,
-   "rank": 223,
-   "source": "Real estate, investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77f9a510380d0006fbc995/416x416.jpg?background=000000&cropX1=922&cropX2=2645&cropY1=72&cropY2=1796"
+   "name": "Wang Laichun",
+   "worth": 11.3,
+   "rank": 281,
+   "source": "Electronics components",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6aeb524350dd17c9fcb8e43c/416x416.jpg?background=000000&cropX1=61&cropX2=578&cropY1=37&cropY2=554"
   },
   {
-   "name": "Alexander Gerko",
-   "worth": 12.0,
-   "rank": 255,
-   "source": "Trading",
-   "photo": ""
+   "name": "Gong Hongjia & family",
+   "worth": 11.0,
+   "rank": 293,
+   "source": "Video surveillance",
+   "photo": "https://specials-images.forbesimg.com/imageserve/5f89c0f2bea0bbe373992b7f/416x416.jpg?background=000000&cropX1=820&cropX2=1800&cropY1=631&cropY2=1612"
   },
   {
-   "name": "Christopher Hohn",
-   "worth": 11.8,
-   "rank": 262,
-   "source": "Hedge funds",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c7273624bbe6f51818abd52/416x416.jpg?background=000000&cropX1=263&cropX2=1878&cropY1=304&cropY2=1921"
+   "name": "Wu Jianshu",
+   "worth": 10.5,
+   "rank": 308,
+   "source": "Auto parts",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67250326aa071f910ea5495b/416x416.jpg?background=000000&cropX1=1&cropX2=800&cropY1=1&cropY2=800"
   },
   {
-   "name": "Anthony Bamford & family",
-   "worth": 10.0,
-   "rank": 341,
-   "source": "Construction equipment",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77eb8e10380d0006fbc8c3/416x416.jpg?background=000000&cropX1=18&cropX2=210&cropY1=5&cropY2=197"
+   "name": "Li Ping",
+   "worth": 10.2,
+   "rank": 323,
+   "source": "Batteries",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6182c14679844b6688e9678e/416x416.jpg?background=000000&cropX1=1460&cropX2=2555&cropY1=493&cropY2=1587"
   },
   {
-   "name": "Denise Coates",
-   "worth": 8.1,
-   "rank": 444,
-   "source": "Online gambling",
-   "photo": "//specials-images.forbesimg.com/imageserve/5a8157de4bbe6f2652f547d0/416x416.jpg?background=000000&cropX1=360&cropX2=1255&cropY1=134&cropY2=1029"
+   "name": "Zeng Fangqin",
+   "worth": 9.8,
+   "rank": 353,
+   "source": "Smartphone components",
+   "photo": "https://specials-images.forbesimg.com/imageserve/672507afcd0a31fe0c9be723/416x416.jpg?background=000000&cropX1=1&cropX2=800&cropY1=1&cropY2=800"
   },
   {
-   "name": "Joe Lewis",
-   "worth": 7.0,
-   "rank": 567,
-   "source": "Investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/2d5e4df45e57233fed043051652af0b8/416x416.jpg?background=000000&cropX1=124&cropX2=2188&cropY1=0&cropY2=2066"
+   "name": "Law Kar Po",
+   "worth": 9.4,
+   "rank": 370,
+   "source": "Real estate",
+   "photo": "https://specials-images.forbesimg.com/imageserve/60352d6353fe983e44f83a36/416x416.jpg?background=000000&cropX1=93&cropX2=909&cropY1=78&cropY2=894"
   },
   {
-   "name": "Clive Calder",
+   "name": "Francis Choi",
+   "worth": 8.0,
+   "rank": 455,
+   "source": "Real estate",
+   "photo": "https://specials-images.forbesimg.com/imageserve/60352c8173054c64f4f83a36/416x416.jpg?background=000000&cropX1=0&cropX2=1638&cropY1=98&cropY2=1736"
+  },
+  {
+   "name": "Michael Kadoorie",
+   "worth": 7.7,
+   "rank": 487,
+   "source": "Hotels, energy",
+   "photo": "https://specials-images.forbesimg.com/imageserve/63efa22f9c825f3107b8d5ae/416x416.jpg?background=000000&cropX1=784&cropX2=1174&cropY1=423&cropY2=813"
+  },
+  {
+   "name": "Xu Hang",
+   "worth": 7.3,
+   "rank": 528,
+   "source": "Medical devices",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6182bb73ac4ca523bf1e3a2c/416x416.jpg?background=000000&cropX1=304&cropX2=1307&cropY1=62&cropY2=1064"
+  },
+  {
+   "name": "Richard Li",
    "worth": 6.9,
    "rank": 588,
-   "source": "Record label",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c726e2131358e35dd270216/416x416.jpg?background=000000&cropX1=159&cropX2=978&cropY1=59&cropY2=878"
+   "source": "Insurance, telecom",
+   "photo": "https://specials-images.forbesimg.com/imageserve/65d4c7bbf37542227f60948b/416x416.jpg?background=000000&cropX1=171&cropX2=812&cropY1=47&cropY2=689"
   },
   {
-   "name": "Andrew Currie",
-   "worth": 6.1,
-   "rank": 684,
-   "source": "Chemicals",
-   "photo": "//specials-images.forbesimg.com/imageserve/58a0ae994bbe6f0e55869b78/416x416.jpg?background=000000&cropX1=2&cropX2=744&cropY1=24&cropY2=767"
+   "name": "Ruan Liping",
+   "worth": 5.3,
+   "rank": 806,
+   "source": "Power strips",
+   "photo": "https://specials-images.forbesimg.com/imageserve/654a5403d2b82a2d2ec91c50/416x416.jpg?background=000000&cropX1=1259&cropX2=4717&cropY1=0&cropY2=3456"
   },
   {
-   "name": "Tom Morris",
-   "worth": 6.1,
-   "rank": 684,
-   "source": "Retail",
+   "name": "Ruan Xueping",
+   "worth": 5.3,
+   "rank": 806,
+   "source": "Power strip",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6725059b6ee6acdbddb85f6d/416x416.jpg?background=000000&cropX1=2&cropX2=800&cropY1=0&cropY2=798"
+  },
+  {
+   "name": "Cho Tak Wong",
+   "worth": 5.1,
+   "rank": 837,
+   "source": "Auto parts",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67250a3a94dde50120f79609/416x416.jpg?background=000000&cropX1=1314&cropX2=2725&cropY1=360&cropY2=1771"
+  }
+ ],
+ "be": [
+  {
+   "name": "Eric Wittouck",
+   "worth": 9.0,
+   "rank": 392,
+   "source": "Investments",
    "photo": ""
   },
   {
-   "name": "John Reece",
-   "worth": 6.1,
-   "rank": 684,
-   "source": "Chemicals",
-   "photo": "//specials-images.forbesimg.com/imageserve/58a0baa54bbe6f0e55869bfa/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=77&cropY2=821"
-  },
-  {
-   "name": "Michael Ashley",
-   "worth": 5.7,
-   "rank": 730,
-   "source": "Sports retailing",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77f678c7b02d000666e20c/416x416.jpg?background=000000&cropX1=241&cropX2=1618&cropY1=37&cropY2=1413"
-  },
-  {
-   "name": "Ian Livingstone",
-   "worth": 5.3,
-   "rank": 806,
-   "source": "Real estate",
+   "name": "Nicolas D'Ieteren",
+   "worth": 5.5,
+   "rank": 762,
+   "source": "Auto parts, distribution",
    "photo": ""
   },
   {
-   "name": "Richard Livingstone",
-   "worth": 5.3,
-   "rank": 806,
+   "name": "Fernand Huts",
+   "worth": 5.1,
+   "rank": 837,
+   "source": "Logistics, transportation",
+   "photo": "https://specials-images.forbesimg.com/imageserve/66182fd5bdb6d7f87f66c8fe/416x416.jpg?background=000000&cropX1=426&cropX2=1431&cropY1=207&cropY2=1212"
+  },
+  {
+   "name": "Fabien Pinckaers",
+   "worth": 4.5,
+   "rank": 954,
+   "source": "Software",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6619bd484f5aec5d9536ce3b/416x416.jpg?background=000000&cropX1=1811&cropX2=2807&cropY1=45&cropY2=1040"
+  },
+  {
+   "name": "Alexandre Van Damme",
+   "worth": 4.5,
+   "rank": 954,
+   "source": "ABInBev",
+   "photo": ""
+  },
+  {
+   "name": "Catheline Perier D'Ieteren",
+   "worth": 3.6,
+   "rank": 1189,
+   "source": "Auto parts, distribution",
+   "photo": ""
+  },
+  {
+   "name": "Segolene Gallienne",
+   "worth": 3.4,
+   "rank": 1251,
+   "source": "Steel, Investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/661959b1ca31f6927392a29d/416x416.jpg?background=000000&cropX1=189&cropX2=676&cropY1=116&cropY2=603"
+  },
+  {
+   "name": "Theo Roussis",
+   "worth": 3.3,
+   "rank": 1285,
+   "source": "Plastic",
+   "photo": ""
+  },
+  {
+   "name": "Gerald Frere",
+   "worth": 3.0,
+   "rank": 1406,
+   "source": "Steel, investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/66183d02442da35bf4216379/416x416.jpg?background=000000&cropX1=0&cropX2=1696&cropY1=109&cropY2=1807"
+  },
+  {
+   "name": "Pierre van der Mersch & family",
+   "worth": 2.5,
+   "rank": 1676,
+   "source": "Investing",
+   "photo": ""
+  },
+  {
+   "name": "Pacal Vanhalst & family",
+   "worth": 1.7,
+   "rank": 2386,
+   "source": "Industrial and agricultural equipment parts",
+   "photo": ""
+  },
+  {
+   "name": "Filip Balcaen & family",
+   "worth": 1.5,
+   "rank": 2600,
+   "source": "Textiles",
+   "photo": ""
+  },
+  {
+   "name": "Roland Duchatelet & family",
+   "worth": 1.5,
+   "rank": 2600,
+   "source": "Semiconductors",
+   "photo": ""
+  },
+  {
+   "name": "Luc Tack",
+   "worth": 1.3,
+   "rank": 2858,
+   "source": "Textile, chemicals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e741f3b2a573300068fcb31/416x416.jpg?background=000000&cropX1=22&cropX2=3430&cropY1=0&cropY2=3405"
+  },
+  {
+   "name": "Charles Beauduin",
+   "worth": 1.2,
+   "rank": 3017,
+   "source": "Diversified",
+   "photo": ""
+  },
+  {
+   "name": "Phillippe Van de Vyvere",
+   "worth": 1.2,
+   "rank": 3017,
+   "source": "Shipping Terminals",
+   "photo": ""
+  },
+  {
+   "name": "Bart van Malderen",
+   "worth": 1.2,
+   "rank": 3017,
+   "source": "diapers",
+   "photo": ""
+  },
+  {
+   "name": "Jan Van Geet",
+   "worth": 1.1,
+   "rank": 3185,
+   "source": "real estate developer",
+   "photo": ""
+  }
+ ],
+ "se": [
+  {
+   "name": "Stefan Persson",
+   "worth": 24.2,
+   "rank": 107,
+   "source": "H&M",
+   "photo": "https://specials-images.forbesimg.com/imageserve/5c721cd64bbe6f51818ab844/416x416.jpg?background=000000&cropX1=1176&cropX2=2731&cropY1=522&cropY2=2076"
+  },
+  {
+   "name": "Antonia Ax:son Johnson & family",
+   "worth": 14.8,
+   "rank": 195,
+   "source": "Diversified",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c721c55a7ea431000435142/416x416.jpg?background=000000&cropX1=624&cropX2=2349&cropY1=0&cropY2=1724"
+  },
+  {
+   "name": "Finn Rausing",
+   "worth": 11.8,
+   "rank": 262,
+   "source": "Packaging",
+   "photo": "//specials-images.forbesimg.com/imageserve/58a285984bbe6f0e5586bbff/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=61&cropY2=805"
+  },
+  {
+   "name": "Jorn Rausing",
+   "worth": 11.8,
+   "rank": 262,
+   "source": "Packaging",
+   "photo": "//specials-images.forbesimg.com/imageserve/58a2883b31358e1a35ab540d/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=50&cropY2=794"
+  },
+  {
+   "name": "Kirsten Rausing",
+   "worth": 11.8,
+   "rank": 262,
+   "source": "Packaging",
+   "photo": "//specials-images.forbesimg.com/imageserve/58a2898531358e1a35ab5427/416x416.jpg?background=000000&cropX1=2&cropX2=744&cropY1=0&cropY2=743"
+  },
+  {
+   "name": "Martin Lorentzon",
+   "worth": 11.2,
+   "rank": 284,
+   "source": "Spotify",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77c832c7b02d000666ddee/416x416.jpg?background=000000&cropX1=337&cropX2=4121&cropY1=242&cropY2=4024"
+  },
+  {
+   "name": "Carl Bennet",
+   "worth": 10.7,
+   "rank": 302,
+   "source": "Investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77c36f10380d0006fbc5ec/416x416.jpg?background=000000&cropX1=560&cropX2=2262&cropY1=63&cropY2=1766"
+  },
+  {
+   "name": "Fredrik Lundberg",
+   "worth": 10.4,
+   "rank": 313,
+   "source": "Real estate, investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c7221af4bbe6f51818ab8bd/416x416.jpg?background=000000&cropX1=8&cropX2=2047&cropY1=0&cropY2=2040"
+  },
+  {
+   "name": "Daniel Ek",
+   "worth": 9.9,
+   "rank": 346,
+   "source": "Spotify",
+   "photo": "https://specials-images.forbesimg.com/imageserve/619e6309d734b7239959f54f/416x416.jpg?background=000000&cropX1=607&cropX2=2136&cropY1=186&cropY2=1716"
+  },
+  {
+   "name": "Frederik Paulsen",
+   "worth": 7.7,
+   "rank": 487,
+   "source": "Health care",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77c610c7b02d000666ddb2/416x416.jpg?background=000000&cropX1=89&cropX2=1228&cropY1=40&cropY2=1178"
+  },
+  {
+   "name": "Carl Douglas",
+   "worth": 6.7,
+   "rank": 612,
+   "source": "Investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c72265e4bbe6f51818ab98c/416x416.jpg?background=000000&cropX1=17&cropX2=4690&cropY1=33&cropY2=4709"
+  },
+  {
+   "name": "Eric Douglas",
+   "worth": 6.5,
+   "rank": 645,
+   "source": "Investments",
+   "photo": ""
+  },
+  {
+   "name": "Sofia Högberg Schörling",
+   "worth": 6.0,
+   "rank": 694,
+   "source": "Investments",
+   "photo": ""
+  },
+  {
+   "name": "Märta Schörling Andreen",
+   "worth": 6.0,
+   "rank": 694,
+   "source": "Investments",
+   "photo": ""
+  },
+  {
+   "name": "Torbjorn Tornqvist",
+   "worth": 5.4,
+   "rank": 780,
+   "source": "Oil trading",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c7223b031358e35dd26febc/416x416.jpg?background=000000&cropX1=34&cropX2=5639&cropY1=34&cropY2=5636"
+  },
+  {
+   "name": "Erik Selin",
+   "worth": 4.9,
+   "rank": 869,
    "source": "Real estate",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c72233e31358e35dd26feb8/416x416.jpg?background=000000&cropX1=162&cropX2=679&cropY1=2&cropY2=520"
+  },
+  {
+   "name": "Dan Olsson",
+   "worth": 4.2,
+   "rank": 1011,
+   "source": "Diversified",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77c453c7b02d000666dd7e/416x416.jpg?background=000000&cropX1=18&cropX2=1836&cropY1=188&cropY2=2007"
+  },
+  {
+   "name": "Roger Samuelsson",
+   "worth": 4.1,
+   "rank": 1044,
+   "source": "Drug delivery devices",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6619652775b5871001c1d75f/416x416.jpg?background=000000&cropX1=319&cropX2=2156&cropY1=601&cropY2=2440"
+  },
+  {
+   "name": "Lottie Tham & family",
+   "worth": 3.4,
+   "rank": 1251,
+   "source": "H&M",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c722543a7ea43100043518e/416x416.jpg?background=000000&cropX1=135&cropX2=1001&cropY1=63&cropY2=930"
+  },
+  {
+   "name": "Katarina Martinson",
+   "worth": 3.1,
+   "rank": 1376,
+   "source": "Investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c722b8b4bbe6f51818aba2b/416x416.jpg?background=000000&cropX1=182&cropX2=1014&cropY1=2&cropY2=833"
+  }
+ ],
+ "ru": [
+  {
+   "name": "Alexey Mordashov & family",
+   "worth": 37.0,
+   "rank": 57,
+   "source": "Steel, investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e87b07fbf94c200067fcf57/416x416.jpg?background=000000&cropX1=1002&cropX2=4157&cropY1=163&cropY2=3318"
+  },
+  {
+   "name": "Vladimir Potanin",
+   "worth": 29.7,
+   "rank": 79,
+   "source": "Metals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e87ae86582b5d00068ce78c/416x416.jpg?background=000000&cropX1=1187&cropX2=4259&cropY1=272&cropY2=3347"
+  },
+  {
+   "name": "Vagit Alekperov",
+   "worth": 29.5,
+   "rank": 81,
+   "source": "Oil",
+   "photo": "https://specials-images.forbesimg.com/imageserve/62291dbe5c22ffeaf37a7528/416x416.jpg?background=000000&cropX1=232&cropX2=1762&cropY1=83&cropY2=1614"
+  },
+  {
+   "name": "Leonid Mikhelson & family",
+   "worth": 28.3,
+   "rank": 88,
+   "source": "Gas, chemicals",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6229141941920264022edc8a/416x416.jpg?background=000000&cropX1=81&cropX2=3456&cropY1=941&cropY2=4318"
+  },
+  {
+   "name": "Suleiman Kerimov & family",
+   "worth": 25.7,
+   "rank": 99,
+   "source": "Gold",
+   "photo": "https://specials-images.forbesimg.com/imageserve/62471d5c3ff014e6ce2b15f6/416x416.jpg?background=000000&cropX1=146&cropX2=2785&cropY1=0&cropY2=2639"
+  },
+  {
+   "name": "Vladimir Lisin",
+   "worth": 25.5,
+   "rank": 101,
+   "source": "Steel, transport",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77914ec7b02d000666d900/416x416.jpg?background=000000&cropX1=825&cropX2=3235&cropY1=50&cropY2=2459"
+  },
+  {
+   "name": "Gennady Timchenko",
+   "worth": 24.2,
+   "rank": 107,
+   "source": "Oil, gas",
+   "photo": "https://specials-images.forbesimg.com/imageserve/622b778d7c4aefebd5cbea11/416x416.jpg?background=000000&cropX1=0&cropX2=2317&cropY1=426&cropY2=2744"
+  },
+  {
+   "name": "Andrey Melnichenko & family",
+   "worth": 20.4,
+   "rank": 127,
+   "source": "Fertilizers, coal",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c7eb6524bbe6f42abffe4ca/416x416.jpg?background=000000&cropX1=665&cropX2=2917&cropY1=100&cropY2=2353"
+  },
+  {
+   "name": "Mikhail Fridman",
+   "worth": 16.5,
+   "rank": 175,
+   "source": "Oil, banking, telecom",
+   "photo": "https://specials-images.forbesimg.com/imageserve/622a4eacebc226db357a752a/416x416.jpg?background=000000&cropX1=228&cropX2=1253&cropY1=0&cropY2=1025"
+  },
+  {
+   "name": "Alisher Usmanov",
+   "worth": 14.5,
+   "rank": 199,
+   "source": "Steel, telecom, investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/607a044ee9910fe868a69505/416x416.jpg?background=000000&cropX1=183&cropX2=812&cropY1=23&cropY2=651"
+  },
+  {
+   "name": "Viatcheslav Kantor",
+   "worth": 12.0,
+   "rank": 255,
+   "source": "Fertilizer, real estate",
+   "photo": "https://specials-images.forbesimg.com/imageserve/62471e214fd8b86f962b15f6/416x416.jpg?background=000000&cropX1=0&cropX2=1018&cropY1=516&cropY2=1534"
+  },
+  {
+   "name": "Mikhail Prokhorov",
+   "worth": 11.0,
+   "rank": 293,
+   "source": "Investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6229148ba4b9db39c42edc8a/416x416.jpg?background=000000&cropX1=965&cropX2=3404&cropY1=200&cropY2=2639"
+  },
+  {
+   "name": "Andrei Guryev & family",
+   "worth": 10.8,
+   "rank": 298,
+   "source": "Fertilizers",
+   "photo": "https://specials-images.forbesimg.com/imageserve/606c75e71798092c29d2e4c2/416x416.jpg?background=000000&cropX1=437&cropX2=3273&cropY1=67&cropY2=2902"
+  },
+  {
+   "name": "German Khan",
+   "worth": 10.6,
+   "rank": 304,
+   "source": "Oil, banking, telecom",
+   "photo": "https://specials-images.forbesimg.com/imageserve/62471c96d9d016541f503f31/416x416.jpg?background=000000&cropX1=640&cropX2=3303&cropY1=0&cropY2=2660"
+  },
+  {
+   "name": "Leonid Fedun",
+   "worth": 10.3,
+   "rank": 316,
+   "source": "Oil",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e777f8cd8e1ae0007b72d4b/416x416.jpg?background=000000&cropX1=813&cropX2=4013&cropY1=22&cropY2=3225"
+  },
+  {
+   "name": "Viktor Vekselberg",
+   "worth": 10.2,
+   "rank": 323,
+   "source": "Metals, investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/62471db4daae70f1df2b15f6/416x416.jpg?background=000000&cropX1=537&cropX2=2441&cropY1=13&cropY2=1917"
+  },
+  {
+   "name": "Iskander Makhmudov",
+   "worth": 9.7,
+   "rank": 359,
+   "source": "Mining, metals, machinery",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c71a2faa7ea4310004348d4/416x416.jpg?background=000000&cropX1=457&cropX2=1515&cropY1=80&cropY2=1139"
+  },
+  {
+   "name": "Roman Abramovich & family",
+   "worth": 9.3,
+   "rank": 372,
+   "source": "Steel, investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/62291a5d0ec641a4c77a7528/416x416.jpg?background=000000&cropX1=615&cropX2=2814&cropY1=7&cropY2=2205"
+  },
+  {
+   "name": "Viktor Rashnikov",
+   "worth": 9.3,
+   "rank": 372,
+   "source": "Steel",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77906c10380d0006fbc0ec/416x416.jpg?background=000000&cropX1=534&cropX2=1689&cropY1=53&cropY2=1208"
+  },
+  {
+   "name": "Alexei Kuzmichev",
+   "worth": 8.3,
+   "rank": 430,
+   "source": "Oil, banking, telecom",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6230aa328e8bff4b3673de07/416x416.jpg?background=000000&cropX1=594&cropX2=3042&cropY1=0&cropY2=2450"
+  }
+ ],
+ "br": [
+  {
+   "name": "Eduardo Saverin",
+   "worth": 35.9,
+   "rank": 59,
+   "source": "Facebook",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6a959a19913f49fe85cf28ad/416x416.jpg?background=000000&cropX1=1245&cropX2=2479&cropY1=149&cropY2=1382"
+  },
+  {
+   "name": "Andre Esteves",
+   "worth": 20.2,
+   "rank": 131,
+   "source": "Banking",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6a8de3ab5d82d150e4f5009d/416x416.jpg?background=000000&cropX1=291&cropX2=791&cropY1=137&cropY2=638"
+  },
+  {
+   "name": "Jorge Paulo Lemann & family",
+   "worth": 19.8,
+   "rank": 137,
+   "source": "Beer",
+   "photo": "https://specials-images.forbesimg.com/imageserve/5c6cc0bfa7ea437e33f375c1/416x416.jpg?background=000000&cropX1=1589&cropX2=3189&cropY1=0&cropY2=1599"
+  },
+  {
+   "name": "Fernando Roberto Moreira Salles",
+   "worth": 9.9,
+   "rank": 346,
+   "source": "Banking, minerals",
+   "photo": "https://specials-images.forbesimg.com/imageserve/61a52212402ed8086d7a1ac9/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
+  },
+  {
+   "name": "Pedro Moreira Salles",
+   "worth": 9.1,
+   "rank": 383,
+   "source": "Banking, minerals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e7437fd2a573300068fccbf/416x416.jpg?background=000000&cropX1=1022&cropX2=2667&cropY1=0&cropY2=1644"
+  },
+  {
+   "name": "Jorge Moll Filho & family",
+   "worth": 7.5,
+   "rank": 509,
+   "source": "Hospitals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c6ccd99a7ea437e33f37640/416x416.jpg?background=000000&cropX1=304&cropX2=987&cropY1=0&cropY2=683"
+  },
+  {
+   "name": "Max Van Hoegaerden Herrmann Telles",
+   "worth": 7.4,
+   "rank": 520,
+   "source": "Beer",
+   "photo": ""
+  },
+  {
+   "name": "Carlos Alberto Sicupira & family",
+   "worth": 6.9,
+   "rank": 588,
+   "source": "Beer",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a8ddcfd4bbe6f2652f6287e/416x416.jpg?background=000000&cropX1=124&cropX2=661&cropY1=0&cropY2=537"
+  },
+  {
+   "name": "Miguel Krigsner",
+   "worth": 6.8,
+   "rank": 595,
+   "source": "Cosmetics",
+   "photo": "//specials-images.forbesimg.com/imageserve/b9ab1ce76ad01ef77189b9172be31aa1/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=60&cropY2=804"
+  },
+  {
+   "name": "Alex Behring",
+   "worth": 5.8,
+   "rank": 720,
+   "source": "Investments",
+   "photo": ""
+  },
+  {
+   "name": "Joesley Batista",
+   "worth": 5.4,
+   "rank": 780,
+   "source": "Beef processing",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e74298e07adf00006db9ec0/416x416.jpg?background=000000&cropX1=913&cropX2=4756&cropY1=0&cropY2=3840"
+  },
+  {
+   "name": "Wesley Batista",
+   "worth": 5.4,
+   "rank": 780,
+   "source": "Beef packing",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e743b6610380d0006bdaccf/416x416.jpg?background=000000&cropX1=417&cropX2=3079&cropY1=6&cropY2=2667"
+  },
+  {
+   "name": "Joao Moreira Salles",
+   "worth": 5.1,
+   "rank": 837,
+   "source": "Banking, minerals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c6cc5aa31358e1c187f10b2/416x416.jpg?background=000000&cropX1=1638&cropX2=5117&cropY1=7&cropY2=3488"
+  },
+  {
+   "name": "Walther Moreira Salles Junior",
+   "worth": 5.1,
+   "rank": 837,
+   "source": "Banking, minerals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c6cc6b34bbe6f3a74231da2/416x416.jpg?background=000000&cropX1=266&cropX2=1269&cropY1=2&cropY2=1005"
+  },
+  {
+   "name": "Roberto Sallouti",
+   "worth": 4.7,
+   "rank": 908,
+   "source": "banking",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69af276a488b00594d8f870c/416x416.jpg?background=000000&cropX1=219&cropX2=1426&cropY1=278&cropY2=1486"
+  },
+  {
+   "name": "Jose Joao Abdalla Filho",
+   "worth": 4.2,
+   "rank": 1011,
+   "source": "Investments",
+   "photo": ""
+  },
+  {
+   "name": "Maurizio Billi",
+   "worth": 4.2,
+   "rank": 1011,
+   "source": "Generic drugs",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a7b8e8ea7ea43169012f07e/416x416.jpg?background=000000&cropX1=307&cropX2=843&cropY1=812&cropY2=1349"
+  },
+  {
+   "name": "Joao Roberto Marinho",
+   "worth": 4.1,
+   "rank": 1044,
+   "source": "Media",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a7b7fd231358e4955acddb8/416x416.jpg?background=000000&cropX1=234&cropX2=1084&cropY1=2&cropY2=853"
+  },
+  {
+   "name": "Jose Roberto Marinho",
+   "worth": 4.1,
+   "rank": 1044,
+   "source": "Media",
+   "photo": "https://specials-images.forbesimg.com/imageserve/603e8f5d4a2df75cef4fb25a/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
+  },
+  {
+   "name": "Alceu Elias Feldmann & family",
+   "worth": 3.7,
+   "rank": 1163,
+   "source": "Fertilizer",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c6ccb8631358e1c187f1105/416x416.jpg?background=000000&cropX1=19&cropX2=617&cropY1=5&cropY2=603"
+  }
+ ],
+ "sa": [
+  {
+   "name": "Prince Alwaleed Bin Talal Alsaud",
+   "worth": 19.9,
+   "rank": 135,
+   "source": "investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e779508d8e1ae0007b72f3e/416x416.jpg?background=000000&cropX1=950&cropX2=4271&cropY1=14&cropY2=3334"
+  },
+  {
+   "name": "Sulaiman Al Habib",
+   "worth": 10.2,
+   "rank": 323,
+   "source": "Hospital group",
+   "photo": ""
+  },
+  {
+   "name": "Abdullah bin Sulaiman Al Rajhi",
+   "worth": 2.6,
+   "rank": 1611,
+   "source": "Banking",
+   "photo": ""
+  },
+  {
+   "name": "Emad Al Muhaidib",
+   "worth": 2.5,
+   "rank": 1676,
+   "source": "Diversified",
+   "photo": ""
+  },
+  {
+   "name": "Essam Al Muhaidib",
+   "worth": 2.3,
+   "rank": 1834,
+   "source": "Diversified",
+   "photo": ""
+  },
+  {
+   "name": "Sulaiman Al Muhaidib",
+   "worth": 2.3,
+   "rank": 1834,
+   "source": "Diversified",
+   "photo": ""
+  },
+  {
+   "name": "Abdullah Al Othaim",
+   "worth": 2.2,
+   "rank": 1913,
+   "source": "Grocery stores, malls",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67eebd8a282bc5a5c4376022/416x416.jpg?background=000000&cropX1=5&cropX2=1408&cropY1=39&cropY2=1442"
+  },
+  {
+   "name": "Ibrahim Al Muhaidib",
+   "worth": 2.1,
+   "rank": 1982,
+   "source": "Real estate, investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69b093f1365b72fddb662ffc/416x416.jpg?background=000000&cropX1=0&cropX2=889&cropY1=135&cropY2=1024"
+  },
+  {
+   "name": "Abdullah Amer Al Nahdi",
+   "worth": 2.0,
+   "rank": 2052,
+   "source": "Pharmacies",
+   "photo": ""
+  },
+  {
+   "name": "Mohammad Abunayyan",
+   "worth": 1.6,
+   "rank": 2481,
+   "source": "Diversified",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67e459c39da6d4016563b5ad/416x416.jpg?background=000000&cropX1=1371&cropX2=2297&cropY1=188&cropY2=1113"
+  },
+  {
+   "name": "Yousuf Mohammad Jamjoom",
+   "worth": 1.4,
+   "rank": 2712,
+   "source": "Pharmaceuticals",
+   "photo": ""
+  },
+  {
+   "name": "Ajlan bin Abdulaziz Al-Ajlan",
+   "worth": 1.3,
+   "rank": 2858,
+   "source": "Real estate, investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69b092f00eac90eae22b92ba/416x416.jpg?background=000000&cropX1=0&cropX2=992&cropY1=53&cropY2=1045"
+  }
+ ],
+ "mx": [
+  {
+   "name": "Carlos Slim Helu & family",
+   "worth": 125.0,
+   "rank": 16,
+   "source": "Telecom",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c76ba144bbe6f24ad99c613/416x416.jpg?background=000000&cropX1=0&cropX2=3005&cropY1=389&cropY2=3395"
+  },
+  {
+   "name": "Germán Larrea Mota Velasco & family",
+   "worth": 67.1,
+   "rank": 30,
+   "source": "Mining",
+   "photo": "//specials-images.forbesimg.com/imageserve/597a47174bbe6f3eb800b6b8/416x416.jpg?background=000000&cropX1=1901&cropX2=3603&cropY1=368&cropY2=2069"
+  },
+  {
+   "name": "Alejandro Baillères Gual & family",
+   "worth": 19.5,
+   "rank": 140,
+   "source": "Diversified",
+   "photo": "https://specials-images.forbesimg.com/imageserve/62443652a45fa465e7b19281/416x416.jpg?background=000000&cropX1=1765&cropX2=2862&cropY1=434&cropY2=1530"
+  },
+  {
+   "name": "Maria Asuncion Aramburuzabala & family",
+   "worth": 9.3,
+   "rank": 372,
+   "source": "Beer, investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76f7b2d8e1ae0007b727e2/416x416.jpg?background=000000&cropX1=1710&cropX2=3155&cropY1=282&cropY2=1726"
+  },
+  {
+   "name": "Carlos Hank Rhon & family",
+   "worth": 4.6,
+   "rank": 934,
+   "source": "Banking",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a7fcbf031358e4955ad2203/416x416.jpg?background=000000&cropX1=221&cropX2=1028&cropY1=88&cropY2=895"
+  },
+  {
+   "name": "Fernando Chico Pardo",
+   "worth": 3.8,
+   "rank": 1137,
+   "source": "Airport management",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c7850314bbe6f0583123c77/416x416.jpg?background=000000&cropX1=154&cropX2=858&cropY1=16&cropY2=720"
+  },
+  {
+   "name": "Ricardo Salinas Pliego & family",
+   "worth": 3.7,
+   "rank": 1163,
+   "source": "Retail, media",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76f7eed8e1ae0007b727e6/416x416.jpg?background=000000&cropX1=704&cropX2=1950&cropY1=125&cropY2=1371"
+  },
+  {
+   "name": "Antonio Del Valle Ruiz & family",
+   "worth": 3.6,
+   "rank": 1189,
+   "source": "Chemicals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a7fca614bbe6f2652f53674/416x416.jpg?background=000000&cropX1=364&cropX2=2631&cropY1=4&cropY2=2272"
+  },
+  {
+   "name": "Rufino Vigil Gonzalez",
+   "worth": 3.1,
+   "rank": 1376,
+   "source": "Steel",
+   "photo": "//specials-images.forbesimg.com/imageserve/442e1e3ce8c058cb0c8d31e6555c38df/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=110&cropY2=854"
+  },
+  {
+   "name": "David Peñaloza Alanís",
+   "worth": 2.7,
+   "rank": 1560,
+   "source": "Toll roads",
+   "photo": ""
+  },
+  {
+   "name": "Enrique Coppel Luken",
+   "worth": 2.4,
+   "rank": 1755,
+   "source": "Diversified",
+   "photo": ""
+  },
+  {
+   "name": "Cynthia Helena Grossman Fleishman",
+   "worth": 2.2,
+   "rank": 1913,
+   "source": "Arca Continental",
+   "photo": ""
+  },
+  {
+   "name": "Manuel Arango Arias",
+   "worth": 2.1,
+   "rank": 1982,
+   "source": "Walmart Mexico",
+   "photo": ""
+  },
+  {
+   "name": "Roberto Hernandez Ramirez",
+   "worth": 2.1,
+   "rank": 1982,
+   "source": "Banking, investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76f83c10380d0006fbb96f/416x416.jpg?background=000000&cropX1=495&cropX2=1411&cropY1=178&cropY2=1093"
+  },
+  {
+   "name": "Juan Domingo Beckmann Legorreta & family",
+   "worth": 2.0,
+   "rank": 2052,
+   "source": "Tequila",
+   "photo": "https://specials-images.forbesimg.com/imageserve/624439ba862ca3a399859094/416x416.jpg?background=000000&cropX1=651&cropX2=1461&cropY1=111&cropY2=921"
+  },
+  {
+   "name": "Rubén Coppel Luken",
+   "worth": 1.9,
+   "rank": 2177,
+   "source": "Diversified",
+   "photo": ""
+  },
+  {
+   "name": "Alberto Coppel Luken",
+   "worth": 1.8,
+   "rank": 2274,
+   "source": "Diversified",
+   "photo": ""
+  },
+  {
+   "name": "José Coppel Luken",
+   "worth": 1.8,
+   "rank": 2274,
+   "source": "Diversified",
+   "photo": ""
+  },
+  {
+   "name": "Agustín Coppel Luken",
+   "worth": 1.6,
+   "rank": 2481,
+   "source": "Diversified",
+   "photo": "https://specials-images.forbesimg.com/imageserve/661d649009c7f89309117c9d/416x416.jpg?background=000000&cropX1=468&cropX2=1145&cropY1=13&cropY2=690"
+  },
+  {
+   "name": "Fernando Espinosa Abdalá",
+   "worth": 1.6,
+   "rank": 2481,
+   "source": "Pharmaceuticals",
    "photo": ""
   }
  ],
@@ -1708,716 +3152,6 @@ export const COUNTRY_RICHEST: Record<string, RichPerson[]> = {
    "photo": "https://specials-images.forbesimg.com/imageserve/61115a5bd5d51f7f93419c4e/416x416.jpg?background=000000&cropX1=0&cropX2=671&cropY1=0&cropY2=671"
   }
  ],
- "fr": [
-  {
-   "name": "Bernard Arnault & family",
-   "worth": 171.0,
-   "rank": 7,
-   "source": "LVMH",
-   "photo": "//specials-images.forbesimg.com/imageserve/5dc05518ca425400079c659f/416x416.jpg?background=000000&cropX1=0&cropX2=4000&cropY1=1209&cropY2=5212"
-  },
-  {
-   "name": "Francoise Bettencourt Meyers & family",
-   "worth": 100.0,
-   "rank": 20,
-   "source": "L'Oréal",
-   "photo": "https://specials-images.forbesimg.com/imageserve/605e26e3c65f7c2596bd3e15/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080"
-  },
-  {
-   "name": "Alain Wertheimer",
-   "worth": 39.4,
-   "rank": 49,
-   "source": "Chanel",
-   "photo": "https://specials-images.forbesimg.com/imageserve/645d0add2a0a83a54a9aa149/416x416.jpg?background=000000&cropX1=0&cropX2=2730&cropY1=100&cropY2=2831"
-  },
-  {
-   "name": "Gerard Wertheimer",
-   "worth": 39.4,
-   "rank": 49,
-   "source": "Chanel",
-   "photo": "https://specials-images.forbesimg.com/imageserve/645d02e2c7d39022642796dd/416x416.jpg?background=000000&cropX1=1150&cropX2=4216&cropY1=0&cropY2=3068"
-  },
-  {
-   "name": "François Pinault & family",
-   "worth": 29.5,
-   "rank": 81,
-   "source": "Luxury goods",
-   "photo": "//specials-images.forbesimg.com/imageserve/5f1eeca8e77f92a058fb1a81/416x416.jpg?background=000000&cropX1=1806&cropX2=3901&cropY1=36&cropY2=2133"
-  },
-  {
-   "name": "Emmanuel Besnier",
-   "worth": 28.3,
-   "rank": 88,
-   "source": "Cheese",
-   "photo": "https://specials-images.forbesimg.com/imageserve/5e759e31c7b02d000666c445/416x416.jpg?background=000000&cropX1=283&cropX2=1696&cropY1=1002&cropY2=2414"
-  },
-  {
-   "name": "Xavier Niel & family",
-   "worth": 14.6,
-   "rank": 197,
-   "source": "Internet, telecom",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e75a6c2d8e1ae0007b716d8/416x416.jpg?background=000000&cropX1=1022&cropX2=3225&cropY1=122&cropY2=2324"
-  },
-  {
-   "name": "Carrie Perrodo & family",
-   "worth": 10.2,
-   "rank": 323,
-   "source": "Oil",
-   "photo": "//specials-images.forbesimg.com/imageserve/5ed4563bce65aef57ded29dc3a87eea7/416x416.jpg?background=000000&cropX1=2&cropX2=709&cropY1=5&cropY2=712"
-  },
-  {
-   "name": "Jean-Michel Besnier",
-   "worth": 9.9,
-   "rank": 346,
-   "source": "Cheese",
-   "photo": "//specials-images.forbesimg.com/imageserve/5a953ea1a7ea434a0c275f32/416x416.jpg?background=000000&cropX1=756&cropX2=2664&cropY1=0&cropY2=1906"
-  },
-  {
-   "name": "Marie Besnier Beauvalot",
-   "worth": 9.9,
-   "rank": 346,
-   "source": "Cheese",
-   "photo": ""
-  },
-  {
-   "name": "Vincent Bolloré & family",
-   "worth": 9.8,
-   "rank": 353,
-   "source": "Investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e75a67c10380d0006fbaa27/416x416.jpg?background=000000&cropX1=71&cropX2=963&cropY1=65&cropY2=958"
-  },
-  {
-   "name": "Laurent Dassault",
-   "worth": 9.0,
-   "rank": 392,
-   "source": "Diversified",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e75a0c1d8e1ae0007b716a3/416x416.jpg?background=000000&cropX1=1483&cropX2=4389&cropY1=26&cropY2=2930"
-  },
-  {
-   "name": "Thierry Dassault",
-   "worth": 9.0,
-   "rank": 392,
-   "source": "Diversified",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e75a62ac7b02d000666c473/416x416.jpg?background=000000&cropX1=0&cropX2=3712&cropY1=382&cropY2=4097"
-  },
-  {
-   "name": "Marie-Hélène Habert-Dassault",
-   "worth": 9.0,
-   "rank": 392,
-   "source": "Diversified",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c6f874da7ea431000431feb/416x416.jpg?background=000000&cropX1=116&cropX2=628&cropY1=96&cropY2=609"
-  },
-  {
-   "name": "Patrick Drahi",
-   "worth": 8.4,
-   "rank": 422,
-   "source": "Telecom",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e75a44c10380d0006fbaa17/416x416.jpg?background=000000&cropX1=860&cropX2=2080&cropY1=61&cropY2=1280"
-  },
-  {
-   "name": "Jacques Saadé, Jr.",
-   "worth": 7.9,
-   "rank": 461,
-   "source": "Shipping",
-   "photo": ""
-  },
-  {
-   "name": "Rodolphe Saadé",
-   "worth": 7.9,
-   "rank": 461,
-   "source": "Shipping",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e75a5ce10380d0006fbaa1b/416x416.jpg?background=000000&cropX1=249&cropX2=1628&cropY1=16&cropY2=1394"
-  },
-  {
-   "name": "Tanya Saadé Zeenny",
-   "worth": 7.9,
-   "rank": 461,
-   "source": "Shipping",
-   "photo": ""
-  },
-  {
-   "name": "Alain Merieux & family",
-   "worth": 7.3,
-   "rank": 528,
-   "source": "Pharmaceuticals",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e75984410380d0006fba986/416x416.jpg?background=000000&cropX1=1530&cropX2=3561&cropY1=296&cropY2=2326"
-  },
-  {
-   "name": "Mohed Altrad",
-   "worth": 6.7,
-   "rank": 612,
-   "source": "Scaffolding, cement mixers",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e75a303d8e1ae0007b716c9/416x416.jpg?background=000000&cropX1=794&cropX2=3137&cropY1=6&cropY2=2348"
-  }
- ],
- "se": [
-  {
-   "name": "Stefan Persson",
-   "worth": 24.2,
-   "rank": 107,
-   "source": "H&M",
-   "photo": "https://specials-images.forbesimg.com/imageserve/5c721cd64bbe6f51818ab844/416x416.jpg?background=000000&cropX1=1176&cropX2=2731&cropY1=522&cropY2=2076"
-  },
-  {
-   "name": "Antonia Ax:son Johnson & family",
-   "worth": 14.8,
-   "rank": 195,
-   "source": "Diversified",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c721c55a7ea431000435142/416x416.jpg?background=000000&cropX1=624&cropX2=2349&cropY1=0&cropY2=1724"
-  },
-  {
-   "name": "Finn Rausing",
-   "worth": 11.8,
-   "rank": 262,
-   "source": "Packaging",
-   "photo": "//specials-images.forbesimg.com/imageserve/58a285984bbe6f0e5586bbff/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=61&cropY2=805"
-  },
-  {
-   "name": "Jorn Rausing",
-   "worth": 11.8,
-   "rank": 262,
-   "source": "Packaging",
-   "photo": "//specials-images.forbesimg.com/imageserve/58a2883b31358e1a35ab540d/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=50&cropY2=794"
-  },
-  {
-   "name": "Kirsten Rausing",
-   "worth": 11.8,
-   "rank": 262,
-   "source": "Packaging",
-   "photo": "//specials-images.forbesimg.com/imageserve/58a2898531358e1a35ab5427/416x416.jpg?background=000000&cropX1=2&cropX2=744&cropY1=0&cropY2=743"
-  },
-  {
-   "name": "Martin Lorentzon",
-   "worth": 11.2,
-   "rank": 284,
-   "source": "Spotify",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77c832c7b02d000666ddee/416x416.jpg?background=000000&cropX1=337&cropX2=4121&cropY1=242&cropY2=4024"
-  },
-  {
-   "name": "Carl Bennet",
-   "worth": 10.7,
-   "rank": 302,
-   "source": "Investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77c36f10380d0006fbc5ec/416x416.jpg?background=000000&cropX1=560&cropX2=2262&cropY1=63&cropY2=1766"
-  },
-  {
-   "name": "Fredrik Lundberg",
-   "worth": 10.4,
-   "rank": 313,
-   "source": "Real estate, investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c7221af4bbe6f51818ab8bd/416x416.jpg?background=000000&cropX1=8&cropX2=2047&cropY1=0&cropY2=2040"
-  },
-  {
-   "name": "Daniel Ek",
-   "worth": 9.9,
-   "rank": 346,
-   "source": "Spotify",
-   "photo": "https://specials-images.forbesimg.com/imageserve/619e6309d734b7239959f54f/416x416.jpg?background=000000&cropX1=607&cropX2=2136&cropY1=186&cropY2=1716"
-  },
-  {
-   "name": "Frederik Paulsen",
-   "worth": 7.7,
-   "rank": 487,
-   "source": "Health care",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77c610c7b02d000666ddb2/416x416.jpg?background=000000&cropX1=89&cropX2=1228&cropY1=40&cropY2=1178"
-  },
-  {
-   "name": "Carl Douglas",
-   "worth": 6.7,
-   "rank": 612,
-   "source": "Investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c72265e4bbe6f51818ab98c/416x416.jpg?background=000000&cropX1=17&cropX2=4690&cropY1=33&cropY2=4709"
-  },
-  {
-   "name": "Eric Douglas",
-   "worth": 6.5,
-   "rank": 645,
-   "source": "Investments",
-   "photo": ""
-  },
-  {
-   "name": "Sofia Högberg Schörling",
-   "worth": 6.0,
-   "rank": 694,
-   "source": "Investments",
-   "photo": ""
-  },
-  {
-   "name": "Märta Schörling Andreen",
-   "worth": 6.0,
-   "rank": 694,
-   "source": "Investments",
-   "photo": ""
-  },
-  {
-   "name": "Torbjorn Tornqvist",
-   "worth": 5.4,
-   "rank": 780,
-   "source": "Oil trading",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c7223b031358e35dd26febc/416x416.jpg?background=000000&cropX1=34&cropX2=5639&cropY1=34&cropY2=5636"
-  },
-  {
-   "name": "Erik Selin",
-   "worth": 4.9,
-   "rank": 869,
-   "source": "Real estate",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c72233e31358e35dd26feb8/416x416.jpg?background=000000&cropX1=162&cropX2=679&cropY1=2&cropY2=520"
-  },
-  {
-   "name": "Dan Olsson",
-   "worth": 4.2,
-   "rank": 1011,
-   "source": "Diversified",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77c453c7b02d000666dd7e/416x416.jpg?background=000000&cropX1=18&cropX2=1836&cropY1=188&cropY2=2007"
-  },
-  {
-   "name": "Roger Samuelsson",
-   "worth": 4.1,
-   "rank": 1044,
-   "source": "Drug delivery devices",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6619652775b5871001c1d75f/416x416.jpg?background=000000&cropX1=319&cropX2=2156&cropY1=601&cropY2=2440"
-  },
-  {
-   "name": "Lottie Tham & family",
-   "worth": 3.4,
-   "rank": 1251,
-   "source": "H&M",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c722543a7ea43100043518e/416x416.jpg?background=000000&cropX1=135&cropX2=1001&cropY1=63&cropY2=930"
-  },
-  {
-   "name": "Katarina Martinson",
-   "worth": 3.1,
-   "rank": 1376,
-   "source": "Investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c722b8b4bbe6f51818aba2b/416x416.jpg?background=000000&cropX1=182&cropX2=1014&cropY1=2&cropY2=833"
-  }
- ],
- "kr": [
-  {
-   "name": "Jay Y. Lee",
-   "worth": 27.0,
-   "rank": 95,
-   "source": "Samsung",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69d92071f818bcd1553283ed/416x416.jpg?background=000000&cropX1=141&cropX2=1440&cropY1=78&cropY2=1378"
-  },
-  {
-   "name": "Chung Yong-ji",
-   "worth": 11.7,
-   "rank": 268,
-   "source": "Biotech",
-   "photo": ""
-  },
-  {
-   "name": "Seo Jung-jin",
-   "worth": 9.9,
-   "rank": 346,
-   "source": "Biotech",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69d92194910c9d357f5cd980/416x416.jpg?background=000000&cropX1=434&cropX2=1781&cropY1=143&cropY2=1490"
-  },
-  {
-   "name": "Lee Boo-jin",
-   "worth": 9.8,
-   "rank": 353,
-   "source": "Samsung",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69d921f73dac12a59d55c038/416x416.jpg?background=000000&cropX1=474&cropX2=2035&cropY1=181&cropY2=1743"
-  },
-  {
-   "name": "Mong-Koo Chung",
-   "worth": 9.7,
-   "rank": 359,
-   "source": "Hyundai",
-   "photo": "https://specials-images.forbesimg.com/imageserve/625f1307e00af37ba126f9f0/416x416.jpg?background=000000&cropX1=37&cropX2=578&cropY1=7&cropY2=548"
-  },
-  {
-   "name": "Lee Seo-hyun",
-   "worth": 9.5,
-   "rank": 364,
-   "source": "Samsung",
-   "photo": "https://specials-images.forbesimg.com/imageserve/643e99ad9a44d7e60d1e5605/416x416.jpg?background=000000&cropX1=101&cropX2=676&cropY1=195&cropY2=770"
-  },
-  {
-   "name": "Cho Jung-ho",
-   "worth": 9.1,
-   "rank": 383,
-   "source": "Finance",
-   "photo": "https://specials-images.forbesimg.com/imageserve/60b1254d310af4072bd1fb5d/416x416.jpg?background=000000&cropX1=135&cropX2=1128&cropY1=247&cropY2=1239"
-  },
-  {
-   "name": "Hong Ra-hee",
-   "worth": 8.8,
-   "rank": 402,
-   "source": "Samsung",
-   "photo": "https://specials-images.forbesimg.com/imageserve/60b1218c43df2efd65e1625c/416x416.jpg?background=000000&cropX1=26&cropX2=744&cropY1=55&cropY2=774"
-  },
-  {
-   "name": "Euisun Chung",
-   "worth": 8.3,
-   "rank": 430,
-   "source": "Hyundai",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69d922569cfaa2ede9b910a0/416x416.jpg?background=000000&cropX1=357&cropX2=2174&cropY1=249&cropY2=2066"
-  },
-  {
-   "name": "Kwak Dong-shin",
-   "worth": 7.0,
-   "rank": 567,
-   "source": "Semiconductors",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6672e76e71069e9fd6c68a0a/416x416.jpg?background=000000&cropX1=0&cropX2=354&cropY1=17&cropY2=372"
-  },
-  {
-   "name": "Park Hyeon-joo",
-   "worth": 5.7,
-   "rank": 730,
-   "source": "mutual funds",
-   "photo": "https://specials-images.forbesimg.com/imageserve/67c9c6762c40f79a1c31798d/416x416.jpg?background=000000&cropX1=22&cropX2=494&cropY1=19&cropY2=491"
-  },
-  {
-   "name": "Kim Beom-su",
-   "worth": 5.0,
-   "rank": 852,
-   "source": "Online services",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69d9245f9f14fa2e40c70736/416x416.jpg?background=000000&cropX1=206&cropX2=925&cropY1=151&cropY2=870"
-  },
-  {
-   "name": "Chey Tae-won",
-   "worth": 3.6,
-   "rank": 1189,
-   "source": "Oil, semiconductor",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69d924dec9d3bdffdddf82ef/416x416.jpg?background=000000&cropX1=392&cropX2=1796&cropY1=392&cropY2=1796"
-  },
-  {
-   "name": "Chung Mong-joon",
-   "worth": 3.4,
-   "rank": 1251,
-   "source": "Shipbuilding, industrial machines",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69d9255a882041208af195ee/416x416.jpg?background=000000&cropX1=355&cropX2=1227&cropY1=50&cropY2=922"
-  },
-  {
-   "name": "Cho Hyun-joon",
-   "worth": 3.3,
-   "rank": 1285,
-   "source": "Diversified",
-   "photo": "//specials-images.forbesimg.com/imageserve/5b69f81e31358e0429c55cb8/416x416.jpg?background=000000&cropX1=88&cropX2=617&cropY1=131&cropY2=660"
-  },
-  {
-   "name": "Kwon Hyuk-bin",
-   "worth": 3.3,
-   "rank": 1285,
-   "source": "Online games",
-   "photo": "https://specials-images.forbesimg.com/imageserve/60b11d466e6a8a5ae8e1625a/416x416.jpg?background=000000&cropX1=58&cropX2=799&cropY1=99&cropY2=840"
-  },
-  {
-   "name": "Kim Jun-ki",
-   "worth": 3.1,
-   "rank": 1376,
-   "source": "Diversified",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77b38bc7b02d000666dbb1/416x416.jpg?background=000000&cropX1=1005&cropX2=2302&cropY1=4&cropY2=1302"
-  },
-  {
-   "name": "Lee Dong-chae",
-   "worth": 3.1,
-   "rank": 1376,
-   "source": "Chemicals",
-   "photo": "https://specials-images.forbesimg.com/imageserve/643e9a0d49b49c127e1e5605/416x416.jpg?background=000000&cropX1=0&cropX2=923&cropY1=145&cropY2=1068"
-  },
-  {
-   "name": "Park Soon-jae",
-   "worth": 2.9,
-   "rank": 1440,
-   "source": "Biopharmaceuticals",
-   "photo": "https://specials-images.forbesimg.com/imageserve/67fd3c5f25e996bda906eeba/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
-  },
-  {
-   "name": "Yoo Jung-hyun",
-   "worth": 2.8,
-   "rank": 1504,
-   "source": "Online games",
-   "photo": "https://specials-images.forbesimg.com/imageserve/67fd3c9532aa474a801ef224/416x416.jpg?background=000000&cropX1=0&cropX2=799&cropY1=1&cropY2=800"
-  }
- ],
- "au": [
-  {
-   "name": "Gina Rinehart",
-   "worth": 25.5,
-   "rank": 101,
-   "source": "Mining",
-   "photo": "https://specials-images.forbesimg.com/imageserve/67aa659166c227f5f4d5062f/416x416.jpg?background=000000&cropX1=102&cropX2=1428&cropY1=416&cropY2=1744"
-  },
-  {
-   "name": "Harry Triguboff",
-   "worth": 23.4,
-   "rank": 110,
-   "source": "Real estate",
-   "photo": "https://specials-images.forbesimg.com/imageserve/63ea5408a2141a8698e3c457/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1079"
-  },
-  {
-   "name": "Andrew Forrest & family",
-   "worth": 20.3,
-   "rank": 128,
-   "source": "Mining",
-   "photo": "https://specials-images.forbesimg.com/imageserve/65ca49b8ad26e48437eb62c6/416x416.jpg?background=000000&cropX1=224&cropX2=890&cropY1=0&cropY2=666"
-  },
-  {
-   "name": "Anthony Pratt",
-   "worth": 12.8,
-   "rank": 234,
-   "source": "Manufacturing",
-   "photo": "https://specials-images.forbesimg.com/imageserve/65ca4afebb8e952eca596533/416x416.jpg?background=000000&cropX1=160&cropX2=729&cropY1=34&cropY2=602"
-  },
-  {
-   "name": "Frank Lowy",
-   "worth": 8.8,
-   "rank": 402,
-   "source": "Investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e73f5382a573300068fc875/416x416.jpg?background=000000&cropX1=0&cropX2=3271&cropY1=6&cropY2=3280"
-  },
-  {
-   "name": "Kerry Stokes",
-   "worth": 8.1,
-   "rank": 444,
-   "source": "Construction equipment, media",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69823dd8c13c292a8bce2a11/416x416.jpg?background=000000&cropX1=6&cropX2=1970&cropY1=0&cropY2=1964"
-  },
-  {
-   "name": "Cliff Obrecht",
-   "worth": 7.6,
-   "rank": 498,
-   "source": "Software",
-   "photo": "https://specials-images.forbesimg.com/imageserve/624430fcba07b141424ab6ab/416x416.jpg?background=000000&cropX1=543&cropX2=1057&cropY1=149&cropY2=663"
-  },
-  {
-   "name": "Melanie Perkins",
-   "worth": 7.6,
-   "rank": 498,
-   "source": "Software",
-   "photo": "https://specials-images.forbesimg.com/imageserve/61a4f746e844c5c50c06c32e/416x416.jpg?background=000000&cropX1=0&cropX2=2221&cropY1=268&cropY2=2491"
-  },
-  {
-   "name": "Vivek Chaand Sehgal",
-   "worth": 7.5,
-   "rank": 509,
-   "source": "Auto parts",
-   "photo": "https://specials-images.forbesimg.com/imageserve/603eab25a5f320822476aba3/416x416.jpg?background=000000&cropX1=1222&cropX2=2117&cropY1=106&cropY2=1001"
-  },
-  {
-   "name": "Mike Cannon-Brookes",
-   "worth": 7.4,
-   "rank": 520,
-   "source": "Software",
-   "photo": "https://specials-images.forbesimg.com/imageserve/67aa660c09e22c40be7575fa/416x416.jpg?background=000000&cropX1=871&cropX2=3260&cropY1=5&cropY2=2392"
-  },
-  {
-   "name": "Scott Farquhar",
-   "worth": 7.0,
-   "rank": 567,
-   "source": "Software",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69822bd24b585c1fee62410d/416x416.jpg?background=000000&cropX1=3&cropX2=2354&cropY1=3&cropY2=2354"
-  },
-  {
-   "name": "Mario Verrocchi",
-   "worth": 5.7,
-   "rank": 730,
-   "source": "Pharmacies",
-   "photo": "https://specials-images.forbesimg.com/imageserve/698242080b968b21be334fc5/416x416.jpg?background=000000&cropX1=6&cropX2=1407&cropY1=2&cropY2=1404"
-  },
-  {
-   "name": "Richard White",
-   "worth": 4.7,
-   "rank": 908,
-   "source": "Software",
-   "photo": "https://specials-images.forbesimg.com/imageserve/698242a210c7876dd90b2ed4/416x416.jpg?background=000000&cropX1=3&cropX2=1912&cropY1=0&cropY2=1909"
-  },
-  {
-   "name": "John Gandel",
-   "worth": 4.6,
-   "rank": 934,
-   "source": "Shopping malls",
-   "photo": "https://specials-images.forbesimg.com/imageserve/63ea5d473566dd44e5ffa61e/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080"
-  },
-  {
-   "name": "Angela Bennett",
-   "worth": 4.4,
-   "rank": 972,
-   "source": "Mining",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6050f48ca1ab099ed6e290cc/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
-  },
-  {
-   "name": "Clive Palmer",
-   "worth": 4.0,
-   "rank": 1074,
-   "source": "Mining",
-   "photo": "https://specials-images.forbesimg.com/imageserve/698243194d2bed503c9e8798/416x416.jpg?background=000000&cropX1=0&cropX2=2811&cropY1=0&cropY2=2812"
-  },
-  {
-   "name": "Cameron Adams",
-   "worth": 3.8,
-   "rank": 1137,
-   "source": "Software",
-   "photo": "https://specials-images.forbesimg.com/imageserve/63ea7154b1bfdd47b1d77e9c/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080"
-  },
-  {
-   "name": "Dennis Bastas",
-   "worth": 3.8,
-   "rank": 1137,
-   "source": "pharmaceuticals",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6982440058c9d3f738624cae/416x416.jpg?background=000000&cropX1=184&cropX2=981&cropY1=84&cropY2=881"
-  },
-  {
-   "name": "Gerry Harvey",
-   "worth": 3.7,
-   "rank": 1163,
-   "source": "Retail",
-   "photo": "https://specials-images.forbesimg.com/imageserve/698243860b968b21be334fc9/416x416.jpg?background=000000&cropX1=0&cropX2=2992&cropY1=52&cropY2=3045"
-  },
-  {
-   "name": "James Packer",
-   "worth": 3.7,
-   "rank": 1163,
-   "source": "Investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e73f78c07adf00006db9b99/416x416.jpg?background=000000&cropX1=1097&cropX2=3748&cropY1=0&cropY2=2654"
-  }
- ],
- "ch": [
-  {
-   "name": "Gianluigi Aponte",
-   "worth": 44.5,
-   "rank": 44,
-   "source": "Shipping",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77ceeac7b02d000666de20/416x416.jpg?background=000000&cropX1=1096&cropX2=5302&cropY1=46&cropY2=4249"
-  },
-  {
-   "name": "Rafaela Aponte-Diamant",
-   "worth": 44.5,
-   "rank": 44,
-   "source": "Shipping",
-   "photo": ""
-  },
-  {
-   "name": "Ivan Glasenberg",
-   "worth": 13.4,
-   "rank": 221,
-   "source": "Mining",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77d02310380d0006fbc6b6/416x416.jpg?background=000000&cropX1=1345&cropX2=4926&cropY1=255&cropY2=3840"
-  },
-  {
-   "name": "Ernesto Bertarelli",
-   "worth": 11.6,
-   "rank": 271,
-   "source": "Biotech, investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77cdaad8e1ae0007b7364f/416x416.jpg?background=000000&cropX1=906&cropX2=2274&cropY1=354&cropY2=1721"
-  },
-  {
-   "name": "Thomas Schmidheiny",
-   "worth": 11.1,
-   "rank": 289,
-   "source": "Cement",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c723437a7ea431000435227/416x416.jpg?background=000000&cropX1=1427&cropX2=2405&cropY1=14&cropY2=991"
-  },
-  {
-   "name": "Magdalena Martullo-Blocher",
-   "worth": 10.3,
-   "rank": 316,
-   "source": "Chemicals",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77d0b2d8e1ae0007b73689/416x416.jpg?background=000000&cropX1=786&cropX2=3139&cropY1=195&cropY2=2549"
-  },
-  {
-   "name": "Guillaume Pousaz",
-   "worth": 7.8,
-   "rank": 477,
-   "source": "Fintech",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6063905ac98d8bbfdbce7e1c/416x416.jpg?background=000000&cropX1=40&cropX2=2632&cropY1=467&cropY2=3058"
-  },
-  {
-   "name": "Rahel Blocher",
-   "worth": 7.7,
-   "rank": 487,
-   "source": "Chemicals",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c72351a31358e35dd26ff8a/416x416.jpg?background=000000&cropX1=41&cropX2=532&cropY1=34&cropY2=525"
-  },
-  {
-   "name": "Dona Bertarelli",
-   "worth": 7.5,
-   "rank": 509,
-   "source": "Biotech and investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/c1dbd4fa31b702a401ff195c647b54e4/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=73&cropY2=817"
-  },
-  {
-   "name": "Rudolf Maag",
-   "worth": 6.8,
-   "rank": 595,
-   "source": "Medical devices",
-   "photo": ""
-  },
-  {
-   "name": "Matthias Reinhart",
-   "worth": 5.5,
-   "rank": 762,
-   "source": "Financial services",
-   "photo": "//specials-images.forbesimg.com/imageserve/58a1dfaa4bbe6f0e5586a999/416x416.jpg?background=000000&cropX1=3&cropX2=744&cropY1=97&cropY2=838"
-  },
-  {
-   "name": "Peter Spuhler",
-   "worth": 5.5,
-   "rank": 762,
-   "source": "Train cars",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77d285d8e1ae0007b73696/416x416.jpg?background=000000&cropX1=2084&cropX2=4053&cropY1=23&cropY2=1990"
-  },
-  {
-   "name": "Margarita Louis-Dreyfus & family",
-   "worth": 5.4,
-   "rank": 780,
-   "source": "Commodities",
-   "photo": "//specials-images.forbesimg.com/imageserve/5deed561b269e900075dc2bd/416x416.jpg?background=000000&cropX1=6&cropX2=1223&cropY1=49&cropY2=1266"
-  },
-  {
-   "name": "Martin Haefner",
-   "worth": 5.3,
-   "rank": 806,
-   "source": "Software, investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c72358ea7ea43100043522e/416x416.jpg?background=000000&cropX1=84&cropX2=455&cropY1=2&cropY2=373"
-  },
-  {
-   "name": "Thomas Straumann",
-   "worth": 5.3,
-   "rank": 806,
-   "source": "Dental implants",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77d3b6d8e1ae0007b736a4/416x416.jpg?background=000000&cropX1=1902&cropX2=5027&cropY1=82&cropY2=3208"
-  },
-  {
-   "name": "Markus Blocher",
-   "worth": 5.2,
-   "rank": 823,
-   "source": "Chemicals",
-   "photo": "//specials-images.forbesimg.com/imageserve/58a65e8b4bbe6f0e55870188/416x416.jpg?background=000000&cropX1=3&cropX2=744&cropY1=87&cropY2=828"
-  },
-  {
-   "name": "Michael Pieper",
-   "worth": 5.1,
-   "rank": 837,
-   "source": "Kitchen appliances",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77d1efc7b02d000666de67/416x416.jpg?background=000000&cropX1=482&cropX2=2570&cropY1=154&cropY2=2243"
-  },
-  {
-   "name": "Walter Frey",
-   "worth": 4.8,
-   "rank": 891,
-   "source": "Car dealerships",
-   "photo": ""
-  },
-  {
-   "name": "Hans Peter Wild",
-   "worth": 4.8,
-   "rank": 891,
-   "source": "Flavorings",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77cf7ed8e1ae0007b7365e/416x416.jpg?background=000000&cropX1=1552&cropX2=3419&cropY1=63&cropY2=1929"
-  },
-  {
-   "name": "Hansjoerg Wyss",
-   "worth": 4.7,
-   "rank": 908,
-   "source": "Medical devices",
-   "photo": "//specials-images.forbesimg.com/imageserve/5a81269031358e4955ad311c/416x416.jpg?background=000000&cropX1=221&cropX2=987&cropY1=38&cropY2=803"
-  }
- ],
  "il": [
   {
    "name": "Idan Ofer",
@@ -2560,430 +3294,308 @@ export const COUNTRY_RICHEST: Record<string, RichPerson[]> = {
    "photo": "https://specials-images.forbesimg.com/imageserve/640f9728b347b28105216409/416x416.jpg?background=000000&cropX1=0&cropX2=1017&cropY1=150&cropY2=1168"
   }
  ],
- "jp": [
+ "ie": [
   {
-   "name": "Tadashi Yanai & family",
-   "worth": 61.8,
-   "rank": 32,
-   "source": "Fashion retail",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6a270dc0b83c3d14714e1f9e/416x416.jpg?background=000000&cropX1=1405&cropX2=3346&cropY1=84&cropY2=2024"
+   "name": "John Collison",
+   "worth": 17.5,
+   "rank": 162,
+   "source": "Payment software",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76c91ed8e1ae0007b725d7/416x416.jpg?background=000000&cropX1=389&cropX2=1167&cropY1=132&cropY2=910"
   },
   {
-   "name": "Masayoshi Son",
-   "worth": 51.5,
-   "rank": 36,
-   "source": "Telecom, Investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e8b632801879f000703e485/416x416.jpg?background=000000&cropX1=0&cropX2=4500&cropY1=833&cropY2=5330"
+   "name": "Patrick Collison",
+   "worth": 17.5,
+   "rank": 162,
+   "source": "Payment software",
+   "photo": "https://specials-images.forbesimg.com/imageserve/619e651e6b47f0c29e025b72/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080"
   },
   {
-   "name": "Takemitsu Takizaki",
-   "worth": 20.3,
-   "rank": 128,
-   "source": "Sensors",
-   "photo": "//specials-images.forbesimg.com/imageserve/5eaa4141ed706b0007e62bd7/416x416.jpg?background=000000&cropX1=1310&cropX2=2754&cropY1=224&cropY2=1667"
+   "name": "John Grayken",
+   "worth": 7.5,
+   "rank": 509,
+   "source": "Private equity",
+   "photo": "//specials-images.forbesimg.com/imageserve/56cb6be7e4b062f6b59a3d38/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=5&cropY2=749"
   },
   {
-   "name": "Yasumitsu Shigeta",
-   "worth": 7.0,
-   "rank": 567,
-   "source": "Mobile phone retailer",
-   "photo": "//specials-images.forbesimg.com/imageserve/5ea6e308be3b7600063987a7/416x416.jpg?background=000000&cropX1=893&cropX2=1720&cropY1=109&cropY2=935"
-  },
-  {
-   "name": "Takao Yasuda",
-   "worth": 5.8,
-   "rank": 720,
-   "source": "Retail",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6470cf2b0a8be109c19d86b2/416x416.jpg?background=000000&cropX1=1135&cropX2=1924&cropY1=333&cropY2=1122"
-  },
-  {
-   "name": "Akira Mori & family",
-   "worth": 5.1,
-   "rank": 837,
-   "source": "Real estate",
-   "photo": "//specials-images.forbesimg.com/imageserve/5a7fadfb4bbe6f2652f53485/416x416.jpg?background=000000&cropX1=217&cropX2=2212&cropY1=0&cropY2=1995"
-  },
-  {
-   "name": "Takahisa Takahara",
-   "worth": 4.2,
-   "rank": 1011,
-   "source": "Personal care goods",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6470ce1407a56c6c2c03a6f8/416x416.jpg?background=000000&cropX1=254&cropX2=1369&cropY1=546&cropY2=1661"
-  },
-  {
-   "name": "Kentaro Ogawa",
-   "worth": 4.0,
-   "rank": 1074,
-   "source": "Restaurants",
-   "photo": "//specials-images.forbesimg.com/imageserve/5ea6e780f2e611000641c2e0/416x416.jpg?background=000000&cropX1=329&cropX2=2103&cropY1=381&cropY2=2155"
-  },
-  {
-   "name": "Hiroshi Mikitani",
-   "worth": 3.9,
-   "rank": 1108,
-   "source": "Online retail",
-   "photo": "https://specials-images.forbesimg.com/imageserve/683dc7c62c5b401ae09ec4ce/416x416.jpg?background=000000&cropX1=1389&cropX2=2542&cropY1=5&cropY2=1158"
-  },
-  {
-   "name": "Masahiro Miki",
-   "worth": 3.7,
-   "rank": 1163,
-   "source": "Shoes",
-   "photo": "//specials-images.forbesimg.com/imageserve/4b326a448b4132675e2cb6e3202fa061/416x416.jpg?background=000000&cropX1=0&cropX2=372&cropY1=2&cropY2=374"
-  },
-  {
-   "name": "Yoshiko Mori",
-   "worth": 3.5,
-   "rank": 1223,
-   "source": "Real estate",
-   "photo": "//specials-images.forbesimg.com/imageserve/5ca6813f31358e76a32f7d32/416x416.jpg?background=000000&cropX1=2098&cropX2=4007&cropY1=1776&cropY2=3684"
-  },
-  {
-   "name": "Kagemasa Kozuki",
-   "worth": 3.4,
-   "rank": 1251,
-   "source": "Video games",
-   "photo": "https://specials-images.forbesimg.com/imageserve/683dc88101403700a41237bf/416x416.jpg?background=000000&cropX1=449&cropX2=1322&cropY1=151&cropY2=1024"
-  },
-  {
-   "name": "Masahiro Noda",
-   "worth": 3.4,
-   "rank": 1251,
-   "source": "Software",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e76e18b10380d0006fbb8d3/416x416.jpg?background=000000&cropX1=206&cropX2=797&cropY1=58&cropY2=648"
-  },
-  {
-   "name": "Yuji Otsuka",
-   "worth": 3.2,
-   "rank": 1325,
-   "source": "Copy machines, software",
-   "photo": ""
-  },
-  {
-   "name": "Masaaki Arai",
-   "worth": 3.1,
-   "rank": 1376,
-   "source": "Real estate",
-   "photo": "https://specials-images.forbesimg.com/imageserve/683dc99afa96ead8ed79c5b2/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
-  },
-  {
-   "name": "Akio Nitori",
-   "worth": 2.9,
-   "rank": 1440,
-   "source": "Home furnishings",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6a270c1ddca6f364c5537cd6/416x416.jpg?background=000000&cropX1=1202&cropX2=2320&cropY1=47&cropY2=1165"
-  },
-  {
-   "name": "Shigenobu Nagamori",
-   "worth": 2.5,
-   "rank": 1676,
-   "source": "Motors",
-   "photo": "https://specials-images.forbesimg.com/imageserve/66560b25b150172000f44a93/416x416.jpg?background=000000&cropX1=140&cropX2=1033&cropY1=113&cropY2=1008"
-  },
-  {
-   "name": "Hisao Nagata",
-   "worth": 2.3,
-   "rank": 1834,
-   "source": "Retail",
-   "photo": "https://specials-images.forbesimg.com/imageserve/683dd6ca91a0174946bfafe6/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
-  },
-  {
-   "name": "Katsumi Tada",
-   "worth": 2.3,
-   "rank": 1834,
-   "source": "Real estate",
-   "photo": "//specials-images.forbesimg.com/imageserve/10c5ecbe5c4b5ce4febd3e3afc9a5196/416x416.jpg?background=000000&cropX1=0&cropX2=372&cropY1=46&cropY2=418"
-  },
-  {
-   "name": "Hiroshi Ishibashi",
-   "worth": 2.2,
-   "rank": 1913,
-   "source": "Tires",
-   "photo": "//specials-images.forbesimg.com/imageserve/551ad26fe4b0ffa93fd26764/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=48&cropY2=792"
-  }
- ],
- "es": [
-  {
-   "name": "Amancio Ortega",
-   "worth": 148.0,
-   "rank": 10,
-   "source": "Zara",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c76b94131358e35dd27748e/416x416.jpg?background=000000&cropX1=179&cropX2=2232&cropY1=216&cropY2=2269"
-  },
-  {
-   "name": "Sandra Ortega Mera",
-   "worth": 13.2,
-   "rank": 226,
-   "source": "Zara",
-   "photo": "//specials-images.forbesimg.com/imageserve/cf7804ae82275751814f94dc5378387a/416x416.jpg?background=000000&cropX1=31&cropX2=648&cropY1=15&cropY2=632"
-  },
-  {
-   "name": "Rafael Del Pino",
-   "worth": 11.8,
-   "rank": 262,
-   "source": "Construction",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c720d0d4bbe6f51818ab7e5/416x416.jpg?background=000000&cropX1=206&cropX2=2875&cropY1=0&cropY2=2667"
-  },
-  {
-   "name": "Juan Roig",
-   "worth": 10.1,
-   "rank": 332,
-   "source": "Supermarkets",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77be9b10380d0006fbc5c4/416x416.jpg?background=000000&cropX1=483&cropX2=2323&cropY1=258&cropY2=2097"
-  },
-  {
-   "name": "Florentino Perez",
+   "name": "Shapoor Mistry",
    "worth": 6.3,
    "rank": 664,
-   "source": "Construction",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77bd25d8e1ae0007b734e1/416x416.jpg?background=000000&cropX1=775&cropX2=2638&cropY1=0&cropY2=1861"
-  },
-  {
-   "name": "Maria Del Pino",
-   "worth": 6.0,
-   "rank": 694,
-   "source": "Construction",
-   "photo": "//specials-images.forbesimg.com/imageserve/e16f32e7a5efbd4ac1b94e727f0b236f/416x416.jpg?background=000000&cropX1=2&cropX2=744&cropY1=0&cropY2=743"
-  },
-  {
-   "name": "Tomas Olivo Lopez",
-   "worth": 5.8,
-   "rank": 720,
-   "source": "Shopping centers",
-   "photo": "//specials-images.forbesimg.com/imageserve/5a8115e1a7ea43169013404b/416x416.jpg?background=000000&cropX1=714&cropX2=1463&cropY1=120&cropY2=868"
-  },
-  {
-   "name": "Hortensia Herrero",
-   "worth": 5.6,
-   "rank": 749,
-   "source": "Supermarkets",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77bd9ed8e1ae0007b734f3/416x416.jpg?background=000000&cropX1=2210&cropX2=3399&cropY1=414&cropY2=1604"
-  },
-  {
-   "name": "Miguel Fluxa Rossello",
-   "worth": 4.3,
-   "rank": 984,
-   "source": "Hotels",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c720c9fa7ea4310004350f1/416x416.jpg?background=000000&cropX1=63&cropX2=480&cropY1=0&cropY2=417"
-  },
-  {
-   "name": "Sol Daurella",
-   "worth": 4.1,
-   "rank": 1044,
-   "source": "Coca-Cola bottler",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77bfc4d8e1ae0007b7351b/416x416.jpg?background=000000&cropX1=1114&cropX2=3885&cropY1=121&cropY2=2893"
-  },
-  {
-   "name": "Daniel Mate",
-   "worth": 3.9,
-   "rank": 1108,
-   "source": "Mining, commodities",
+   "source": "Diversified",
    "photo": ""
   },
   {
-   "name": "Juan Abello",
-   "worth": 3.6,
-   "rank": 1189,
-   "source": "Investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e77be54c7b02d000666dccc/416x416.jpg?background=000000&cropX1=1222&cropX2=2893&cropY1=11&cropY2=1681"
+   "name": "John Dorrance, III.",
+   "worth": 3.2,
+   "rank": 1325,
+   "source": "Campbell Soup",
+   "photo": "//specials-images.forbesimg.com/imageserve/5ab944eda7ea432fbc1d2d9c/416x416.jpg?background=000000&cropX1=0&cropX2=400&cropY1=0&cropY2=400"
   },
   {
-   "name": "Alberto Palatchi",
-   "worth": 3.0,
-   "rank": 1406,
-   "source": "Wedding dresses",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c7218a6a7ea431000435138/416x416.jpg?background=000000&cropX1=399&cropX2=2379&cropY1=21&cropY2=2003"
-  },
-  {
-   "name": "D. Leopoldo Del Pino",
-   "worth": 2.6,
-   "rank": 1611,
-   "source": "Construction",
+   "name": "Firoz Mistry",
+   "worth": 3.1,
+   "rank": 1376,
+   "source": "Diversified",
    "photo": ""
   },
   {
-   "name": "Fernando Roig",
-   "worth": 2.6,
-   "rank": 1611,
-   "source": "Supermarkets",
-   "photo": "//specials-images.forbesimg.com/imageserve/5a810d5b4bbe6f2652f54498/416x416.jpg?background=000000&cropX1=297&cropX2=1859&cropY1=173&cropY2=1734"
-  },
-  {
-   "name": "Joaquin del Pino y Calvo-Sotelo",
-   "worth": 2.4,
-   "rank": 1755,
-   "source": "Construction",
+   "name": "Zahan Mistry",
+   "worth": 3.1,
+   "rank": 1376,
+   "source": "Diversified",
    "photo": ""
   },
   {
-   "name": "Manuel Puig Rocha",
-   "worth": 2.4,
-   "rank": 1755,
-   "source": "Beauty retail",
+   "name": "Denis O'Brien",
+   "worth": 3.1,
+   "rank": 1376,
+   "source": "Telecom",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76c70fc7b02d000666d2ae/416x416.jpg?background=000000&cropX1=220&cropX2=1482&cropY1=50&cropY2=1311"
+  },
+  {
+   "name": "Eugene Murtagh",
+   "worth": 2.9,
+   "rank": 1440,
+   "source": "Building materials",
    "photo": ""
   },
   {
-   "name": "Carmen Daurella Aguilera",
+   "name": "Dermot Desmond",
    "worth": 2.3,
    "rank": 1834,
-   "source": "Coca-Cola bottler",
-   "photo": ""
+   "source": "Finance",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e76c7dc10380d0006fbb7db/416x416.jpg?background=000000&cropX1=79&cropX2=695&cropY1=2&cropY2=619"
   },
   {
-   "name": "Alicia Koplowitz",
+   "name": "Jim Thompson & family",
    "worth": 2.3,
    "rank": 1834,
-   "source": "Construction, investments",
-   "photo": "https://specials-images.forbesimg.com/imageserve/66fc122ebc26dbb877a81e72/416x416.jpg?background=000000&cropX1=4&cropX2=2477&cropY1=0&cropY2=2472"
+   "source": "Logistics",
+   "photo": "https://specials-images.forbesimg.com/imageserve/63efec1272d392a076ed2987/416x416.jpg?background=000000&cropX1=537&cropX2=1495&cropY1=77&cropY2=1034"
   },
   {
-   "name": "Carlos March Delgado",
-   "worth": 2.3,
-   "rank": 1834,
-   "source": "Banking",
+   "name": "John Armitage",
+   "worth": 2.2,
+   "rank": 1913,
+   "source": "Hedge funds",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c70c20631358e35dd26ec94/416x416.jpg?background=000000&cropX1=314&cropX2=1628&cropY1=1224&cropY2=2537"
+  },
+  {
+   "name": "Philip O'Doherty",
+   "worth": 1.9,
+   "rank": 2177,
+   "source": "Information technology",
    "photo": ""
   }
  ],
- "id": [
+ "ae": [
   {
-   "name": "Prajogo Pangestu",
-   "worth": 28.6,
-   "rank": 84,
-   "source": "Petrochemicals, energy",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6b196c3a22a9d031aa3728cf/416x416.jpg?background=000000&cropX1=367&cropX2=1825&cropY1=259&cropY2=1717"
+   "name": "Hussain Sajwani",
+   "worth": 15.3,
+   "rank": 190,
+   "source": "Real estate",
+   "photo": "https://specials-images.forbesimg.com/imageserve/603d60e6d1100129fa70b050/416x416.jpg?background=000000&cropX1=382&cropX2=1181&cropY1=216&cropY2=1015"
   },
   {
-   "name": "Low Tuck Kwong",
-   "worth": 20.2,
-   "rank": 131,
-   "source": "Coal",
-   "photo": "https://specials-images.forbesimg.com/imageserve/638e24ef7ed4f1a8cd55d457/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=212&cropY2=1292"
+   "name": "Pavel Durov",
+   "worth": 6.6,
+   "rank": 623,
+   "source": "Messaging app",
+   "photo": "https://specials-images.forbesimg.com/imageserve/605e44a746821557fdbd3e15/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=0&cropY2=1080"
   },
   {
-   "name": "R. Budi Hartono",
-   "worth": 19.6,
-   "rank": 139,
-   "source": "Banking, tobacco",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6b196b6ea3a2cb5d5fc07009/416x416.jpg?background=000000&cropX1=207&cropX2=737&cropY1=210&cropY2=740"
+   "name": "Abdulla Al Futtaim & family",
+   "worth": 4.8,
+   "rank": 891,
+   "source": "Auto dealers, investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/62fa59a265f7542457fe6376/416x416.jpg?background=000000&cropX1=1147&cropX2=2946&cropY1=87&cropY2=1885"
   },
   {
-   "name": "Michael Hartono",
-   "worth": 18.9,
-   "rank": 149,
-   "source": "Banking, tobacco",
-   "photo": "https://specials-images.forbesimg.com/imageserve/5c70b46c4bbe6f79c5473f84/416x416.jpg?background=000000&cropX1=286&cropX2=2548&cropY1=78&cropY2=2340"
-  },
-  {
-   "name": "Anthoni Salim",
-   "worth": 13.1,
-   "rank": 228,
-   "source": "Diversified",
-   "photo": ""
-  },
-  {
-   "name": "Tahir & family",
-   "worth": 10.6,
-   "rank": 304,
-   "source": "Diversified",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c70b5384bbe6f79c5473f96/416x416.jpg?background=000000&cropX1=247&cropX2=3585&cropY1=469&cropY2=3810"
-  },
-  {
-   "name": "Otto Toto Sugiri",
-   "worth": 9.4,
-   "rank": 370,
-   "source": "Data centers",
-   "photo": "https://specials-images.forbesimg.com/imageserve/61ae60d615d0f02296b90539/416x416.jpg?background=000000&cropX1=0&cropX2=1438&cropY1=265&cropY2=1704"
-  },
-  {
-   "name": "Sri Prakash Lohia",
-   "worth": 8.6,
-   "rank": 412,
-   "source": "Petrochemicals",
-   "photo": "https://specials-images.forbesimg.com/imageserve/656f85d85e83bdf14a2797cd/416x416.jpg?background=000000&cropX1=0&cropX2=647&cropY1=0&cropY2=647"
-  },
-  {
-   "name": "Marina Budiman",
-   "worth": 6.7,
-   "rank": 612,
-   "source": "Data centers",
-   "photo": "https://specials-images.forbesimg.com/imageserve/61ae5ff33e1e9250c36c19fd/416x416.jpg?background=000000&cropX1=214&cropX2=1767&cropY1=366&cropY2=1920"
-  },
-  {
-   "name": "Lim Hariyanto Wijaya Sarwono",
-   "worth": 6.4,
-   "rank": 653,
-   "source": "Palm oil, nickel mining",
-   "photo": "https://specials-images.forbesimg.com/imageserve/1d675e162263166f77c91af6452294de/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=37&cropY2=781"
-  },
-  {
-   "name": "Agoes Projosasmito",
-   "worth": 5.9,
-   "rank": 712,
-   "source": "Mining, investment",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6938a44ea6c61fb34d70e8d0/416x416.jpg?background=000000&cropX1=106&cropX2=1102&cropY1=24&cropY2=1020"
-  },
-  {
-   "name": "Haryanto Tjiptodihardjo",
-   "worth": 5.0,
-   "rank": 852,
-   "source": "Manufacturing",
-   "photo": "https://specials-images.forbesimg.com/imageserve/638e27dc70b0a050c9570670/416x416.jpg?background=000000&cropX1=150&cropX2=968&cropY1=17&cropY2=835"
-  },
-  {
-   "name": "Chairul Tanjung",
-   "worth": 4.9,
-   "rank": 869,
-   "source": "Diversified",
-   "photo": "https://specials-images.forbesimg.com/imageserve/656f867568dbeddfe3ae0624/416x416.jpg?background=000000&cropX1=210&cropX2=1019&cropY1=242&cropY2=1052"
-  },
-  {
-   "name": "Theodore Rachmat",
+   "name": "Abdulla bin Ahmad Al Ghurair & family",
    "worth": 4.5,
    "rank": 954,
    "source": "Diversified",
-   "photo": "https://specials-images.forbesimg.com/imageserve/61b1119cf67a29909ad56fb4/416x416.jpg?background=000000&cropX1=68&cropX2=2155&cropY1=41&cropY2=2129"
+   "photo": "//specials-images.forbesimg.com/imageserve/5a988f2e4bbe6f0fa8271657/416x416.jpg?background=000000&cropX1=648&cropX2=1589&cropY1=256&cropY2=1197"
   },
   {
-   "name": "Han Arming Hanafia",
-   "worth": 4.4,
-   "rank": 972,
-   "source": "Data centers",
+   "name": "Waleed Mohammad Al Zaabi",
+   "worth": 3.4,
+   "rank": 1251,
+   "source": "Real estate",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6890ee7b0270960ce29921f5/416x416.jpg?background=000000&cropX1=135&cropX2=723&cropY1=150&cropY2=738"
+  },
+  {
+   "name": "Mohamed Alabbar",
+   "worth": 3.0,
+   "rank": 1406,
+   "source": "Real estate, restaurants",
+   "photo": "https://specials-images.forbesimg.com/imageserve/67e472c49fb76013b0e6eaa9/416x416.jpg?background=000000&cropX1=1451&cropX2=2880&cropY1=297&cropY2=1724"
+  },
+  {
+   "name": "Hussain Binghatti Aljbori",
+   "worth": 2.5,
+   "rank": 1676,
+   "source": "Real estate",
    "photo": ""
   },
   {
-   "name": "Sukanto Tanoto",
+   "name": "Abbas Sajwani",
+   "worth": 1.9,
+   "rank": 2177,
+   "source": "Real estate",
+   "photo": "https://specials-images.forbesimg.com/imageserve/69b0938fb68c7f9a720047a2/416x416.jpg?background=000000&cropX1=474&cropX2=1971&cropY1=435&cropY2=1933"
+  }
+ ],
+ "pt": [
+  {
+   "name": "Maria Fernanda Amorim & family",
+   "worth": 7.6,
+   "rank": 498,
+   "source": "Energy, investments",
+   "photo": ""
+  }
+ ],
+ "pl": [
+  {
+   "name": "Michal Solowow",
+   "worth": 5.9,
+   "rank": 712,
+   "source": "Investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6426ed3a2dc404c9e8217d97/416x416.jpg?background=000000&cropX1=0&cropX2=1784&cropY1=102&cropY2=1888"
+  },
+  {
+   "name": "Tomasz Biernacki",
+   "worth": 5.7,
+   "rank": 730,
+   "source": "Supermarkets",
+   "photo": "https://specials-images.forbesimg.com/imageserve/61a52212402ed8086d7a1ac9/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
+  },
+  {
+   "name": "Jerzy Starak",
+   "worth": 5.5,
+   "rank": 762,
+   "source": "Pharmaceuticals",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c717efe4bbe6f24567ae7f7/416x416.jpg?background=000000&cropX1=109&cropX2=977&cropY1=3&cropY2=872"
+  },
+  {
+   "name": "Zygmunt Solorz & family",
+   "worth": 2.6,
+   "rank": 1611,
+   "source": "TV broadcasting",
+   "photo": "//specials-images.forbesimg.com/imageserve/56cbd399e4b062f6b59a4865/416x416.jpg?background=000000&cropX1=0&cropX2=720&cropY1=3&cropY2=723"
+  },
+  {
+   "name": "Pawel Marchewka",
+   "worth": 2.2,
+   "rank": 1913,
+   "source": "Videogames",
+   "photo": ""
+  },
+  {
+   "name": "Dominika Kulczyk",
+   "worth": 2.1,
+   "rank": 1982,
+   "source": "Diversified",
+   "photo": "https://specials-images.forbesimg.com/imageserve/642b3599641e50b0dfdeb16e/416x416.jpg?background=000000&cropX1=729&cropX2=1209&cropY1=1132&cropY2=1612"
+  },
+  {
+   "name": "Zbigniew Juroszek & family",
+   "worth": 1.9,
+   "rank": 2177,
+   "source": "Real estate, gambling",
+   "photo": "https://specials-images.forbesimg.com/imageserve/606dd027c57d33c71827fbec/416x416.jpg?background=000000&cropX1=1216&cropX2=2021&cropY1=198&cropY2=1003"
+  },
+  {
+   "name": "Piotr Dabkowski",
+   "worth": 1.8,
+   "rank": 2274,
+   "source": "AI voice cloning",
+   "photo": ""
+  },
+  {
+   "name": "Sebastian Kulczyk",
+   "worth": 1.8,
+   "rank": 2274,
+   "source": "Diversified",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e770c39c7b02d000666d431/416x416.jpg?background=000000&cropX1=1829&cropX2=3974&cropY1=771&cropY2=2917"
+  },
+  {
+   "name": "Mati Staniszewski",
+   "worth": 1.8,
+   "rank": 2274,
+   "source": "AI voice cloning",
+   "photo": ""
+  },
+  {
+   "name": "Rafal Brzoska",
+   "worth": 1.1,
+   "rank": 3185,
+   "source": "parcel lockers",
+   "photo": ""
+  },
+  {
+   "name": "Dariusz Milek",
+   "worth": 1.1,
+   "rank": 3185,
+   "source": "real estate, retail",
+   "photo": ""
+  }
+ ],
+ "za": [
+  {
+   "name": "Johann Rupert & family",
+   "worth": 16.1,
+   "rank": 178,
+   "source": "Luxury goods",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77abf210380d0006fbc437/416x416.jpg?background=000000&cropX1=69&cropX2=901&cropY1=177&cropY2=1009"
+  },
+  {
+   "name": "Nicky Oppenheimer & family",
+   "worth": 10.6,
+   "rank": 304,
+   "source": "Diamonds",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6009d4608122193e45aeabc9/416x416.jpg?background=000000&cropX1=314&cropX2=2176&cropY1=1006&cropY2=2869"
+  },
+  {
+   "name": "Patrice Motsepe",
    "worth": 4.3,
    "rank": 984,
-   "source": "Diversified",
-   "photo": "https://specials-images.forbesimg.com/imageserve/61b1136780aff2711dd56fb4/416x416.jpg?background=000000&cropX1=489&cropX2=3226&cropY1=308&cropY2=3045"
+   "source": "Mining",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e77ad2cd8e1ae0007b73263/416x416.jpg?background=000000&cropX1=1014&cropX2=3703&cropY1=21&cropY2=2710"
   },
   {
-   "name": "Peter Sondakh",
+   "name": "Michiel Le Roux",
    "worth": 3.8,
    "rank": 1137,
-   "source": "Investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c09702ca7ea437059198481/416x416.jpg?background=000000&cropX1=40&cropX2=1486&cropY1=463&cropY2=1908"
+   "source": "Banking",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a80fc894bbe6f2652f543fb/416x416.jpg?background=000000&cropX1=87&cropX2=542&cropY1=0&cropY2=455"
   },
   {
-   "name": "Dewi Kam",
+   "name": "Koos Bekker",
    "worth": 3.6,
    "rank": 1189,
-   "source": "Coal",
+   "source": "Media, investments",
+   "photo": "https://specials-images.forbesimg.com/imageserve/600ae661a8213429e2ca1f4e/416x416.jpg?background=000000&cropX1=497&cropX2=1828&cropY1=0&cropY2=1332"
+  },
+  {
+   "name": "Jannie Mouton & family",
+   "worth": 2.7,
+   "rank": 1560,
+   "source": "financial services",
+   "photo": "//specials-images.forbesimg.com/imageserve/8ab9cfd81c126830ba99bde49a2fdc07/416x416.jpg?background=000000&cropX1=105&cropX2=636&cropY1=16&cropY2=548"
+  },
+  {
+   "name": "Christoffel Wiese",
+   "worth": 1.9,
+   "rank": 2177,
+   "source": "retail",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a80fb33a7ea431690133f0a/416x416.jpg?background=000000&cropX1=1537&cropX2=3611&cropY1=0&cropY2=2074"
+  },
+  {
+   "name": "Paul Van Zuydam",
+   "worth": 1.7,
+   "rank": 2386,
+   "source": "Le Creuset",
    "photo": ""
-  },
-  {
-   "name": "Martua Sitorus",
-   "worth": 3.6,
-   "rank": 1189,
-   "source": "Palm oil",
-   "photo": "//specials-images.forbesimg.com/imageserve/5834b29931358e698ada7d4b/416x416.jpg?background=000000&cropX1=50&cropX2=668&cropY1=53&cropY2=672"
-  },
-  {
-   "name": "Manoj Punjabi",
-   "worth": 3.3,
-   "rank": 1285,
-   "source": "Movies",
-   "photo": "https://specials-images.forbesimg.com/imageserve/6938a4bfaed1f54b69fb6547/416x416.jpg?background=000000&cropX1=433&cropX2=1691&cropY1=383&cropY2=1642"
   }
  ],
  "tr": [
@@ -3128,6 +3740,264 @@ export const COUNTRY_RICHEST: Record<string, RichPerson[]> = {
    "photo": "//specials-images.forbesimg.com/imageserve/5e77e1a8d8e1ae0007b7386e/416x416.jpg?background=000000&cropX1=1035&cropX2=2696&cropY1=135&cropY2=1797"
   }
  ],
+ "dk": [
+  {
+   "name": "Anders Holch Povlsen",
+   "worth": 16.9,
+   "rank": 171,
+   "source": "Fashion retail",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e75908fc7b02d000666c3be/416x416.jpg?background=000000&cropX1=329&cropX2=1870&cropY1=44&cropY2=1585"
+  },
+  {
+   "name": "Sofie Kirk Kristiansen",
+   "worth": 8.3,
+   "rank": 430,
+   "source": "Lego",
+   "photo": "https://specials-images.forbesimg.com/imageserve/5b968f964bbe6f30c1b16dd2/416x416.jpg?background=000000&cropX1=0&cropX2=416&cropY1=0&cropY2=416"
+  },
+  {
+   "name": "Thomas Kirk Kristiansen",
+   "worth": 8.3,
+   "rank": 430,
+   "source": "Lego",
+   "photo": "//specials-images.forbesimg.com/imageserve/5a8709334bbe6f2652f5bfdb/416x416.jpg?background=000000&cropX1=86&cropX2=713&cropY1=111&cropY2=737"
+  },
+  {
+   "name": "Agnete Kirk Thinggaard",
+   "worth": 8.3,
+   "rank": 430,
+   "source": "Lego",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e759038c7b02d000666c3bb/416x416.jpg?background=000000&cropX1=326&cropX2=548&cropY1=107&cropY2=329"
+  },
+  {
+   "name": "Kjeld Kirk Kristiansen",
+   "worth": 7.4,
+   "rank": 520,
+   "source": "Lego",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e75910010380d0006fba934/416x416.jpg?background=000000&cropX1=1367&cropX2=2999&cropY1=0&cropY2=1634"
+  },
+  {
+   "name": "Niels Peter Louis-Hansen",
+   "worth": 4.7,
+   "rank": 908,
+   "source": "Medical devices",
+   "photo": "//specials-images.forbesimg.com/imageserve/d0b9926c84cb83dc19638faf3e09ff04/416x416.jpg?background=000000&cropX1=2&cropX2=744&cropY1=11&cropY2=754"
+  },
+  {
+   "name": "Bent Jensen & Family",
+   "worth": 2.5,
+   "rank": 1676,
+   "source": "electric systems",
+   "photo": ""
+  },
+  {
+   "name": "Martin Moller Nielsen",
+   "worth": 1.3,
+   "rank": 2858,
+   "source": "Aircraft leasing",
+   "photo": "https://specials-images.forbesimg.com/imageserve/632b491b3265f4d9da44b124/416x416.jpg?background=000000&cropX1=18&cropX2=1000&cropY1=199&cropY2=1181"
+  }
+ ],
+ "at": [
+  {
+   "name": "Mark Mateschitz",
+   "worth": 45.8,
+   "rank": 43,
+   "source": "Red Bull",
+   "photo": "https://specials-images.forbesimg.com/imageserve/642b2ae09caa113a6ce1c15e/416x416.jpg?background=000000&cropX1=898&cropX2=3376&cropY1=239&cropY2=2714"
+  },
+  {
+   "name": "Johann Graf",
+   "worth": 11.0,
+   "rank": 293,
+   "source": "Gambling",
+   "photo": "//specials-images.forbesimg.com/imageserve/957d0594c392bd2f95bec45493d2be9c/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=97&cropY2=841"
+  },
+  {
+   "name": "Georg Stumpf",
+   "worth": 9.7,
+   "rank": 359,
+   "source": "Real estate, construction",
+   "photo": "https://specials-images.forbesimg.com/imageserve/624cbc33807cbaccbcea5453/416x416.jpg?background=000000&cropX1=568&cropX2=1380&cropY1=224&cropY2=1037"
+  },
+  {
+   "name": "Reinold Geiger",
+   "worth": 4.0,
+   "rank": 1074,
+   "source": "Beauty products",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e741c9807adf00006db9df9/416x416.jpg?background=000000&cropX1=287&cropX2=563&cropY1=98&cropY2=374"
+  },
+  {
+   "name": "Wolfgang Leitner",
+   "worth": 3.8,
+   "rank": 1137,
+   "source": "Engineering",
+   "photo": "https://specials-images.forbesimg.com/imageserve/603e8f5d4a2df75cef4fb25a/416x416.jpg?background=000000&cropX1=0&cropX2=800&cropY1=0&cropY2=800"
+  },
+  {
+   "name": "Toto Wolff",
+   "worth": 2.7,
+   "rank": 1560,
+   "source": "Sports",
+   "photo": "https://specials-images.forbesimg.com/imageserve/642c344503d1b87a1be1c15b/416x416.jpg?background=000000&cropX1=1035&cropX2=2344&cropY1=146&cropY2=1455"
+  },
+  {
+   "name": "Ulrich Mommert & family",
+   "worth": 1.7,
+   "rank": 2386,
+   "source": "Lighting",
+   "photo": ""
+  },
+  {
+   "name": "Michael Tojner",
+   "worth": 1.6,
+   "rank": 2481,
+   "source": "Batteries, investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5e8b669213f3c100062748e6/416x416.jpg?background=000000&cropX1=0&cropX2=4000&cropY1=720&cropY2=4723"
+  }
+ ],
+ "id": [
+  {
+   "name": "Prajogo Pangestu",
+   "worth": 28.6,
+   "rank": 84,
+   "source": "Petrochemicals, energy",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6b196c3a22a9d031aa3728cf/416x416.jpg?background=000000&cropX1=367&cropX2=1825&cropY1=259&cropY2=1717"
+  },
+  {
+   "name": "Low Tuck Kwong",
+   "worth": 20.2,
+   "rank": 131,
+   "source": "Coal",
+   "photo": "https://specials-images.forbesimg.com/imageserve/638e24ef7ed4f1a8cd55d457/416x416.jpg?background=000000&cropX1=0&cropX2=1080&cropY1=212&cropY2=1292"
+  },
+  {
+   "name": "R. Budi Hartono",
+   "worth": 19.6,
+   "rank": 139,
+   "source": "Banking, tobacco",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6b196b6ea3a2cb5d5fc07009/416x416.jpg?background=000000&cropX1=207&cropX2=737&cropY1=210&cropY2=740"
+  },
+  {
+   "name": "Michael Hartono",
+   "worth": 18.9,
+   "rank": 149,
+   "source": "Banking, tobacco",
+   "photo": "https://specials-images.forbesimg.com/imageserve/5c70b46c4bbe6f79c5473f84/416x416.jpg?background=000000&cropX1=286&cropX2=2548&cropY1=78&cropY2=2340"
+  },
+  {
+   "name": "Anthoni Salim",
+   "worth": 13.1,
+   "rank": 228,
+   "source": "Diversified",
+   "photo": ""
+  },
+  {
+   "name": "Tahir & family",
+   "worth": 10.6,
+   "rank": 304,
+   "source": "Diversified",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c70b5384bbe6f79c5473f96/416x416.jpg?background=000000&cropX1=247&cropX2=3585&cropY1=469&cropY2=3810"
+  },
+  {
+   "name": "Otto Toto Sugiri",
+   "worth": 9.4,
+   "rank": 370,
+   "source": "Data centers",
+   "photo": "https://specials-images.forbesimg.com/imageserve/61ae60d615d0f02296b90539/416x416.jpg?background=000000&cropX1=0&cropX2=1438&cropY1=265&cropY2=1704"
+  },
+  {
+   "name": "Sri Prakash Lohia",
+   "worth": 8.6,
+   "rank": 412,
+   "source": "Petrochemicals",
+   "photo": "https://specials-images.forbesimg.com/imageserve/656f85d85e83bdf14a2797cd/416x416.jpg?background=000000&cropX1=0&cropX2=647&cropY1=0&cropY2=647"
+  },
+  {
+   "name": "Marina Budiman",
+   "worth": 6.7,
+   "rank": 612,
+   "source": "Data centers",
+   "photo": "https://specials-images.forbesimg.com/imageserve/61ae5ff33e1e9250c36c19fd/416x416.jpg?background=000000&cropX1=214&cropX2=1767&cropY1=366&cropY2=1920"
+  },
+  {
+   "name": "Lim Hariyanto Wijaya Sarwono",
+   "worth": 6.4,
+   "rank": 653,
+   "source": "Palm oil, nickel mining",
+   "photo": "https://specials-images.forbesimg.com/imageserve/1d675e162263166f77c91af6452294de/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=37&cropY2=781"
+  },
+  {
+   "name": "Agoes Projosasmito",
+   "worth": 5.9,
+   "rank": 712,
+   "source": "Mining, investment",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6938a44ea6c61fb34d70e8d0/416x416.jpg?background=000000&cropX1=106&cropX2=1102&cropY1=24&cropY2=1020"
+  },
+  {
+   "name": "Haryanto Tjiptodihardjo",
+   "worth": 5.0,
+   "rank": 852,
+   "source": "Manufacturing",
+   "photo": "https://specials-images.forbesimg.com/imageserve/638e27dc70b0a050c9570670/416x416.jpg?background=000000&cropX1=150&cropX2=968&cropY1=17&cropY2=835"
+  },
+  {
+   "name": "Chairul Tanjung",
+   "worth": 4.9,
+   "rank": 869,
+   "source": "Diversified",
+   "photo": "https://specials-images.forbesimg.com/imageserve/656f867568dbeddfe3ae0624/416x416.jpg?background=000000&cropX1=210&cropX2=1019&cropY1=242&cropY2=1052"
+  },
+  {
+   "name": "Theodore Rachmat",
+   "worth": 4.5,
+   "rank": 954,
+   "source": "Diversified",
+   "photo": "https://specials-images.forbesimg.com/imageserve/61b1119cf67a29909ad56fb4/416x416.jpg?background=000000&cropX1=68&cropX2=2155&cropY1=41&cropY2=2129"
+  },
+  {
+   "name": "Han Arming Hanafia",
+   "worth": 4.4,
+   "rank": 972,
+   "source": "Data centers",
+   "photo": ""
+  },
+  {
+   "name": "Sukanto Tanoto",
+   "worth": 4.3,
+   "rank": 984,
+   "source": "Diversified",
+   "photo": "https://specials-images.forbesimg.com/imageserve/61b1136780aff2711dd56fb4/416x416.jpg?background=000000&cropX1=489&cropX2=3226&cropY1=308&cropY2=3045"
+  },
+  {
+   "name": "Peter Sondakh",
+   "worth": 3.8,
+   "rank": 1137,
+   "source": "Investments",
+   "photo": "//specials-images.forbesimg.com/imageserve/5c09702ca7ea437059198481/416x416.jpg?background=000000&cropX1=40&cropX2=1486&cropY1=463&cropY2=1908"
+  },
+  {
+   "name": "Dewi Kam",
+   "worth": 3.6,
+   "rank": 1189,
+   "source": "Coal",
+   "photo": ""
+  },
+  {
+   "name": "Martua Sitorus",
+   "worth": 3.6,
+   "rank": 1189,
+   "source": "Palm oil",
+   "photo": "//specials-images.forbesimg.com/imageserve/5834b29931358e698ada7d4b/416x416.jpg?background=000000&cropX1=50&cropX2=668&cropY1=53&cropY2=672"
+  },
+  {
+   "name": "Manoj Punjabi",
+   "worth": 3.3,
+   "rank": 1285,
+   "source": "Movies",
+   "photo": "https://specials-images.forbesimg.com/imageserve/6938a4bfaed1f54b69fb6547/416x416.jpg?background=000000&cropX1=433&cropX2=1691&cropY1=383&cropY2=1642"
+  }
+ ],
  "th": [
   {
    "name": "Dhanin Chearavanont",
@@ -3268,148 +4138,6 @@ export const COUNTRY_RICHEST: Record<string, RichPerson[]> = {
    "rank": 3185,
    "source": "Coffee, shipping",
    "photo": "https://specials-images.forbesimg.com/imageserve/64a6ea43ad19f93be68aa488/416x416.jpg?background=000000&cropX1=380&cropX2=1799&cropY1=380&cropY2=1800"
-  }
- ],
- "mx": [
-  {
-   "name": "Carlos Slim Helu & family",
-   "worth": 125.0,
-   "rank": 16,
-   "source": "Telecom",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c76ba144bbe6f24ad99c613/416x416.jpg?background=000000&cropX1=0&cropX2=3005&cropY1=389&cropY2=3395"
-  },
-  {
-   "name": "Germán Larrea Mota Velasco & family",
-   "worth": 67.1,
-   "rank": 30,
-   "source": "Mining",
-   "photo": "//specials-images.forbesimg.com/imageserve/597a47174bbe6f3eb800b6b8/416x416.jpg?background=000000&cropX1=1901&cropX2=3603&cropY1=368&cropY2=2069"
-  },
-  {
-   "name": "Alejandro Baillères Gual & family",
-   "worth": 19.5,
-   "rank": 140,
-   "source": "Diversified",
-   "photo": "https://specials-images.forbesimg.com/imageserve/62443652a45fa465e7b19281/416x416.jpg?background=000000&cropX1=1765&cropX2=2862&cropY1=434&cropY2=1530"
-  },
-  {
-   "name": "Maria Asuncion Aramburuzabala & family",
-   "worth": 9.3,
-   "rank": 372,
-   "source": "Beer, investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e76f7b2d8e1ae0007b727e2/416x416.jpg?background=000000&cropX1=1710&cropX2=3155&cropY1=282&cropY2=1726"
-  },
-  {
-   "name": "Carlos Hank Rhon & family",
-   "worth": 4.6,
-   "rank": 934,
-   "source": "Banking",
-   "photo": "//specials-images.forbesimg.com/imageserve/5a7fcbf031358e4955ad2203/416x416.jpg?background=000000&cropX1=221&cropX2=1028&cropY1=88&cropY2=895"
-  },
-  {
-   "name": "Fernando Chico Pardo",
-   "worth": 3.8,
-   "rank": 1137,
-   "source": "Airport management",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c7850314bbe6f0583123c77/416x416.jpg?background=000000&cropX1=154&cropX2=858&cropY1=16&cropY2=720"
-  },
-  {
-   "name": "Ricardo Salinas Pliego & family",
-   "worth": 3.7,
-   "rank": 1163,
-   "source": "Retail, media",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e76f7eed8e1ae0007b727e6/416x416.jpg?background=000000&cropX1=704&cropX2=1950&cropY1=125&cropY2=1371"
-  },
-  {
-   "name": "Antonio Del Valle Ruiz & family",
-   "worth": 3.6,
-   "rank": 1189,
-   "source": "Chemicals",
-   "photo": "//specials-images.forbesimg.com/imageserve/5a7fca614bbe6f2652f53674/416x416.jpg?background=000000&cropX1=364&cropX2=2631&cropY1=4&cropY2=2272"
-  },
-  {
-   "name": "Rufino Vigil Gonzalez",
-   "worth": 3.1,
-   "rank": 1376,
-   "source": "Steel",
-   "photo": "//specials-images.forbesimg.com/imageserve/442e1e3ce8c058cb0c8d31e6555c38df/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=110&cropY2=854"
-  },
-  {
-   "name": "David Peñaloza Alanís",
-   "worth": 2.7,
-   "rank": 1560,
-   "source": "Toll roads",
-   "photo": ""
-  },
-  {
-   "name": "Enrique Coppel Luken",
-   "worth": 2.4,
-   "rank": 1755,
-   "source": "Diversified",
-   "photo": ""
-  },
-  {
-   "name": "Cynthia Helena Grossman Fleishman",
-   "worth": 2.2,
-   "rank": 1913,
-   "source": "Arca Continental",
-   "photo": ""
-  },
-  {
-   "name": "Manuel Arango Arias",
-   "worth": 2.1,
-   "rank": 1982,
-   "source": "Walmart Mexico",
-   "photo": ""
-  },
-  {
-   "name": "Roberto Hernandez Ramirez",
-   "worth": 2.1,
-   "rank": 1982,
-   "source": "Banking, investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e76f83c10380d0006fbb96f/416x416.jpg?background=000000&cropX1=495&cropX2=1411&cropY1=178&cropY2=1093"
-  },
-  {
-   "name": "Juan Domingo Beckmann Legorreta & family",
-   "worth": 2.0,
-   "rank": 2052,
-   "source": "Tequila",
-   "photo": "https://specials-images.forbesimg.com/imageserve/624439ba862ca3a399859094/416x416.jpg?background=000000&cropX1=651&cropX2=1461&cropY1=111&cropY2=921"
-  },
-  {
-   "name": "Rubén Coppel Luken",
-   "worth": 1.9,
-   "rank": 2177,
-   "source": "Diversified",
-   "photo": ""
-  },
-  {
-   "name": "Alberto Coppel Luken",
-   "worth": 1.8,
-   "rank": 2274,
-   "source": "Diversified",
-   "photo": ""
-  },
-  {
-   "name": "José Coppel Luken",
-   "worth": 1.8,
-   "rank": 2274,
-   "source": "Diversified",
-   "photo": ""
-  },
-  {
-   "name": "Agustín Coppel Luken",
-   "worth": 1.6,
-   "rank": 2481,
-   "source": "Diversified",
-   "photo": "https://specials-images.forbesimg.com/imageserve/661d649009c7f89309117c9d/416x416.jpg?background=000000&cropX1=468&cropX2=1145&cropY1=13&cropY2=690"
-  },
-  {
-   "name": "Fernando Espinosa Abdalá",
-   "worth": 1.6,
-   "rank": 2481,
-   "source": "Pharmaceuticals",
-   "photo": ""
   }
  ],
  "my": [
@@ -3929,185 +4657,6 @@ export const COUNTRY_RICHEST: Record<string, RichPerson[]> = {
    "rank": 3332,
    "source": "Digital entertainment, ports, education",
    "photo": "https://specials-images.forbesimg.com/imageserve/6a70adedb057160b42dc486d/416x416.jpg?background=000000&cropX1=429&cropX2=851&cropY1=425&cropY2=847"
-  }
- ],
- "sa": [
-  {
-   "name": "Prince Alwaleed Bin Talal Alsaud",
-   "worth": 19.9,
-   "rank": 135,
-   "source": "investments",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e779508d8e1ae0007b72f3e/416x416.jpg?background=000000&cropX1=950&cropX2=4271&cropY1=14&cropY2=3334"
-  },
-  {
-   "name": "Sulaiman Al Habib",
-   "worth": 10.2,
-   "rank": 323,
-   "source": "Hospital group",
-   "photo": ""
-  },
-  {
-   "name": "Abdullah bin Sulaiman Al Rajhi",
-   "worth": 2.6,
-   "rank": 1611,
-   "source": "Banking",
-   "photo": ""
-  },
-  {
-   "name": "Emad Al Muhaidib",
-   "worth": 2.5,
-   "rank": 1676,
-   "source": "Diversified",
-   "photo": ""
-  },
-  {
-   "name": "Essam Al Muhaidib",
-   "worth": 2.3,
-   "rank": 1834,
-   "source": "Diversified",
-   "photo": ""
-  },
-  {
-   "name": "Sulaiman Al Muhaidib",
-   "worth": 2.3,
-   "rank": 1834,
-   "source": "Diversified",
-   "photo": ""
-  },
-  {
-   "name": "Abdullah Al Othaim",
-   "worth": 2.2,
-   "rank": 1913,
-   "source": "Grocery stores, malls",
-   "photo": "https://specials-images.forbesimg.com/imageserve/67eebd8a282bc5a5c4376022/416x416.jpg?background=000000&cropX1=5&cropX2=1408&cropY1=39&cropY2=1442"
-  },
-  {
-   "name": "Ibrahim Al Muhaidib",
-   "worth": 2.1,
-   "rank": 1982,
-   "source": "Real estate, investments",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69b093f1365b72fddb662ffc/416x416.jpg?background=000000&cropX1=0&cropX2=889&cropY1=135&cropY2=1024"
-  },
-  {
-   "name": "Abdullah Amer Al Nahdi",
-   "worth": 2.0,
-   "rank": 2052,
-   "source": "Pharmacies",
-   "photo": ""
-  },
-  {
-   "name": "Mohammad Abunayyan",
-   "worth": 1.6,
-   "rank": 2481,
-   "source": "Diversified",
-   "photo": "https://specials-images.forbesimg.com/imageserve/67e459c39da6d4016563b5ad/416x416.jpg?background=000000&cropX1=1371&cropX2=2297&cropY1=188&cropY2=1113"
-  },
-  {
-   "name": "Yousuf Mohammad Jamjoom",
-   "worth": 1.4,
-   "rank": 2712,
-   "source": "Pharmaceuticals",
-   "photo": ""
-  },
-  {
-   "name": "Ajlan bin Abdulaziz Al-Ajlan",
-   "worth": 1.3,
-   "rank": 2858,
-   "source": "Real estate, investments",
-   "photo": "https://specials-images.forbesimg.com/imageserve/69b092f00eac90eae22b92ba/416x416.jpg?background=000000&cropX1=0&cropX2=992&cropY1=53&cropY2=1045"
-  }
- ],
- "nl": [
-  {
-   "name": "Jean-Louis van der Velde",
-   "worth": 38.0,
-   "rank": 53,
-   "source": "Cryptocurrency",
-   "photo": ""
-  },
-  {
-   "name": "Charlene de Carvalho-Heineken & family",
-   "worth": 17.9,
-   "rank": 160,
-   "source": "Heineken",
-   "photo": "//specials-images.forbesimg.com/imageserve/5e76fd5fd8e1ae0007b72836/416x416.jpg?background=000000&cropX1=40&cropX2=1122&cropY1=61&cropY2=1144"
-  },
-  {
-   "name": "Remon Vos",
-   "worth": 7.4,
-   "rank": 520,
-   "source": "Logistics real estate",
-   "photo": "https://specials-images.forbesimg.com/imageserve/67e43944de34e39d60cba3d9/416x416.jpg?background=000000&cropX1=144&cropX2=933&cropY1=2&cropY2=791"
-  },
-  {
-   "name": "Kommer Damen",
-   "worth": 4.0,
-   "rank": 1074,
-   "source": "Shipbuilding",
-   "photo": "//specials-images.forbesimg.com/imageserve/58a241e3a7ea431f321972d9/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=356&cropY2=1100"
-  },
-  {
-   "name": "Arnout Schuijff",
-   "worth": 2.5,
-   "rank": 1676,
-   "source": "Payments software",
-   "photo": ""
-  },
-  {
-   "name": "John de Mol",
-   "worth": 2.4,
-   "rank": 1755,
-   "source": "TV programs",
-   "photo": "//specials-images.forbesimg.com/imageserve/58a241814bbe6f0e5586b932/416x416.jpg?background=000000&cropX1=0&cropX2=744&cropY1=327&cropY2=1071"
-  },
-  {
-   "name": "Lesley Bamberger",
-   "worth": 1.9,
-   "rank": 2177,
-   "source": "Real estate",
-   "photo": "//specials-images.forbesimg.com/imageserve/58a380994bbe6f0e5586cf65/416x416.jpg?background=000000&cropX1=129&cropX2=712&cropY1=135&cropY2=718"
-  },
-  {
-   "name": "Joop van den Ende",
-   "worth": 1.9,
-   "rank": 2177,
-   "source": "TV shows",
-   "photo": ""
-  },
-  {
-   "name": "Pieter van der Does",
-   "worth": 1.8,
-   "rank": 2274,
-   "source": "Payments software",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c7156744bbe6f79c54746ce/416x416.jpg?background=000000&cropX1=494&cropX2=2752&cropY1=77&cropY2=2333"
-  },
-  {
-   "name": "Rolly van Rappard",
-   "worth": 1.6,
-   "rank": 2481,
-   "source": "Private Equity",
-   "photo": ""
-  },
-  {
-   "name": "Adriaan Mol",
-   "worth": 1.4,
-   "rank": 2712,
-   "source": "Fintech",
-   "photo": ""
-  },
-  {
-   "name": "Martin Lavoo",
-   "worth": 1.3,
-   "rank": 2858,
-   "source": "Paints",
-   "photo": ""
-  },
-  {
-   "name": "Steven Schuurman",
-   "worth": 1.2,
-   "rank": 3017,
-   "source": "software",
-   "photo": "//specials-images.forbesimg.com/imageserve/5c71560e31358e35dd26f1da/416x416.jpg?background=000000&cropX1=931&cropX2=3320&cropY1=246&cropY2=2633"
   }
  ]
 };

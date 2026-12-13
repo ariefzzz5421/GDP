@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Banknote, Castle, Coins, Crown, Diamond, Gem, Landmark, Orbit, Rocket, Sparkles, Vault, Wallet } from "lucide-react";
-import { BEYOND, VERIFIED_RELIGION, WEALTH_LADDER, WEALTH_TIERS } from "@/lib/data/networth";
+import { Banknote, Castle, Coins, Cross, Crown, Diamond, Flower2, Gem, Landmark, MoonStar, Orbit, Rocket, Sparkles, Star, Vault, Wallet } from "lucide-react";
+import { BEYOND, VERIFIED_RELIGION, WEALTH_LADDER, WEALTH_TIERS, type ReligionGroup } from "@/lib/data/networth";
 import { WORLD_POPULATION_2026 } from "@/lib/data/platforms";
 import { COUNTRY_RICHEST } from "@/lib/data/country-richest";
 
@@ -16,12 +16,19 @@ const TIER_ICONS: Record<string, typeof Wallet> = {
 };
 const LADDER_ICONS = [Wallet, Coins, Gem, Landmark, Crown, Castle, Rocket, Orbit];
 const BEYOND_ICONS = [Rocket, Sparkles, Orbit];
+const FAITH_FILTERS: { id: ReligionGroup; icon: typeof Star }[] = [
+  { id: "Jews", icon: Star },
+  { id: "Islam", icon: MoonStar },
+  { id: "Christian", icon: Cross },
+  { id: "Hinduism", icon: Flower2 },
+];
 
 export default function NetworthExplorer() {
   const [tierId, setTierId] = useState(WEALTH_TIERS[0].id);
   const [showAll, setShowAll] = useState(false);
   const [odds, setOdds] = useState<number | null>(null);
   const [openCountry, setOpenCountry] = useState<string | null>(null);
+  const [faith, setFaith] = useState<ReligionGroup>("Jews");
   const tier = WEALTH_TIERS.find((t) => t.id === tierId) ?? WEALTH_TIERS[0];
   const max = tier.countries[0]?.count ?? 1;
 
@@ -35,7 +42,7 @@ export default function NetworthExplorer() {
             role="tab"
             aria-selected={t.id === tierId}
             className={t.id === tierId ? "is-active" : ""}
-            onClick={() => { setTierId(t.id); setShowAll(false); }}
+            onClick={() => { setTierId(t.id); setShowAll(false); setOpenCountry(null); }}
           >
             <strong>
               {(() => { const Icon = TIER_ICONS[t.id] ?? Banknote; return <Icon size={20} aria-hidden="true" />; })()}
@@ -93,10 +100,11 @@ export default function NetworthExplorer() {
         </p>
       </div>
 
+      <p className="networth-note">Tap any country to see its top 20 richest people — photo and net worth (Forbes 2026).</p>
       <ol className="networth-rows">
         {(showAll ? tier.countries : tier.countries.slice(0, 10)).map((c, i) => {
           const share = (c.count / (tier.shareBase ?? tier.globalCount)) * 100;
-          const people = tier.id === "billionaire" ? COUNTRY_RICHEST[c.iso2] : undefined;
+          const people = COUNTRY_RICHEST[c.iso2];
           const open = openCountry === c.iso2 && !!people;
           return (
             <li key={c.name} className={open ? "networth-row-open" : ""}>
@@ -123,6 +131,13 @@ export default function NetworthExplorer() {
               {open && people && (
                 <div className="networth-people">
                   <p className="networth-people-head">Top {people.length} richest · {c.name} · Forbes 2026</p>
+                  {tier.id !== "billionaire" && (
+                    <p className="networth-people-note">
+                      Richest people in {c.name} by net worth — every one sits far
+                      above the {tier.name} threshold ({tier.threshold}). The{" "}
+                      {tier.name} count above uses {tier.source}&apos;s own definition.
+                    </p>
+                  )}
                   <ol>
                     {people.map((person, j) => (
                       <li key={person.name}>
@@ -205,41 +220,39 @@ export default function NetworthExplorer() {
             India 56% — inheritance weighs heaviest where fortunes are oldest.</p>
           </article>
         </div>
-        <p className="networth-note">
-          By religion: no primary publisher (Forbes, Hurun, UBS, Altrata)
-          breaks the world&apos;s billionaires down by faith — their tables split
-          by country, industry, age and wealth source only. Any religion
-          ranking circulating online is an unofficial estimate, so this page
-          does not publish one as data. What can be shown honestly is
-          individual, publicly verified cases:
-        </p>
+        <h3 className="networth-faith-title">Billionaires by religion</h3>
+        <div className="networth-faith-filters" role="tablist" aria-label="Religion filter">
+          {FAITH_FILTERS.map((f) => { const Icon = f.icon; return (
+            <button key={f.id} type="button" role="tab" aria-selected={faith === f.id}
+              className={faith === f.id ? "is-active" : ""} onClick={() => setFaith(f.id)}>
+              <Icon size={17} aria-hidden="true" /> {f.id}
+              <span>{VERIFIED_RELIGION.filter((r) => r.group === f.id).length}</span>
+            </button> ); })}
+        </div>
         <ul className="networth-religion">
-          {VERIFIED_RELIGION.map((r) => (
+          {VERIFIED_RELIGION.filter((r) => r.group === faith).map((r) => (
             <li key={r.name}>
-              <span className="networth-country">
-                {r.photo ? (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img className="networth-avatar" src={r.photo} alt={r.name} width={40} height={40} loading="lazy" />
-                ) : (
-                  <span className="networth-avatar networth-avatar--mono" aria-hidden="true">{r.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
-                )}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/flags/${r.iso2}.svg`} alt="" width={24} height={18} loading="lazy" />
-                {r.name}
+              {r.photo ? (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img className="networth-avatar" src={r.photo} alt={r.name} width={44} height={44} loading="lazy" />
+              ) : (
+                <span className="networth-avatar networth-avatar--mono" aria-hidden="true">{r.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
+              )}
+              <span className="networth-religion-main">
+                <span className="networth-country">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/flags/${r.iso2}.svg`} alt="" width={24} height={18} loading="lazy" />
+                  {r.name}
+                </span>
+                <span className="networth-religion-basis">
+                  {r.country} · {r.basis}{" "}
+                  <a href={r.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>
+                </span>
               </span>
-              <span className="networth-religion-faith">{r.religion}</span>
-              <span className="networth-religion-basis">
-                {r.country} · {r.basis}{" "}
-                <a href={r.sourceUrl} target="_blank" rel="noreferrer">Source ↗</a>
-              </span>
+              <strong className="networth-religion-worth">{r.worth !== null ? `US$${r.worth.toFixed(r.worth < 10 ? 2 : 1)}B` : "—"}</strong>
             </li>
           ))}
         </ul>
-        <p className="networth-note">
-          Verified = self-description or reliable biographical reporting.
-          Religion is never inferred from ethnicity, surname or nationality,
-          and this list is illustrative, not complete.
-        </p>
       </section>
       {odds !== null && (() => {
         const l = WEALTH_LADDER[odds];

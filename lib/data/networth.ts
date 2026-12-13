@@ -215,16 +215,258 @@ export const WEALTH_LADDER = [
   { name: "Trillionaire", minimum: "US$1 trillion", count: "1" },
 ];
 
-/** Billionaires whose religion is publicly verified — self-description or
- *  reliable biographical reporting only. Not a ranking, not complete:
- *  no primary publisher breaks billionaires down by faith. */
-export const VERIFIED_RELIGION = [
-  { name: "Aliko Dangote", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Al_Shabani_at_the_acquisition_of_Dangote_Cement_by_ICD_in_2014_%28cropped%29.jpg/330px-Al_Shabani_at_the_acquisition_of_Dangote_Cement_by_ICD_in_2014_%28cropped%29.jpg", country: "Nigeria", iso2: "ng", religion: "Islam", basis: "Practicing Muslim (Britannica)", sourceUrl: "https://www.britannica.com/biography/Aliko-Dangote" },
-  { name: "Azim Premji", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Azim_H._Premji_World_Economic_Forum_2013.jpg/330px-Azim_H._Premji_World_Economic_Forum_2013.jpg", country: "India", iso2: "in", religion: "Islam (Shia Nizari Ismaili)", basis: "Born into a Khoja Ismaili Muslim family; listed in The 500 Most Influential Muslims", sourceUrl: "https://en.wikipedia.org/wiki/Azim_Premji" },
-  { name: "Mukesh Ambani", photo: "https://upload.wikimedia.org/wikipedia/commons/6/69/Mukesh_Ambani.jpg", country: "India", iso2: "in", religion: "Hinduism", basis: "Gujarati Hindu family; documented temple worship and pilgrimage", sourceUrl: "https://www.ebsco.com/research-starters/biography/mukesh-ambani/" },
-  { name: "Li Ka-shing", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Li_Ka_Shing.jpg/330px-Li_Ka_Shing.jpg", country: "Hong Kong", iso2: "hk", religion: "Buddhism", basis: "Follower of Buddhism; funded Tsz Shan Monastery", sourceUrl: "https://en.wikipedia.org/wiki/Li_Ka-Shing" },
-  { name: "Michael Bloomberg", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Michael_Bloomberg_by_Gage_Skidmore.jpg/330px-Michael_Bloomberg_by_Gage_Skidmore.jpg", country: "United States", iso2: "us", religion: "Judaism", basis: "\u201cI believe in Judaism, I was raised a Jew\u201d (CFR profile)", sourceUrl: "https://www.cfr.org/articles/meet-michael-bloomberg-democratic-presidential-candidate" },
-  { name: "Miriam Adelson", photo: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Miriam_Adelson_2023.jpg/330px-Miriam_Adelson_2023.jpg", country: "Israel / United States", iso2: "il", religion: "Judaism", basis: "Describes herself as a proud Jew, traditional in observance", sourceUrl: "https://www.hadassahmagazine.org/2014/10/22/miriam-adelson/" },
-  { name: "David Green", country: "United States", iso2: "us", religion: "Christianity (Evangelical)", basis: "Hobby Lobby founder; business run on biblical principles, Museum of the Bible funder", sourceUrl: "https://religionnews.com/2026/08/11/the-hobby-lobby-billionaires-and-the-dangers-of-faith-backed-by-vast-wealth/" },
-  { name: "Nassef Sawiris", country: "Egypt", iso2: "eg", religion: "Christianity (Coptic)", basis: "Born into a Coptic Christian family", sourceUrl: "https://en.wikipedia.org/wiki/Nassef_Sawiris" },
+/** Billionaires by religion — publicly verified cases only (self-description
+ *  or reliable biographical reporting). Worth/photo: Forbes 2026 where listed. */
+export type ReligionGroup = "Jews" | "Islam" | "Christian" | "Hinduism";
+export const VERIFIED_RELIGION: { group: ReligionGroup; name: string; photo: string; country: string; iso2: string; worth: number | null; basis: string; sourceUrl: string }[] = [
+ {
+  "group": "Jews",
+  "name": "Larry Page",
+  "photo": "//specials-images.forbesimg.com/imageserve/5c76bcaaa7ea43100043c836/416x416.jpg?background=000000&cropX1=227&cropX2=2022&cropY1=22&cropY2=1817",
+  "country": "United States",
+  "iso2": "us",
+  "worth": 257.0,
+  "basis": "Jewish mother; secular household",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Larry_Page"
+ },
+ {
+  "group": "Jews",
+  "name": "Sergey Brin",
+  "photo": "//specials-images.forbesimg.com/imageserve/5c7d7c254bbe6f78090d831f/416x416.jpg?background=000000&cropX1=475&cropX2=2887&cropY1=168&cropY2=2582",
+  "country": "United States",
+  "iso2": "us",
+  "worth": 237.0,
+  "basis": "Born to a Russian Jewish family",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Sergey_Brin"
+ },
+ {
+  "group": "Jews",
+  "name": "Mark Zuckerberg",
+  "photo": "//specials-images.forbesimg.com/imageserve/5c76b7d331358e35dd2773a9/416x416.jpg?background=000000&cropX1=0&cropX2=4401&cropY1=0&cropY2=4401",
+  "country": "United States",
+  "iso2": "us",
+  "worth": 222.0,
+  "basis": "Raised Reform Jewish; bar mitzvah at 13",
+  "sourceUrl": "https://www.ncregister.com/blog/facebooks-mark-zuckerberg-now-thinks-religion-is-very-important"
+ },
+ {
+  "group": "Jews",
+  "name": "Larry Ellison",
+  "photo": "//specials-images.forbesimg.com/imageserve/5e8b62cfc095010007bffea0/416x416.jpg?background=000000&cropX1=0&cropX2=4529&cropY1=652&cropY2=5184",
+  "country": "United States",
+  "iso2": "us",
+  "worth": 190.0,
+  "basis": "Jewish mother; raised in a Reform Jewish home",
+  "sourceUrl": "https://www.ebsco.com/research-starters/biography/larry-ellison/"
+ },
+ {
+  "group": "Jews",
+  "name": "Michael Bloomberg",
+  "photo": "//specials-images.forbesimg.com/imageserve/5c76b4104bbe6f24ad99c35d/416x416.jpg?background=000000&cropX1=165&cropX2=5613&cropY1=321&cropY2=5769",
+  "country": "United States",
+  "iso2": "us",
+  "worth": 109.0,
+  "basis": "“I believe in Judaism, I was raised a Jew” (CFR)",
+  "sourceUrl": "https://www.cfr.org/articles/meet-michael-bloomberg-democratic-presidential-candidate"
+ },
+ {
+  "group": "Jews",
+  "name": "Miriam Adelson",
+  "photo": "https://specials-images.forbesimg.com/imageserve/6488d2e2af4e79d11875c367/416x416.jpg?background=000000&cropX1=741&cropX2=1624&cropY1=351&cropY2=1233",
+  "country": "Israel",
+  "iso2": "il",
+  "worth": 37.5,
+  "basis": "Describes herself as a proud Jew, traditional in observance",
+  "sourceUrl": "https://www.hadassahmagazine.org/2014/10/22/miriam-adelson/"
+ },
+ {
+  "group": "Jews",
+  "name": "Bill Ackman",
+  "photo": "//specials-images.forbesimg.com/imageserve/5e88e40d9d77ca0007ba9dcd/416x416.jpg?background=000000&cropX1=1451&cropX2=3824&cropY1=404&cropY2=2775",
+  "country": "United States",
+  "iso2": "us",
+  "worth": 9.1,
+  "basis": "Raised in a Jewish family",
+  "sourceUrl": "https://www.thecityceleb.com/biography/entrepreneur/bill-ackman-biography-net-worth-wife-age-books-children-religion-portfolio-height/"
+ },
+ {
+  "group": "Islam",
+  "name": "Aliko Dangote",
+  "photo": "https://specials-images.forbesimg.com/imageserve/5c33a1554bbe6f7020fb2fd2/416x416.jpg?background=000000&cropX1=865&cropX2=2774&cropY1=206&cropY2=2115",
+  "country": "Nigeria",
+  "iso2": "ng",
+  "worth": 28.5,
+  "basis": "Practicing Muslim (Britannica)",
+  "sourceUrl": "https://www.britannica.com/biography/Aliko-Dangote"
+ },
+ {
+  "group": "Islam",
+  "name": "Prince Alwaleed bin Talal",
+  "photo": "//specials-images.forbesimg.com/imageserve/5e779508d8e1ae0007b72f3e/416x416.jpg?background=000000&cropX1=950&cropX2=4271&cropY1=14&cropY2=3334",
+  "country": "Saudi Arabia",
+  "iso2": "sa",
+  "worth": 19.9,
+  "basis": "Muslim entrepreneur (public reporting)",
+  "sourceUrl": "https://www.halaltimes.com/top-10-muslim-entrepreneurs-in-the-world-inspiring-success-stories/"
+ },
+ {
+  "group": "Islam",
+  "name": "Shahid Khan",
+  "photo": "https://specials-images.forbesimg.com/imageserve/6aabfc3c2225a67ec9023537/416x416.jpg?background=000000&cropX1=857&cropX2=3153&cropY1=143&cropY2=2437",
+  "country": "United States",
+  "iso2": "us",
+  "worth": 15.0,
+  "basis": "Born to a Punjabi Muslim family; cultural Muslim",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Shahid_Khan"
+ },
+ {
+  "group": "Islam",
+  "name": "Hamdi Ulukaya",
+  "photo": "//specials-images.forbesimg.com/imageserve/5e77e12210380d0006fbc828/416x416.jpg?background=000000&cropX1=303&cropX2=2947&cropY1=23&cropY2=2667",
+  "country": "Turkey",
+  "iso2": "tr",
+  "worth": 13.5,
+  "basis": "Muslim entrepreneur (public reporting)",
+  "sourceUrl": "https://www.halaltimes.com/top-10-muslim-entrepreneurs-in-the-world-inspiring-success-stories/"
+ },
+ {
+  "group": "Islam",
+  "name": "Azim Premji",
+  "photo": "https://specials-images.forbesimg.com/imageserve/67047aef73a93397265261ff/416x416.jpg?background=000000&cropX1=202&cropX2=3328&cropY1=10&cropY2=3134",
+  "country": "India",
+  "iso2": "in",
+  "worth": 8.7,
+  "basis": "Khoja Ismaili Muslim family; The 500 Most Influential Muslims",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Azim_Premji"
+ },
+ {
+  "group": "Islam",
+  "name": "Syed Mokhtar Albukhary",
+  "photo": "//specials-images.forbesimg.com/imageserve/5e5fd978e1e617000758d5f3/416x416.jpg?background=000000&cropX1=304&cropX2=1210&cropY1=208&cropY2=1114",
+  "country": "Malaysia",
+  "iso2": "my",
+  "worth": 3.7,
+  "basis": "Albukhary Foundation founded on Islamic values",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Syed_Mokhtar_Albukhary"
+ },
+ {
+  "group": "Christian",
+  "name": "Bernard Arnault",
+  "photo": "//specials-images.forbesimg.com/imageserve/5dc05518ca425400079c659f/416x416.jpg?background=000000&cropX1=0&cropX2=4000&cropY1=1209&cropY2=5212",
+  "country": "France",
+  "iso2": "fr",
+  "worth": 171.0,
+  "basis": "Roman Catholic",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Bernard_Arnault"
+ },
+ {
+  "group": "Christian",
+  "name": "Amancio Ortega",
+  "photo": "//specials-images.forbesimg.com/imageserve/5c76b94131358e35dd27748e/416x416.jpg?background=000000&cropX1=179&cropX2=2232&cropY1=216&cropY2=2269",
+  "country": "Spain",
+  "iso2": "es",
+  "worth": 148.0,
+  "basis": "Roman Catholic",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Amancio_Ortega"
+ },
+ {
+  "group": "Christian",
+  "name": "Carlos Slim",
+  "photo": "//specials-images.forbesimg.com/imageserve/5c76ba144bbe6f24ad99c613/416x416.jpg?background=000000&cropX1=0&cropX2=3005&cropY1=389&cropY2=3395",
+  "country": "Mexico",
+  "iso2": "mx",
+  "worth": 125.0,
+  "basis": "Born to Lebanese Maronite Catholic parents",
+  "sourceUrl": "https://aztecreports.com/carlos-slim-helu-mexicos-richest-tycoon-is-a-study-in-business-acumen/1044/"
+ },
+ {
+  "group": "Christian",
+  "name": "Peter Thiel",
+  "photo": "//specials-images.forbesimg.com/imageserve/5a836fff31358e4955ad6549/416x416.jpg?background=000000&cropX1=234&cropX2=790&cropY1=7&cropY2=563",
+  "country": "United States",
+  "iso2": "us",
+  "worth": 28.4,
+  "basis": "Self-described Christian (heterodox Protestant)",
+  "sourceUrl": "https://whatreligionisinfo.com/peter-thiel-religion/"
+ },
+ {
+  "group": "Christian",
+  "name": "Nassef Sawiris",
+  "photo": "https://specials-images.forbesimg.com/imageserve/6009d55aa6075e42a1124d7e/416x416.jpg?background=000000&cropX1=526&cropX2=1546&cropY1=29&cropY2=1049",
+  "country": "Egypt",
+  "iso2": "eg",
+  "worth": 9.6,
+  "basis": "Born into a Coptic Christian family",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Nassef_Sawiris"
+ },
+ {
+  "group": "Christian",
+  "name": "David Green",
+  "photo": "",
+  "country": "United States",
+  "iso2": "us",
+  "worth": null,
+  "basis": "Evangelical; Hobby Lobby run on biblical principles",
+  "sourceUrl": "https://religionnews.com/2026/08/11/the-hobby-lobby-billionaires-and-the-dangers-of-faith-backed-by-vast-wealth/"
+ },
+ {
+  "group": "Hinduism",
+  "name": "Mukesh Ambani",
+  "photo": "//specials-images.forbesimg.com/imageserve/5c7d7829a7ea434b351ba0b6/416x416.jpg?background=000000&cropX1=206&cropX2=2043&cropY1=250&cropY2=2089",
+  "country": "India",
+  "iso2": "in",
+  "worth": 99.7,
+  "basis": "Gujarati Hindu family; temple worship and pilgrimage",
+  "sourceUrl": "https://www.ebsco.com/research-starters/biography/mukesh-ambani/"
+ },
+ {
+  "group": "Hinduism",
+  "name": "Savitri Jindal",
+  "photo": "//specials-images.forbesimg.com/imageserve/55f77874e4b0ffa7afe4940e/416x416.jpg?background=000000&cropX1=90&cropX2=676&cropY1=53&cropY2=640",
+  "country": "India",
+  "iso2": "in",
+  "worth": 39.1,
+  "basis": "Born into a Hindu family",
+  "sourceUrl": "https://www.businessoutreach.in/indias-titans-of-success/"
+ },
+ {
+  "group": "Hinduism",
+  "name": "Lakshmi Mittal",
+  "photo": "https://specials-images.forbesimg.com/imageserve/6abbd414daffc98555d7deb1/416x416.jpg?background=000000&cropX1=223&cropX2=1091&cropY1=32&cropY2=901",
+  "country": "India",
+  "iso2": "in",
+  "worth": 31.0,
+  "basis": "Follows Hinduism; Marwari community",
+  "sourceUrl": "https://www.sportsdunia.com/cricket-entertainment/lakshmi-mittal"
+ },
+ {
+  "group": "Hinduism",
+  "name": "Shiv Nadar",
+  "photo": "https://specials-images.forbesimg.com/imageserve/68e696c624e6cebf6aa2b00a/416x416.jpg?background=000000&cropX1=693&cropX2=1633&cropY1=144&cropY2=1083",
+  "country": "India",
+  "iso2": "in",
+  "worth": 30.9,
+  "basis": "Born into a Tamil Hindu family",
+  "sourceUrl": "https://www.businessoutreach.in/indias-titans-of-success/"
+ },
+ {
+  "group": "Hinduism",
+  "name": "Kumar Mangalam Birla",
+  "photo": "https://specials-images.forbesimg.com/imageserve/6abbd4dced554e226061ee34/416x416.jpg?background=000000&cropX1=326&cropX2=1250&cropY1=32&cropY2=957",
+  "country": "India",
+  "iso2": "in",
+  "worth": 21.1,
+  "basis": "Hindu (Aditya Birla Group profile)",
+  "sourceUrl": "https://en.reingex.com/Group-Birla-India.shtml"
+ },
+ {
+  "group": "Hinduism",
+  "name": "Radhakishan Damani",
+  "photo": "",
+  "country": "India",
+  "iso2": "in",
+  "worth": 15.7,
+  "basis": "Marwari Hindu family",
+  "sourceUrl": "https://en.wikipedia.org/wiki/Radhakishan_Damani"
+ }
 ];
