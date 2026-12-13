@@ -100,7 +100,6 @@ export default function NetworthExplorer() {
         </p>
       </div>
 
-      <p className="networth-note">Tap any country to see its top 20 richest people — photo and net worth (Forbes 2026).</p>
       <ol className="networth-rows">
         {(showAll ? tier.countries : tier.countries.slice(0, 10)).map((c, i) => {
           const share = (c.count / (tier.shareBase ?? tier.globalCount)) * 100;
@@ -131,13 +130,6 @@ export default function NetworthExplorer() {
               {open && people && (
                 <div className="networth-people">
                   <p className="networth-people-head">Top {people.length} richest · {c.name} · Forbes 2026</p>
-                  {tier.id !== "billionaire" && (
-                    <p className="networth-people-note">
-                      Richest people in {c.name} by net worth — every one sits far
-                      above the {tier.name} threshold ({tier.threshold}). The{" "}
-                      {tier.name} count above uses {tier.source}&apos;s own definition.
-                    </p>
-                  )}
                   <ol>
                     {people.map((person, j) => (
                       <li key={person.name}>
