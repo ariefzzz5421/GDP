@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Banknote, Castle, Coins, Crown, Diamond, Gem, Landmark, Orbit, Rocket, Sparkles, Vault, Wallet } from "lucide-react";
 import { BEYOND, VERIFIED_RELIGION, WEALTH_LADDER, WEALTH_TIERS } from "@/lib/data/networth";
 import { WORLD_POPULATION_2026 } from "@/lib/data/platforms";
+import { COUNTRY_RICHEST } from "@/lib/data/country-richest";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -20,6 +21,7 @@ export default function NetworthExplorer() {
   const [tierId, setTierId] = useState(WEALTH_TIERS[0].id);
   const [showAll, setShowAll] = useState(false);
   const [odds, setOdds] = useState<number | null>(null);
+  const [openCountry, setOpenCountry] = useState<string | null>(null);
   const tier = WEALTH_TIERS.find((t) => t.id === tierId) ?? WEALTH_TIERS[0];
   const max = tier.countries[0]?.count ?? 1;
 
@@ -94,19 +96,53 @@ export default function NetworthExplorer() {
       <ol className="networth-rows">
         {(showAll ? tier.countries : tier.countries.slice(0, 10)).map((c, i) => {
           const share = (c.count / (tier.shareBase ?? tier.globalCount)) * 100;
+          const people = tier.id === "billionaire" ? COUNTRY_RICHEST[c.iso2] : undefined;
+          const open = openCountry === c.iso2 && !!people;
           return (
-            <li key={c.name}>
-              <span className="networth-rank">{i + 1}</span>
-              <span className="networth-country">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/flags/${c.iso2}.svg`} alt="" width={24} height={18} loading="lazy" />
-                {c.name}
-              </span>
-              <span className="networth-bar" aria-hidden="true">
-                <span style={{ width: `${Math.max(1.5, (c.count / max) * 100)}%` }} />
-              </span>
-              <span className="networth-count">{fmt(c.count)}</span>
-              <span className="networth-share">{share.toFixed(share < 1 ? 2 : 1)}%</span>
+            <li key={c.name} className={open ? "networth-row-open" : ""}>
+              <button
+                type="button"
+                className="networth-row-main"
+                aria-expanded={people ? open : undefined}
+                onClick={() => people && setOpenCountry(open ? null : c.iso2)}
+                title={people ? `Top ${people.length} richest in ${c.name}` : undefined}
+              >
+                <span className="networth-rank">{i + 1}</span>
+                <span className="networth-country">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/flags/${c.iso2}.svg`} alt="" width={24} height={18} loading="lazy" />
+                  {c.name}
+                  {people && <span className="networth-row-chevron" aria-hidden="true">{open ? "▾" : "▸"}</span>}
+                </span>
+                <span className="networth-bar" aria-hidden="true">
+                  <span style={{ width: `${Math.max(1.5, (c.count / max) * 100)}%` }} />
+                </span>
+                <span className="networth-count">{fmt(c.count)}</span>
+                <span className="networth-share">{share.toFixed(share < 1 ? 2 : 1)}%</span>
+              </button>
+              {open && people && (
+                <div className="networth-people">
+                  <p className="networth-people-head">Top {people.length} richest · {c.name} · Forbes 2026</p>
+                  <ol>
+                    {people.map((person, j) => (
+                      <li key={person.name}>
+                        <span className="networth-people-rank">{j + 1}</span>
+                        {person.photo ? (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img className="networth-avatar" src={person.photo} alt={person.name} width={40} height={40} loading="lazy" />
+                        ) : (
+                          <span className="networth-avatar networth-avatar--mono" aria-hidden="true">{person.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
+                        )}
+                        <span className="networth-people-name">
+                          {person.name}
+                          <small>{person.source} · world #{person.rank}</small>
+                        </span>
+                        <span className="networth-people-worth">US${person.worth.toFixed(person.worth < 10 ? 2 : 1)}B</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
             </li>
           );
         })}
