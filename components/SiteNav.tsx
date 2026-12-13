@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import {
   ArrowUpRight,
   BarChart3,
@@ -65,6 +66,7 @@ export default function SiteNav() {
           </Link>
         ))}
       </nav>
+      <LanguageSwitcher variant="desktop" />
 
       <button
         type="button"
@@ -106,6 +108,7 @@ export default function SiteNav() {
                 </Link>
               ))}
             </div>
+            <LanguageSwitcher variant="drawer" />
           </nav>
         </div>
       )}
