@@ -3,15 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import HeroGlobe from "@/components/HeroGlobe";
 
-const DISPLAY_MS = 2350;
+const DISPLAY_MS = 2950;
 const FADE_MS = 520;
 
 /**
- * Splash shown once per session on first open: wind streaks sweep past
- * while the Earth spins up to full speed, then unmask-expands until it
- * fills the whole screen and the page opens underneath. Tap/click
- * skips; reduced-motion users skip it entirely. Server-rendered so it
- * is present at first paint; pre-paint script hides it when skipped.
+ * Exploded-Earth intro, shown once per session on first open: the planet
+ * starts blown apart into glowing shards, the fragments swirl back and
+ * reassemble into the globe with a soft shockwave, the brand lands, then
+ * the splash fades into the page. Tap/click skips; reduced-motion users
+ * skip it entirely. Server-rendered so it is present at first paint; the
+ * pre-paint script in layout.tsx hides it when skipped.
  */
 export default function EarthSplash() {
   const [visible, setVisible] = useState(true);
@@ -20,9 +21,6 @@ export default function EarthSplash() {
 
   /* eslint-disable react-hooks/set-state-in-effect -- Splash decision depends on browser-only session/matchMedia state, synchronized once after hydration. */
   useEffect(() => {
-    // Decision was made pre-paint by the inline script in layout.tsx
-    // (data-splash), so the splash is already on screen — no flash of
-    // page, no delayed pop-in. CSS hides it instantly when skipped.
     if (document.documentElement.dataset.splash === "skip") {
       setVisible(false);
       return;
@@ -42,59 +40,162 @@ export default function EarthSplash() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let w = window.innerWidth;
+    let h = window.innerHeight;
     const resize = () => {
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
     };
     resize();
     window.addEventListener("resize", resize);
 
-    type Streak = { x: number; y: number; len: number; speed: number; drift: number; alpha: number; width: number };
-    const streaks: Streak[] = Array.from({ length: 60 }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      len: 40 + Math.random() * 160,
-      speed: 6 + Math.random() * 14,
-      drift: (Math.random() - 0.5) * 1.6,
-      alpha: 0.08 + Math.random() * 0.4,
-      width: 0.6 + Math.random() * 1.8,
+    // Deterministic pseudo-random so every open explodes the same way.
+    let seed = 5421;
+    const rand = () => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    };
+    const palette = ["#4fb3dd", "#5fc98f", "#2e7fb8", "#9fd4ee", "#d9b878", "#1f5c8a", "#3a9a7c"];
+    type Shard = {
+      angle: number;
+      home: number; // resting radius, as a multiple of the globe radius
+      burst: number; // exploded radius, same units
+      size: number;
+      spin: number;
+      phase: number;
+      color: string;
+      points: number[];
+    };
+    const shards: Shard[] = Array.from({ length: 88 }, () => ({
+      angle: rand() * Math.PI * 2,
+      home: 0.9 + rand() * 0.34,
+      burst: 1.35 + rand() * 0.95,
+      size: 2.5 + rand() * 9,
+      spin: (rand() - 0.5) * 5,
+      phase: rand() * Math.PI * 2,
+      color: palette[Math.floor(rand() * palette.length)],
+      points: Array.from({ length: 5 }, () => 0.45 + rand() * 0.75),
     }));
+
+    const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+    const easeInOutCubic = (v: number) =>
+      v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+
     let frame = 0;
     const start = performance.now();
-    let w = window.innerWidth;
-    let h = window.innerHeight;
-    const onResize = () => { w = window.innerWidth; h = window.innerHeight; };
-    window.addEventListener("resize", onResize);
     const tick = (now: number) => {
       const t = (now - start) / 1000;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      // Wind builds with the spin, peaks as the Earth unmasks fullscreen.
-      const gust = 0.35 + Math.min(1.9, Math.pow(Math.max(0, t - 0.2) / 1.6, 2) * 1.9);
-      for (const s of streaks) {
-        s.x += s.speed * gust * (1 + Math.sin(t * 2 + s.y) * 0.3);
-        s.y += s.drift + Math.sin((s.x + t * 220) / 90) * 0.9;
-        if (s.x - s.len > w) {
-          s.x = -s.len;
-          s.y = Math.random() * h;
+      const cx = w / 2;
+      // Globe sits slightly above centre (brand lands below it).
+      const cy = h * 0.44;
+      const globeR = Math.min(w * 0.36, 190);
+
+      // Core glow + orbit ring so the centre reads as a planet forming
+      // even before the globe texture lands.
+      const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, globeR * 1.45);
+      core.addColorStop(0, "rgba(99,201,238,0.20)");
+      core.addColorStop(0.62, "rgba(99,201,238,0.07)");
+      core.addColorStop(1, "rgba(99,201,238,0)");
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(cx, cy, globeR * 1.45, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 0.22;
+      ctx.strokeStyle = "#63c9ee";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 7]);
+      ctx.lineDashOffset = -t * 14;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, globeR * 1.04, globeR * 1.0, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+
+      // Assembly: shards hang exploded, then gravity pulls them home.
+      const p = easeInOutCubic(clamp01((t - 0.3) / 1.45));
+      const fadeIn = clamp01(t / 0.22);
+      const mergeFade = 1 - clamp01((p - 0.86) / 0.14);
+
+      for (const s of shards) {
+        // Slight outward drift while exploded, swirl as they fall home.
+        const drift = (1 - p) * Math.min(0.16, t * 0.1);
+        const radius = (s.burst + drift + (s.home - s.burst) * p) * globeR;
+        const angle = s.angle + (1 - p) * 0.85 + Math.sin(t * 1.6 + s.phase) * 0.02 * (1 - p);
+        const x = cx + Math.cos(angle) * radius;
+        const y = cy + Math.sin(angle) * radius * 0.96;
+        const size = s.size * (1.25 - p * 0.45) * (globeR / 190 + 0.35);
+        const alpha = fadeIn * mergeFade * (0.42 + p * 0.5);
+        if (alpha <= 0.01) continue;
+
+        // Motion trail pointing back along the fall path.
+        if (p > 0.04 && p < 0.97) {
+          const trailR = radius + (1 - p) * 46;
+          ctx.strokeStyle = s.color;
+          ctx.globalAlpha = alpha * 0.35;
+          ctx.lineWidth = Math.max(1, size * 0.16);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * trailR, cy + Math.sin(angle) * trailR * 0.96);
+          ctx.lineTo(x, y);
+          ctx.stroke();
         }
-        // No per-streak gradients (allocation jank): flat stroke + alpha.
-        ctx.strokeStyle = "rgb(190,235,255)";
-        ctx.globalAlpha = Math.min(0.85, s.alpha * gust);
-        ctx.lineWidth = s.width;
-        ctx.lineCap = "round";
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(s.phase + t * s.spin * (1 - p * 0.8));
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = s.color;
         ctx.beginPath();
-        ctx.moveTo(s.x - s.len, s.y + Math.sin(s.x / 70) * 6);
-        ctx.quadraticCurveTo(s.x - s.len / 2, s.y - 8, s.x, s.y);
+        s.points.forEach((m, i) => {
+          const a = (i / s.points.length) * Math.PI * 2;
+          const px = Math.cos(a) * size * m;
+          const py = Math.sin(a) * size * m;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Reassembly shockwaves + core flash as the last shards land.
+      for (const [at, maxR, width] of [
+        [1.72, 2.5, 2.4],
+        [1.88, 3.1, 1.4],
+      ] as const) {
+        const rp = clamp01((t - at) / 0.75);
+        if (rp <= 0 || rp >= 1) continue;
+        const eased = 1 - Math.pow(1 - rp, 3);
+        ctx.globalAlpha = (1 - rp) * 0.55;
+        ctx.strokeStyle = "#8fdcff";
+        ctx.lineWidth = width * (1 - rp) + 0.4;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, globeR * (1 + eased * maxR), globeR * (1 + eased * maxR) * 0.96, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
-      frame = requestAnimationFrame(tick);
+      const flash = clamp01((t - 1.66) / 0.16) * (1 - clamp01((t - 1.82) / 0.5));
+      if (flash > 0) {
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, globeR * 1.7);
+        grad.addColorStop(0, `rgba(191,233,255,${0.34 * flash})`);
+        grad.addColorStop(1, "rgba(191,233,255,0)");
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, globeR * 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      if (t < DISPLAY_MS / 1000 + 0.4) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("resize", onResize);
     };
   }, [visible]);
 
@@ -107,13 +208,19 @@ export default function EarthSplash() {
 
   return (
     <div
-      className={`earth-splash wind-splash${leaving ? " earth-splash-leaving" : ""}`}
+      className={`earth-splash exploded-splash${leaving ? " earth-splash-leaving" : ""}`}
       role="presentation"
       onClick={dismiss}
     >
-      <canvas ref={canvasRef} className="wind-splash-canvas" aria-hidden="true" />
-      <div className="wind-splash-earth spin-earth">
+      <div className="exploded-earth">
         <HeroGlobe labels={false} spinUp />
+      </div>
+      <canvas ref={canvasRef} className="exploded-splash-canvas" aria-hidden="true" />
+      <div className="exploded-brand" aria-hidden="true">
+        <strong>
+          GDP<span>.</span>
+        </strong>
+        <small>GLOBAL ECONOMIC OBSERVATORY</small>
       </div>
     </div>
   );

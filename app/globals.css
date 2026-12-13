@@ -3459,3 +3459,54 @@ html[data-splash="skip"] .earth-splash { display: none; }
   .export-tools { justify-content: stretch; }
   .export-tools > button { font-size: 11px; }
 }
+
+/* ——— Exploded-Earth intro (reset) ———
+   Shards burst out, swirl home and reassemble into the globe; brand
+   lands after the shockwave. Transform/opacity only, no fullscreen
+   unmask zoom. */
+.exploded-splash {
+  background: radial-gradient(circle at 50% 44%, #14304a 0%, #050d16 70%);
+  justify-content: center;
+  gap: 6px;
+  transition: opacity 0.52s ease-in-out;
+}
+.exploded-splash-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 2;
+}
+.exploded-earth {
+  position: relative; z-index: 1;
+  will-change: transform, opacity;
+  animation: exploded-earth-in 2.95s cubic-bezier(.22,1,.36,1) both;
+}
+.exploded-splash .orb { width: min(76vw, 380px); height: min(76vw, 380px); }
+@keyframes exploded-earth-in {
+  0% { opacity: 0; transform: scale(.68) rotate(-7deg); }
+  14% { opacity: .6; transform: scale(.82) rotate(-4deg); }
+  58% { opacity: 1; transform: scale(1.025) rotate(.6deg); }
+  72% { transform: scale(.988) rotate(0deg); }
+  84% { transform: scale(1.008); }
+  100% { opacity: 1; transform: scale(1.045); }
+}
+.exploded-brand {
+  position: relative; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  text-align: center;
+  animation: exploded-brand-in .85s cubic-bezier(.22,1,.36,1) 1.72s both;
+}
+.exploded-brand strong {
+  font-family: var(--font-oswald), sans-serif; font-weight: 700;
+  font-size: clamp(46px, 9vw, 72px); line-height: 1; letter-spacing: -1px;
+  color: var(--white);
+}
+.exploded-brand strong span { color: var(--cyan); }
+.exploded-brand small {
+  font-size: 10px; font-weight: 700; letter-spacing: 4.5px; color: #9db8d6;
+}
+@keyframes exploded-brand-in {
+  from { opacity: 0; transform: translateY(20px); letter-spacing: 2px; }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exploded-earth, .exploded-brand { animation: none; }
+}
