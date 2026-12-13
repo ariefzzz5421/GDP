@@ -57,6 +57,7 @@ export default function NetworthExplorer() {
         </a>
       </div>
 
+      <div className="networth-table-scroll">
       <table className="networth-ladder" aria-label="Wealth ladder, minimum wealth per level">
         <thead>
           <tr><th>Level</th><th>Minimum wealth</th><th>People worldwide</th></tr>
@@ -78,6 +79,7 @@ export default function NetworthExplorer() {
           })}
         </tbody>
       </table>
+      </div>
       <p className="networth-note">
         The named ladder, level by level. Counts are the sourced totals used on
         this page; — means no primary publisher reports an official global

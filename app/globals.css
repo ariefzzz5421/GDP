@@ -3716,3 +3716,6 @@ html[data-splash="show"] body > :not(.earth-splash) {
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
+
+.networth-table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.networth-table-scroll .networth-ladder { min-width: 560px; }
