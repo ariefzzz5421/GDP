@@ -121,7 +121,7 @@ export default function SatelliteGlobe() {
         } catch { /* territory highlight is decorative */ }
       });
 
-      GLOBE_LABELS.forEach((c) => {
+      GLOBE_LABELS.slice(0, 20).forEach((c) => {
         const dot = document.createElement("span");
         dot.className = "sat-globe-dot";
         dot.setAttribute("aria-hidden", "true");
@@ -210,7 +210,7 @@ export default function SatelliteGlobe() {
           const horizon = z < 1.7 ? 0.18 : z < 2.4 ? 0.05 : -0.35;
           const rad = Math.PI / 180;
           const placed: DOMRect[] = [];
-          [...GLOBE_LABELS].sort((a, b) => a.rank - b.rank).forEach((c) => {
+          [...GLOBE_LABELS.slice(0, 20)].sort((a, b) => a.rank - b.rank).forEach((c) => {
             const el = markersRef.current.get(c.code);
             const dot = dotsRef.current.get(c.code);
             if (!el) return;
@@ -322,7 +322,7 @@ export default function SatelliteGlobe() {
           </span>
           <span className="sat-globe-preview-population">
             Population {GLOBE_LABEL_YEAR} ·{" "}
-            {selected.population.toLocaleString("en-US")}
+            {compact(selected.population, "")}
           </span>
         </div>
       )}

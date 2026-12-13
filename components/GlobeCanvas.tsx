@@ -72,7 +72,7 @@ export default function GlobeCanvas({ labels = true, spinUp = false }: { labels?
     let disposed = false;
     let texture: THREE.Texture | undefined;
 
-    const labelPoints = GLOBE_LABELS.map((l) => {
+    const labelPoints = GLOBE_LABELS.slice(0, 20).map((l) => {
       const phi = ((90 - l.lat) * Math.PI) / 180;
       const theta = ((l.lon + 180) * Math.PI) / 180;
       return new THREE.Vector3(
@@ -222,7 +222,7 @@ export default function GlobeCanvas({ labels = true, spinUp = false }: { labels?
       {(!ready || failed) && <Globe2 className="globe-fallback" strokeWidth={0.6} aria-hidden="true" />}
       {labels && ready && (
         <div className="globe-labels" aria-hidden="true">
-          {GLOBE_LABELS.map((l, i) => (
+          {GLOBE_LABELS.slice(0, 20).map((l, i) => (
             <div
               key={l.code}
               className="globe-label"
@@ -235,7 +235,7 @@ export default function GlobeCanvas({ labels = true, spinUp = false }: { labels?
               <i className="globe-label-dot" />
             </div>
           ))}
-          <span className="globe-labels-caption">TOP 15 GDP · {GLOBE_LABEL_YEAR} · WORLD BANK</span>
+          <span className="globe-labels-caption">TOP 20 GDP · {GLOBE_LABEL_YEAR} · WORLD BANK</span>
         </div>
       )}
       <span className="sr-only">NASA Blue Marble Earth imagery.</span>
