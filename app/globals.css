@@ -3702,6 +3702,7 @@ html[data-splash="show"] body > :not(.earth-splash) {
   min-height: 46px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer;
 }
 .language-btn-ghost { background: transparent; border: 1px solid var(--line); color: var(--white); }
+.language-confirm-actions button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .language-btn-primary { background: var(--cyan); border: 1px solid var(--cyan); color: #04222b; }
 .language-confirm-actions button:disabled { opacity: .6; cursor: wait; }
 .language-spin { animation: language-rotate .8s linear infinite; }

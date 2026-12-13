@@ -409,6 +409,8 @@ export default function LanguageSwitcher({ variant }: { variant: "drawer" | "des
                 {pending === "id" ? "Batal" : pending === "es" ? "Cancelar" : pending === "zh-CN" ? "取消" : pending === "hi" ? "रद्द करें" : "Cancel"}
               </button>
               <button type="button" className="language-btn-primary" disabled={busy} onClick={() => void confirm()}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="language-flag" src={`/flags/${pendingMeta.flag}.svg`} alt="" width={24} height={18} />
                 {busy && <Loader2 size={16} className="language-spin" />}
                 {busy
                   ? pending === "id"
