@@ -3596,3 +3596,31 @@ html[data-splash="show"] body > :not(.earth-splash) {
 .networth-religion-basis { color: var(--muted); font-size: 13px; line-height: 1.6; }
 .networth-religion-basis a { color: var(--cyan); white-space: nowrap; }
 @media (max-width: 640px) { .networth-religion li { grid-template-columns: 1fr; gap: 4px; } }
+.networth-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
+.networth-avatar--mono { display: inline-flex; align-items: center; justify-content: center; background: rgba(230,180,80,.16); color: #e6b450; font-size: 13px; font-weight: 800; }
+.networth-ladder { display: table; width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+.networth-ladder th { text-align: left; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; padding: 0 16px 2px; }
+.networth-ladder th:last-child, .networth-ladder-count { text-align: right; }
+.networth-ladder td { padding: 10px 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--panel); vertical-align: middle; }
+.networth-ladder td:first-child { border-left: 1px solid var(--line); border-radius: 14px 0 0 14px; }
+.networth-ladder td:last-child { border-right: 1px solid var(--line); border-radius: 0 14px 14px 0; }
+.networth-ladder-min { color: var(--cyan); font-weight: 800; font-size: 13px; white-space: nowrap; }
+.networth-ladder-count { color: var(--white); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.networth-tier-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #0b0f14; white-space: nowrap; }
+.networth-tier-badge--0 { background: #b8c4ce; }
+.networth-tier-badge--1 { background: #d9a05b; }
+.networth-tier-badge--2 { background: #7fe3b1; }
+.networth-tier-badge--3 { background: #58caf0; }
+.networth-tier-badge--4 { background: #e6b450; }
+.networth-tier-badge--5 { background: #f08a4b; }
+.networth-tier-badge--6 { background: #c792ea; }
+.networth-tier-badge--7 { background: linear-gradient(90deg,#e6b450,#fff3c4,#e6b450); box-shadow: 0 0 18px rgba(230,180,80,.45); }
+@media (max-width: 640px) { .networth-ladder th, .networth-ladder td { padding: 8px 10px; } .networth-tier-badge { font-size: 12px; padding: 4px 9px; } }
+.networth-ladder-row { cursor: pointer; }
+.networth-ladder-row:hover td { border-color: rgba(127,227,177,.5); }
+.networth-popup-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px; background: rgba(4,8,12,.72); }
+.networth-popup { position: relative; width: min(420px,100%); padding: 28px; border-radius: 22px; border: 1px solid var(--line); background: #0d141b; color: var(--muted); line-height: 1.7; }
+.networth-popup-close { position: absolute; top: 12px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--white); font-size: 20px; cursor: pointer; }
+.networth-popup-min { color: var(--cyan); font-weight: 800; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; margin: 16px 0 6px; }
+.networth-popup-odds { font-family: var(--font-oswald), sans-serif; font-size: 52px; font-weight: 700; color: var(--white); margin: 4px 0; line-height: 1; }
+.networth-popup-note { font-size: 12px; }

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Banknote, Castle, Coins, Crown, Diamond, Gem, Landmark, Orbit, Rocket, Sparkles, Vault, Wallet } from "lucide-react";
 import { BEYOND, VERIFIED_RELIGION, WEALTH_LADDER, WEALTH_TIERS } from "@/lib/data/networth";
+import { WORLD_POPULATION_2026 } from "@/lib/data/platforms";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
@@ -18,6 +19,7 @@ const BEYOND_ICONS = [Rocket, Sparkles, Orbit];
 export default function NetworthExplorer() {
   const [tierId, setTierId] = useState(WEALTH_TIERS[0].id);
   const [showAll, setShowAll] = useState(false);
+  const [odds, setOdds] = useState<number | null>(null);
   const tier = WEALTH_TIERS.find((t) => t.id === tierId) ?? WEALTH_TIERS[0];
   const max = tier.countries[0]?.count ?? 1;
 
@@ -46,19 +48,27 @@ export default function NetworthExplorer() {
         </a>
       </div>
 
-      <ol className="networth-ladder" aria-label="Wealth ladder, minimum wealth per level">
-        {WEALTH_LADDER.map((l, i) => {
-          const Icon = LADDER_ICONS[i] ?? Diamond;
-          return (
-            <li key={l.name}>
-              <Icon size={18} aria-hidden="true" />
-              <strong>{l.name}</strong>
-              <span>{l.minimum}+</span>
-              <em>{l.count} people</em>
-            </li>
-          );
-        })}
-      </ol>
+      <table className="networth-ladder" aria-label="Wealth ladder, minimum wealth per level">
+        <thead>
+          <tr><th>Level</th><th>Minimum wealth</th><th>People worldwide</th></tr>
+        </thead>
+        <tbody>
+          {WEALTH_LADDER.map((l, i) => {
+            const Icon = LADDER_ICONS[i] ?? Diamond;
+            return (
+              <tr key={l.name} className="networth-ladder-row" onClick={() => setOdds(i)} title="Real odds">
+                <td>
+                  <span className={`networth-tier-badge networth-tier-badge--${i}`}>
+                    <Icon size={15} aria-hidden="true" /> {l.name}
+                  </span>
+                </td>
+                <td className="networth-ladder-min">{l.minimum}+</td>
+                <td className="networth-ladder-count">{l.count}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
       <p className="networth-note">
         The named ladder, level by level. Counts are the sourced totals used on
         this page; — means no primary publisher reports an official global
@@ -171,6 +181,12 @@ export default function NetworthExplorer() {
           {VERIFIED_RELIGION.map((r) => (
             <li key={r.name}>
               <span className="networth-country">
+                {r.photo ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img className="networth-avatar" src={r.photo} alt={r.name} width={40} height={40} loading="lazy" />
+                ) : (
+                  <span className="networth-avatar networth-avatar--mono" aria-hidden="true">{r.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>
+                )}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/flags/${r.iso2}.svg`} alt="" width={24} height={18} loading="lazy" />
                 {r.name}
@@ -189,6 +205,29 @@ export default function NetworthExplorer() {
           and this list is illustrative, not complete.
         </p>
       </section>
+      {odds !== null && (() => {
+        const l = WEALTH_LADDER[odds];
+        const n = l.count === "—" ? null : Number(l.count.replace(/,/g, ""));
+        const Icon = LADDER_ICONS[odds] ?? Diamond;
+        return (
+          <div className="networth-popup-backdrop" onClick={() => setOdds(null)}>
+            <div className="networth-popup" role="dialog" aria-modal="true" aria-label={`${l.name} real odds`} onClick={(e) => e.stopPropagation()}>
+              <button type="button" className="networth-popup-close" aria-label="Close" onClick={() => setOdds(null)}>×</button>
+              <span className={`networth-tier-badge networth-tier-badge--${odds}`}><Icon size={15} aria-hidden="true" /> {l.name}</span>
+              <p className="networth-popup-min">{l.minimum}+ minimum wealth</p>
+              {n === null ? (
+                <p>No primary publisher reports an official global count for this level, so no honest odds can be shown.</p>
+              ) : (
+                <>
+                  <p className="networth-popup-odds">1 in {fmt(Math.round(WORLD_POPULATION_2026 / n))}</p>
+                  <p>{fmt(n)} people worldwide — {((n / WORLD_POPULATION_2026) * 100).toFixed(n / WORLD_POPULATION_2026 * 100 < 0.01 ? 4 : 2)}% of humanity.</p>
+                  <p className="networth-popup-note">Derived: sourced tier count ÷ world population 2026 ({fmt(WORLD_POPULATION_2026)}, UN-based model used on this site). A population share, not a personal probability.</p>
+                </>
+              )}
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
