@@ -3807,3 +3807,59 @@ html[data-splash="show"] body > :not(.earth-splash) {
 .networth-religion-table td a { color: var(--cyan); white-space: nowrap; }
 .networth-religion-person { display: inline-flex; align-items: center; gap: 12px; }
 .networth-religion-table .networth-religion-worth { margin-left: 0; }
+
+/* ——— Homepage intro sync + Safari anti-split + atmosphere ——— */
+/* Globe settles 0.82 -> 1.0 over 1.1s once splash fully exited and the
+   map is idle (1400ms fallback in SatelliteGlobe); capsules stagger in
+   by rank after it. */
+.sat-globe-map { background: #060B11; opacity: 0; transform: scale(.82); }
+.sat-globe.is-entered .sat-globe-map {
+  opacity: 1; transform: scale(1);
+  transition: opacity .7s ease, transform 1.1s cubic-bezier(.22,1,.36,1);
+}
+.sat-globe.is-entered .sat-globe-pin {
+  animation: sat-pin-in .55s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(650ms + var(--pin-delay, 0ms));
+}
+.sat-globe.is-entered .sat-globe-dot {
+  animation: sat-pin-in .55s cubic-bezier(.22,1,.36,1) both;
+  animation-delay: calc(650ms + var(--pin-delay, 0ms));
+}
+@keyframes sat-pin-in {
+  from { opacity: 0; scale: .55; }
+  to { opacity: 1; scale: 1; }
+}
+/* #17 Indonesia carries its full nominal GDP, so the capsule runs a
+   touch smaller to keep the whole figure on one line. */
+.sat-globe-pin.is-indonesia { font-size: 10px; letter-spacing: -.2px; }
+.sat-globe-pin.is-indonesia span { font-variant-numeric: tabular-nums; }
+/* Smooth atmospheric limb: soft bloom at the rim dissolving into the
+   page background #060B11, no hard disc edge. */
+.sat-globe::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  pointer-events: none; z-index: 3;
+  box-shadow:
+    inset 0 0 42px 10px rgba(96,178,232,.28),
+    inset 0 0 110px 34px rgba(6,11,17,.55),
+    0 0 46px 6px rgba(88,170,230,.20),
+    0 0 130px 42px rgba(6,11,17,.9);
+  background: radial-gradient(circle at 50% 50%, transparent 62%, rgba(110,190,240,.10) 82%, rgba(6,11,17,.72) 100%);
+}
+/* Minimal dark Esri attribution, clear of the phone bottom safe-area. */
+.sat-globe-map .maplibregl-ctrl-bottom-right {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  right: 10px;
+}
+.sat-globe-map .maplibregl-ctrl-attrib {
+  font-size: 8px; line-height: 1.35; padding: 1px 6px; border-radius: 999px;
+  background: rgba(6,11,17,.72); color: #7e97ad;
+}
+.sat-globe-map .maplibregl-ctrl-attrib a { color: #a9c4d8; }
+.sat-globe-map .maplibregl-ctrl-attrib-button { background-color: rgba(6,11,17,.72); }
+/* Three.js splash/earth globe: solid dark clear colour, circular crop
+   so no square canvas edge shows against the splash. */
+.globe-canvas canvas { background: #060B11; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) {
+  .sat-globe-map { opacity: 1; transform: none; transition: none; }
+  .sat-globe.is-entered .sat-globe-pin, .sat-globe.is-entered .sat-globe-dot { animation: none; }
+}

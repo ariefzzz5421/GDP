@@ -27,11 +27,14 @@ export default function EarthSplash() {
       setVisible(false);
       return;
     }
-    const fadeTimer = setTimeout(() => {
+    const fadeTimer = setTimeout(() => setLeaving(true), DISPLAY_MS);
+    // Hero stays hidden until the splash has fully exited, then the
+    // homepage intro (globe settle + capsule stagger) starts in sync.
+    const hideTimer = setTimeout(() => {
       document.documentElement.dataset.splash = "done";
-      setLeaving(true);
-    }, DISPLAY_MS);
-    const hideTimer = setTimeout(() => setVisible(false), DISPLAY_MS + FADE_MS);
+      window.dispatchEvent(new Event("gdp:splash-exit"));
+      setVisible(false);
+    }, DISPLAY_MS + FADE_MS);
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(hideTimer);
@@ -42,9 +45,13 @@ export default function EarthSplash() {
   if (!visible) return null;
 
   const dismiss = () => {
-    document.documentElement.dataset.splash = "done";
+    if (leaving) return;
     setLeaving(true);
-    setTimeout(() => setVisible(false), FADE_MS);
+    setTimeout(() => {
+      document.documentElement.dataset.splash = "done";
+      window.dispatchEvent(new Event("gdp:splash-exit"));
+      setVisible(false);
+    }, FADE_MS);
   };
 
   return (

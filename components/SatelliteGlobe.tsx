@@ -31,6 +31,8 @@ export default function SatelliteGlobe() {
   const mapRef = useRef<{ flyTo: (o: object) => void; remove: () => void } | null>(null);
   const markersRef = useRef<Map<string, HTMLElement>>(new Map());
   const dotsRef = useRef<Map<string, HTMLElement>>(new Map());
+  const [entered, setEntered] = useState(false);
+  const enteredRef = useRef(false);
   const [selected, setSelected] = useState<GlobeLabel | null>(null);
   const [flying, setFlying] = useState<GlobeLabel | null>(null);
   const selectedRef = useRef<GlobeLabel | null>(null);
@@ -75,6 +77,9 @@ export default function SatelliteGlobe() {
         // touch-action: pan-y in globals.css (vertical = scroll page,
         // horizontal = rotate, pinch = zoom).
         cooperativeGestures: false,
+        // Safari-mobile anti-split: MSAA + preserved drawing buffer on a
+        // solid dark clear colour (no transparent-canvas compositing tear).
+        canvasContextAttributes: { antialias: true, preserveDrawingBuffer: true },
         // Smooth on phones: cap render resolution, no tile fade work,
         // momentum glide after a flick.
         pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
@@ -88,12 +93,12 @@ export default function SatelliteGlobe() {
       (map as unknown as { _ro?: ResizeObserver })._ro = ro;
       try {
         map.setSky({
-          "sky-color": "#081426",
-          "horizon-color": "#9db8d6",
-          "fog-color": "#081426",
-          "sky-horizon-blend": 0.6,
-          "horizon-fog-blend": 0.6,
-          "fog-ground-blend": 0.4,
+          "sky-color": "#060B11",
+          "horizon-color": "#7fb6d9",
+          "fog-color": "#060B11",
+          "sky-horizon-blend": 0.85,
+          "horizon-fog-blend": 0.85,
+          "fog-ground-blend": 0.65,
           "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 4, 0] as never,
         });
       } catch {
@@ -131,8 +136,11 @@ export default function SatelliteGlobe() {
         const el = document.createElement("button");
         el.type = "button";
         el.className = c.rank > 15 ? "sat-globe-pin is-small" : "sat-globe-pin";
-        el.setAttribute("aria-label", `#${c.rank} ${c.name}: ${compact(c.gdp)} GDP in ${GLOBE_LABEL_YEAR}. Fly there.`);
-        el.innerHTML = `<img src="/flags/${c.iso2}.svg" alt="" width="16" height="12" /><b>#${c.rank}</b><span>${compact(c.gdp)}</span>`;
+        el.setAttribute("aria-label", `#${c.rank} ${c.name}: $${c.gdp.toLocaleString("en-US")} GDP in ${GLOBE_LABEL_YEAR}. Fly there.`);
+        el.style.setProperty("--pin-delay", `${(c.rank - 1) * 55}ms`);
+        const value = c.code === "IDN" ? `$${c.gdp.toLocaleString("en-US")}` : compact(c.gdp);
+        if (c.code === "IDN") el.classList.add("is-indonesia");
+        el.innerHTML = `<img src="/flags/${c.iso2}.svg" alt="" width="16" height="12" /><b>#${c.rank}</b><span>${value}</span>`;
         el.addEventListener("click", (ev) => {
           ev.stopPropagation();
           setSelected(c);
@@ -207,7 +215,8 @@ export default function SatelliteGlobe() {
         labelRaf = requestAnimationFrame(() => {
           const center = map.getCenter();
           const z = map.getZoom();
-          const horizon = z < 1.7 ? 0.18 : z < 2.4 ? 0.05 : -0.35;
+          const horizon = Math.cos((70 * Math.PI) / 180); // hide pins >70° from camera centre
+          void z;
           const rad = Math.PI / 180;
           const placed: DOMRect[] = [];
           [...GLOBE_LABELS.slice(0, 20)].sort((a, b) => a.rank - b.rank).forEach((c) => {
@@ -218,7 +227,7 @@ export default function SatelliteGlobe() {
               Math.sin(center.lat * rad) * Math.sin(c.lat * rad) +
               Math.cos(center.lat * rad) * Math.cos(c.lat * rad) *
                 Math.cos((c.lon - center.lng) * rad);
-            let show = cosD > horizon || selectedRef.current?.code === c.code;
+            let show = enteredRef.current && (cosD > horizon || selectedRef.current?.code === c.code);
             if (show && cosD <= 0.55) {
               const r = el.getBoundingClientRect();
               if (r.width && placed.some((q) => r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top)) show = false;
@@ -230,13 +239,36 @@ export default function SatelliteGlobe() {
             el.style.visibility = show ? "visible" : "hidden";
             el.style.opacity = show ? "" : "0";
             el.style.pointerEvents = show ? "" : "none";
-            if (dot) dot.style.visibility = cosD > horizon ? "visible" : "hidden";
+            if (dot) dot.style.visibility = enteredRef.current && cosD > horizon ? "visible" : "hidden";
           });
         });
       };
       map.on("move", updateLabels);
       map.on("load", updateLabels);
       updateLabels();
+      // Homepage intro sync: start the globe settle (0.82 -> 1.0, 1.1s)
+      // and capsule stagger only once the splash has fully exited AND
+      // the map is idle (tiles/texture in), with a 1400ms fallback so a
+      // slow tile server never holds the hero hostage.
+      let mapIdle = false;
+      let splashDone = document.documentElement.dataset.splash !== "show";
+      let fallback = 0;
+      const maybeEnter = () => {
+        if (enteredRef.current || !splashDone || !mapIdle) return;
+        enteredRef.current = true;
+        window.clearTimeout(fallback);
+        containerRef.current?.classList.add("is-entered");
+        setEntered(true);
+        updateLabels();
+      };
+      const onSplashExit = () => { splashDone = true; maybeEnter(); };
+      window.addEventListener("gdp:splash-exit", onSplashExit);
+      map.once("idle", () => { mapIdle = true; maybeEnter(); });
+      fallback = window.setTimeout(() => { mapIdle = true; maybeEnter(); }, 1400);
+      (map as unknown as { _introCleanup?: () => void })._introCleanup = () => {
+        window.removeEventListener("gdp:splash-exit", onSplashExit);
+        window.clearTimeout(fallback);
+      };
       let last = performance.now();
       const spin = (now: number) => {
         const dt = Math.min(now - last, 50);
@@ -286,7 +318,7 @@ export default function SatelliteGlobe() {
   };
 
   return (
-    <div className="sat-globe">
+    <div className={`sat-globe${entered ? " is-entered" : ""}`}>
       <div
         ref={containerRef}
         className="sat-globe-map"
@@ -312,7 +344,7 @@ export default function SatelliteGlobe() {
             <img src={`/flags/${selected.iso2}.svg`} alt="" width={22} height={16} />
             #{selected.rank} · {selected.name}
           </p>
-          <strong>{compact(selected.gdp)}</strong>
+          <strong>{selected.code === "IDN" ? `$${selected.gdp.toLocaleString("en-US")}` : compact(selected.gdp)}</strong>
           <span className="sat-globe-preview-logo" aria-hidden="true">
             <Globe2 size={20} />
           </span>

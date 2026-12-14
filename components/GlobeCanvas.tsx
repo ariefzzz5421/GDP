@@ -20,8 +20,10 @@ export default function GlobeCanvas({ labels = true, spinUp = false }: { labels?
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        alpha: true,
+        alpha: false,
         antialias: true,
+        // Safari iOS can split/tear the WebGL canvas without this.
+        preserveDrawingBuffer: true,
         powerPreference: "low-power",
       });
     } catch {
@@ -31,7 +33,7 @@ export default function GlobeCanvas({ labels = true, spinUp = false }: { labels?
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setClearColor(0x000000, 0);
+    renderer.setClearColor(0x060b11, 1);
     renderer.domElement.setAttribute("aria-hidden", "true");
     element.appendChild(renderer.domElement);
 
