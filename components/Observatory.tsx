@@ -28,6 +28,7 @@ import HeroGlobe from "@/components/HeroGlobe";
 import GdpTape from "@/components/GdpTape";
 
 import manifest from "@/data/processed/manifest.json";
+import BrandMatrixLoader from "@/components/BrandMatrixLoader";
 
 import {
   compact,
@@ -596,7 +597,7 @@ export default function Observatory({
             </button>
           </div>
         ) : !dataset ? (
-          <div className="loading">Loading verified historical snapshot…</div>
+          <div className="loading"><BrandMatrixLoader label="Loading verified historical snapshot…" /></div>
         ) : (
           <div className="chart-layout">
             <div className="race-column">

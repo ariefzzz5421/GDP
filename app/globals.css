@@ -1210,6 +1210,106 @@ td:nth-child(-n + 2) {
   padding: 30px;
   text-align: center;
 }
+
+/* Official-logo 3x3 matrix loader (components/BrandMatrixLoader.tsx) */
+.brand-matrix-loader {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--cyan);
+}
+.brand-matrix-label {
+  color: var(--text-quiet);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.brand-matrix-tile {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: brand-matrix-pulse 1.15s ease-in-out infinite;
+}
+.brand-matrix-cell {
+  fill: var(--control-bg);
+  stroke: var(--line);
+  stroke-width: 0.35;
+}
+.brand-matrix-dot {
+  fill: var(--cyan);
+  animation: brand-matrix-pulse 1.15s ease-in-out 0.44s infinite;
+}
+@keyframes brand-matrix-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.86);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-matrix-tile,
+  .brand-matrix-dot {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* Route transition: top progress line + small matrix chip, anti-stuck */
+.route-transition {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 90;
+  pointer-events: none;
+}
+.route-transition-bar {
+  display: block;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--cyan), transparent);
+  background-size: 45% 100%;
+  background-repeat: no-repeat;
+  animation: route-transition-slide 1.1s ease-in-out infinite;
+}
+@keyframes route-transition-slide {
+  from {
+    background-position: -45% 0;
+  }
+  to {
+    background-position: 145% 0;
+  }
+}
+.route-transition-chip {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
+  animation: route-transition-in 0.22s ease-out;
+}
+@keyframes route-transition-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-transition-bar,
+  .route-transition-chip {
+    animation: none;
+  }
+}
+
 .toast {
   position: fixed;
   bottom: 25px;

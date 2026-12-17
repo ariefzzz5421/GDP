@@ -2,9 +2,14 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import type { Country, Dataset, Metric } from "@/lib/data/model";
+import BrandMatrixLoader from "@/components/BrandMatrixLoader";
 const TrendChart = dynamic(() => import("./TrendChart"), {
   ssr: false,
-  loading: () => <div className="loading">Loading interactive chart…</div>,
+  loading: () => (
+    <div className="loading">
+      <BrandMatrixLoader label="Loading interactive chart…" />
+    </div>
+  ),
 });
 export default function LazyTrendChart(props: {
   dataset: Dataset;

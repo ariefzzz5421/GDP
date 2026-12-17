@@ -2,6 +2,7 @@ import { Inter, Oswald } from "next/font/google";
 import Link from "next/link";
 import { Globe2 } from "lucide-react";
 import EarthSplash from "@/components/EarthSplash";
+import RouteTransition from "@/components/RouteTransition";
 import SiteNav from "@/components/SiteNav";
 import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -37,6 +38,7 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${oswald.variable}`}>
         <EarthSplash />
+        <RouteTransition />
         <a className="skip" href="#main">
           Skip to content
         </a>
